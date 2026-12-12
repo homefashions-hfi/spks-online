@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPKS - Surat Perintah Kerja Sample</title>
+  <!-- ExcelJS & FileSaver for Advanced Excel Styling -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <!-- SheetJS (XLSX) for Reading/Importing Excel Files -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #e2e8f0; color: #0f172a; display: flex; flex-direction: column; align-items: center; padding: 15px 10px; margin: 0; min-height: 100vh; }
+    .container { width: 100%; max-width: 1100px; background-color: #ffffff; border: 2px solid #64748b; border-radius: 8px; padding: 18px 22px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid #334155; gap: 10px; flex-wrap: wrap; }
+    .logo-left-img { max-height: 58px; width: auto; object-fit: contain; display: block; }
+    .header-title { font-size: 26px; font-weight: 800; text-align: center; color: #0f172a; letter-spacing: 0.5px; flex: 1; }
+    .spks-no-box { text-align: right; }
+    .spks-no-box .label { font-size: 11px; font-weight: 800; margin-bottom: 2px; color: #334155; text-transform: uppercase; }
+    .spks-no-box input { font-size: 14px; font-weight: 800; text-align: center; width: 130px; border: 1.5px solid #475569; border-radius: 4px; padding: 3px 6px; background-color: #f8fafc; color: #0f172a; outline: none; }
+    .form-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; border: 1.5px solid #475569; }
+    .form-table td { border: 1px solid #64748b; padding: 4px 8px; vertical-align: middle; font-size: 12.5px; }
+    .label-col { width: 15%; font-weight: 700; color: #0f172a; background-color: #f1f5f9; white-space: nowrap; }
+    .colon-col { width: 12px; text-align: center; font-weight: 700; color: #334155; background-color: #f1f5f9; }
+    .input-col input { width: 100%; border: none; outline: none; font-size: 12.5px; background: #ffffff; color: #0f172a; font-weight: 600; padding: 2px 4px; }
+    .harga-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; border: 1.5px solid #0284c7; background-color: #e0f2fe; }
+    .harga-table td { border: 1px solid #0284c7; padding: 5px 10px; font-size: 12.5px; vertical-align: middle; }
+    .harga-box { display: flex; align-items: center; gap: 6px; }
+    .harga-box label { font-weight: 800; white-space: nowrap; color: #0369a1; font-size: 12.5px; }
+    .harga-box input { width: 100%; border: 1px solid #0284c7; border-radius: 4px; padding: 3px 6px; outline: none; font-size: 12.5px; font-weight: 700; background-color: #ffffff; color: #0f172a; }
+    .section2-container { display: flex; border: 1.5px solid #475569; margin-bottom: 8px; flex-wrap: wrap; }
+    .section2-container .form-table { border: none; margin-bottom: 0; flex: 1 1 450px; }
+    .image-upload-col { width: 210px; border-left: 1.5px solid #475569; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #f8fafc; flex-grow: 0; flex-shrink: 0; }
+    .image-preview-box { width: 100%; height: 140px; border: 1.5px dashed #64748b; border-radius: 4px; display: flex; align-items: center; justify-content: center; background-color: #ffffff; overflow: hidden; margin-bottom: 6px; position: relative; }
+    .image-preview-box img { width: 100%; height: 100%; object-fit: contain; }
+    .image-placeholder-text { color: #64748b; font-size: 11px; font-weight: 600; text-align: center; padding: 4px; }
+    .btn-upload-label { background-color: #2563eb; color: #ffffff; padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 4px; cursor: pointer; display: inline-block; text-align: center; }
+    .note { color: #dc2626; font-size: 11px; font-weight: 900; margin-top: 6px; line-height: 1.4; text-align: left; background-color: #fef2f2; padding: 6px 10px; border-radius: 4px; border: 1px solid #fca5a5; }
+    .footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 25px; gap: 15px; flex-wrap: wrap; }
+    .signature-box { text-align: center; width: 180px; }
+    .signature-line { border-bottom: 2px solid #334155; margin-bottom: 6px; }
+    .signature-text { font-size: 11.5px; font-weight: 800; color: #1e293b; }
+    .button-group { display: flex; gap: 8px; margin-bottom: 2px; flex-wrap: wrap; justify-content: center; }
+    .btn { background-color: #2563eb; color: #ffffff; border: none; border-radius: 4px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .btn:disabled { background-color: #94a3b8 !important; cursor: not-allowed; }
+    .btn-excel { background-color: #16a34a; }
+    .btn-import { background-color: #0284c7; }
+    .btn-json-export { background-color: #4f46e5; }
+    .btn-json-import { background-color: #7c3aed; }
+    .btn-cancel { background-color: #475569 !important; }
+    .history-section { width: 100%; max-width: 1100px; margin-top: 15px; background: #ffffff; padding: 16px; border-radius: 8px; border: 2px solid #64748b; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+    .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .history-header h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: #0f172a; }
+    .history-toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .search-box { margin-bottom: 12px; display: flex; gap: 8px; }
+    .search-box input { width: 100%; padding: 7px 12px; font-size: 12.5px; border: 1.5px solid #64748b; border-radius: 4px; outline: none; }
+    .table-responsive { overflow-x: auto; }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 950px; }
+    .history-table th, .history-table td { border: 1px solid #64748b; padding: 5px 8px; text-align: left; }
+    .history-table th { background-color: #e2e8f0; color: #0f172a; font-weight: 800; white-space: nowrap; }
+    .btn-action { cursor: pointer; color: #fff; border: none; padding: 3px 6px; border-radius: 3px; font-size: 10.5px; font-weight: 700; }
+
+    .pagination-container { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 8px; border-top: 1px solid #cbd5e1; }
+    .pagination-info { font-size: 12px; font-weight: 700; color: #475569; }
+    .pagination-buttons { display: flex; gap: 6px; }
+    .btn-page { background-color: #475569; color: #ffffff; border: none; padding: 5px 12px; font-size: 11.5px; font-weight: 700; border-radius: 4px; cursor: pointer; }
+    .btn-page:disabled { background-color: #cbd5e1; cursor: not-allowed; }
+
+    .login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.95); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+    .login-card { background-color: #ffffff; padding: 30px 25px; border-radius: 8px; width: 100%; max-width: 360px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; }
+    .login-card h2 { margin-top: 0; margin-bottom: 20px; font-size: 20px; color: #0f172a; }
+    .login-field { margin-bottom: 15px; text-align: left; }
+    .login-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    .login-field input { width: 100%; padding: 8px 10px; font-size: 13px; border: 1.5px solid #64748b; border-radius: 4px; outline: none; }
+    .login-error { color: #dc2626; font-size: 11.5px; margin-bottom: 12px; display: none; font-weight: 600; }
+    .user-info-badge { font-size: 11px; font-weight: bold; color: #2563eb; margin-top: 2px; display: block; }
+    .btn-logout { background-color: #dc2626; color: #fff; border: none; padding: 4px 10px; font-size: 11px; font-weight: 700; border-radius: 4px; cursor: pointer; margin-top: 4px; }
+
+    #imgZoomPreview {
+      display: none;
+      position: fixed;
+      z-index: 99999;
+      pointer-events: none;
+      border: 2px solid #334155;
+      background-color: #ffffff;
+      padding: 5px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      max-width: 280px;
+      max-height: 280px;
+    }
+    #imgZoomTag {
+      max-width: 270px;
+      max-height: 270px;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .container {
+        border: 2px solid #64748b !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 18px 22px !important;
+        border-radius: 8px !important;
+      }
+      .history-section,
+      .button-group,
+      .btn-upload-label,
+      #btnHapusGambar,
+      .user-info-badge,
+      .btn-logout,
+      .login-overlay,
+      #imgZoomPreview {
+        display: none !important;
+      }
+      .spks-no-box input {
+        border: 1.5px solid #475569 !important;
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+      }
+      .harga-table {
+        border: 1.5px solid #0284c7 !important;
+        background-color: #e0f2fe !important;
+      }
+      .harga-box input {
+        border: 1px solid #0284c7 !important;
+        background-color: #ffffff !important;
+      }
+      .label-col, .colon-col {
+        background-color: #f1f5f9 !important;
+      }
+      .image-upload-col {
+        background-color: #f8fafc !important;
+      }
+      .image-preview-box {
+        border: 1.5px dashed #64748b !important;
+      }
+      .note {
+        background-color: #fef2f2 !important;
+        border: 1px solid #fca5a5 !important;
+        color: #dc2626 !important;
+      }
+    }
+
+    /* ===== EARTH TONE GLASSMORPHISM THEME ===== */
+    :root {
+      --earth-ink: #302a22;
+      --earth-brown: #70543d;
+      --earth-olive: #73765a;
+      --earth-sand: #d9c6a5;
+      --earth-cream: #f4eee3;
+      --glass: rgba(255, 250, 241, .68);
+      --glass-border: rgba(255, 255, 255, .62);
+      --earth-shadow: 0 18px 48px rgba(62, 48, 32, .14);
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(189, 160, 119, .38), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(123, 129, 96, .28), transparent 32%),
+        linear-gradient(135deg, #e9dfce 0%, #d8cbb7 48%, #eee7dc 100%);
+      background-attachment: fixed;
+      color: var(--earth-ink);
+      padding: 24px 14px;
+    }
+    .container, .history-section {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: var(--earth-shadow);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .container { padding: 24px 26px; }
+    .history-section { padding: 20px; }
+    .header { border-bottom: 1px solid rgba(112, 84, 61, .28); }
+    .header-title { color: #493a2c; letter-spacing: .8px; }
+    .spks-no-box .label, .signature-text { color: #5d4936; }
+    .spks-no-box input, .search-box input, .login-field input {
+      border: 1px solid rgba(112, 84, 61, .28);
+      border-radius: 9px;
+      background: rgba(255, 253, 248, .78);
+      color: var(--earth-ink);
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    input:focus {
+      border-color: #8a7655 !important;
+      box-shadow: 0 0 0 3px rgba(138, 118, 85, .14);
+      outline: none;
+    }
+    .form-table, .harga-table, .section2-container {
+      border-color: rgba(112, 84, 61, .34);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .form-table td { border-color: rgba(112, 84, 61, .22); }
+    .label-col, .colon-col {
+      background: rgba(218, 203, 179, .55);
+      color: #51412f;
+    }
+    .input-col input {
+      background: rgba(255, 253, 248, .58);
+      color: #352d24;
+    }
+    .harga-table {
+      border: 1px solid rgba(115, 118, 90, .48);
+      background: rgba(216, 218, 195, .46);
+    }
+    .harga-table td { border-color: rgba(115, 118, 90, .32); }
+    .harga-box label { color: #5c6244; }
+    .harga-box input {
+      border: 1px solid rgba(115, 118, 90, .42);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .82);
+    }
+    .image-upload-col {
+      background: rgba(226, 216, 198, .48);
+      border-left-color: rgba(112, 84, 61, .28);
+    }
+    .image-preview-box {
+      border: 1px dashed rgba(112, 84, 61, .5);
+      border-radius: 10px;
+      background: rgba(255, 253, 248, .7);
+    }
+    .btn, .btn-page, .btn-upload-label, .btn-logout, .btn-action {
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 9px;
+      background: #766047;
+      color: #fffaf1;
+      box-shadow: 0 5px 12px rgba(69, 52, 34, .13);
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover, .btn-page:hover, .btn-upload-label:hover, .btn-logout:hover, .btn-action:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px rgba(69, 52, 34, .18);
+    }
+    .btn-excel { background: #69704f; }
+    .btn-import { background: #8a7354; }
+    .btn-json-export { background: #716b55; }
+    .btn-json-import { background: #927b5c; }
+    .btn-cancel { background: #81786a !important; }
+    .btn-logout { background: #8b5548; }
+    .btn:disabled, .btn-page:disabled { opacity: .48; filter: grayscale(.35); }
+    .note {
+      color: #875143;
+      background: rgba(239, 220, 204, .7);
+      border: 1px solid rgba(173, 116, 91, .35);
+      border-radius: 9px;
+    }
+    .history-header h3 { color: #493a2c; }
+    .search-box input { padding: 10px 13px; }
+    .history-table { border-collapse: separate; border-spacing: 0; }
+    .history-table th, .history-table td {
+      border-color: rgba(112, 84, 61, .2);
+      padding: 8px 9px;
+    }
+    .history-table th {
+      background: rgba(205, 190, 164, .72);
+      color: #493a2c;
+    }
+    .history-table tbody tr:nth-child(even) { background: rgba(235, 226, 211, .42); }
+    .history-table tbody tr:hover { background: rgba(208, 199, 174, .38); }
+    .pagination-container { border-top-color: rgba(112, 84, 61, .24); }
+    .pagination-info { color: #6a5844; }
+    .btn-page { background: #766047; }
+    .login-overlay {
+      background:
+        radial-gradient(ellipse at 18% 20%, rgba(187, 158, 117, .32), transparent 38%),
+        radial-gradient(ellipse at 82% 78%, rgba(111, 119, 84, .28), transparent 36%),
+        rgba(43, 38, 30, .68);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      padding: 20px;
+    }
+    .login-card {
+      width: min(100%, 390px);
+      padding: 38px 32px 32px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 22px;
+      background: rgba(250, 246, 237, .76);
+      box-shadow: 0 24px 70px rgba(25, 22, 17, .28), inset 0 1px 0 rgba(255,255,255,.8);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+    }
+    .login-card h2 {
+      color: #493a2c;
+      font-size: 23px;
+      letter-spacing: .4px;
+      margin-bottom: 8px;
+    }
+    .login-card h2::after {
+      content: "Surat Perintah Kerja Sample";
+      display: block;
+      margin-top: 7px;
+      color: #87765f;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .7px;
+    }
+    .login-field label { color: #5d4936; }
+    .login-field input { padding: 11px 12px; }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 7px;
+      color: #665640;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: #766047;
+      cursor: pointer;
+    }
+    .login-submit { background: linear-gradient(135deg, #80664a, #5f6548); padding: 11px 14px; }
+    #imgZoomPreview {
+      border-color: #80664a;
+      border-radius: 12px;
+      background: rgba(250, 246, 237, .94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    @media (max-width: 650px) {
+      body { padding: 12px 8px; }
+      .container { padding: 16px 12px; border-radius: 14px; }
+      .history-section { padding: 14px 10px; border-radius: 14px; }
+      .header-title { font-size: 19px; }
+      .login-card { padding: 30px 22px 25px; }
+      .image-upload-col { width: 100%; border-left: 0; border-top: 1px solid rgba(112,84,61,.25); }
+    }
+    @media print {
+      body { background: #fff !important; }
+      .container, .history-section { background: #fff !important; border-radius: 0 !important; }
+    }
+
+
+    /* ===== SOFT PASTEL GLASS THEME (sesuai referensi) ===== */
+    :root {
+      --earth-ink: #5a5147;
+      --earth-brown: #9b8066;
+      --earth-olive: #a2a77c;
+      --earth-sand: #f2dfc9;
+      --earth-cream: #fbf8ed;
+      --glass: rgba(255, 255, 255, .56);
+      --glass-border: rgba(255, 255, 255, .78);
+      --earth-shadow: 0 12px 30px rgba(126, 107, 81, .13);
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 0% 10%, rgba(242, 255, 190, .72), transparent 38%),
+        radial-gradient(ellipse at 100% 0%, rgba(255, 211, 169, .68), transparent 42%),
+        linear-gradient(112deg, #eff5c9 0%, #f6efd9 48%, #f9dfc7 100%);
+      background-attachment: fixed;
+      color: #5a5147;
+    }
+    .container, .history-section {
+      background: rgba(255, 255, 255, .54);
+      border: 1px solid rgba(255, 255, 255, .82);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(128, 111, 87, .12), inset 0 1px 0 rgba(255,255,255,.75);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+    }
+    .header { border-bottom-color: rgba(151, 132, 105, .2); }
+    .header-title, .history-header h3 { color: #665747; }
+    .spks-no-box .label, .signature-text, .login-field label { color: #786650; }
+    .spks-no-box input, .search-box input, .login-field input,
+    .harga-box input, .input-col input {
+      background: rgba(255, 255, 255, .62);
+      border-color: rgba(184, 164, 135, .32);
+      color: #5a5147;
+      border-radius: 13px;
+    }
+    .form-table, .harga-table, .section2-container {
+      border-color: rgba(255,255,255,.8);
+      border-radius: 16px;
+      background: rgba(255,255,255,.38);
+    }
+    .form-table td, .harga-table td { border-color: rgba(177, 157, 128, .2); }
+    .label-col, .colon-col { background: rgba(255,255,255,.34); color: #74634f; }
+    .harga-table { background: rgba(245, 241, 216, .46); }
+    .harga-box label { color: #858765; }
+    .image-upload-col { background: rgba(255,255,255,.38); border-left-color: rgba(177,157,128,.22); }
+    .image-preview-box { background: rgba(255,255,255,.54); border-color: rgba(177,157,128,.42); }
+    .btn, .btn-page, .btn-upload-label, .btn-logout, .btn-action {
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 13px;
+      background: linear-gradient(135deg, #a99a78, #8d9270);
+      color: #fffdf6;
+      box-shadow: 0 6px 15px rgba(131, 119, 91, .14);
+    }
+    .btn-excel { background: linear-gradient(135deg, #a1a982, #818c69); }
+    .btn-import { background: linear-gradient(135deg, #c1a27e, #a88b6b); }
+    .btn-json-export { background: linear-gradient(135deg, #a8a184, #88866c); }
+    .btn-json-import { background: linear-gradient(135deg, #c2a78b, #a78d73); }
+    .btn-cancel { background: #aaa294 !important; }
+    .btn-logout { background: #b58c7d; }
+    .note { background: rgba(255, 239, 224, .62); color: #986d58; border-color: rgba(201,157,128,.35); }
+    .history-table th { background: rgba(255,255,255,.55); color: #6d5d4c; }
+    .history-table th, .history-table td { border-color: rgba(177,157,128,.2); }
+    .history-table tbody tr:nth-child(even) { background: rgba(255,255,255,.2); }
+    .history-table tbody tr:hover { background: rgba(255,255,255,.42); }
+    .pagination-container { border-top-color: rgba(177,157,128,.22); }
+    .pagination-info { color: #84735e; }
+    .login-overlay {
+      background:
+        radial-gradient(ellipse at 0% 8%, rgba(238,255,190,.65), transparent 40%),
+        radial-gradient(ellipse at 100% 0%, rgba(255,210,168,.62), transparent 45%),
+        rgba(242, 239, 220, .36);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .login-card {
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(255,255,255,.86);
+      border-radius: 26px;
+      box-shadow: 0 20px 55px rgba(139,120,91,.16), inset 0 1px 0 rgba(255,255,255,.9);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+    }
+    .login-card h2 { color: #665747; }
+    .login-card h2::after { color: #9b8971; }
+    .remember-row { color: #84735e; }
+    .remember-row input { accent-color: #9b9d79; }
+    .login-submit { background: linear-gradient(110deg, #a9aa80, #c4a486); }
+    #imgZoomPreview { background: rgba(255,255,255,.8); border-color: rgba(255,255,255,.9); }
+    @media print {
+      body { background: #fff !important; }
+      .container, .history-section { background: #fff !important; box-shadow: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Element Pop-up Zoom Mengambang -->
+  <div id="imgZoomPreview">
+    <img id="imgZoomTag" src="" alt="Zoom Preview">
+  </div>
+
+  <!-- Modal Login -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <h2>Login SPKS</h2>
+      <div id="loginError" class="login-error">Username atau password salah!</div>
+      <form onsubmit="prosesLogin(event)">
+        <div class="login-field">
+          <label for="username">Username</label>
+          <input type="text" id="username" required autocomplete="off">
+        </div>
+        <div class="login-field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password">
+        </div>
+        <label class="remember-row" for="rememberMe">
+          <input type="checkbox" id="rememberMe">
+          <span>Ingat saya</span>
+        </label>
+        <button type="submit" class="btn login-submit" style="width: 100%; margin-top: 10px;">MASUK</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Form SPKS Utama -->
+  <div class="container" id="formContainer">
+    <div class="header">
+      <div>
+        <img src="HFI logo.png" alt="HomeFashions Lifestyle Inspirations" class="logo-left-img">
+      </div>
+      <div class="header-title">SPKS ( SURAT PERINTAH KERJA SAMPLE )</div>
+      <div class="spks-no-box">
+        <div class="label">NO. SPKS :</div>
+        <input type="text" id="noSpks" placeholder="121226-533">
+        <span class="user-info-badge" id="userInfoBadge"></span>
+        <div><button type="button" class="btn-logout" onclick="logout()">Log Out</button></div>
+      </div>
+    </div>
+
+    <!-- Form Input Section -->
+    <table class="form-table">
+      <tr><td class="label-col">PO / Buyer</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="poBuyer"></td></tr>
+      <tr><td class="label-col">Tanggal SPKS</td><td class="colon-col">:</td><td class="input-col"><input type="date" id="tglSpks" onchange="generateNoSpksIfNew()"></td></tr>
+      <tr><td class="label-col">Tanggal Selesai SPKS</td><td class="colon-col">:</td><td class="input-col"><input type="date" id="tglSelesaiSpks"></td></tr>
+      <tr><td class="label-col">PENGRAJIN/SUB</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="pengrajin"></td></tr>
+    </table>
+
+    <table class="harga-table">
+      <tr>
+        <td style="width: 50%;"><div class="harga-box"><label>Harga Sample Rp :</label><input type="number" id="hargaSample" placeholder="0"></div></td>
+        <td style="width: 50%;"><div class="harga-box"><label>Harga Revisi Rp :</label><input type="number" id="hargaProduksi" placeholder="0"></div></td>
+      </tr>
+    </table>
+
+    <div class="section2-container">
+      <table class="form-table">
+        <tr><td class="label-col">Nama Item</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="namaItem"></td></tr>
+        <tr><td class="label-col">Jumlah Item</td><td class="colon-col">:</td><td class="input-col"><input type="number" id="jumlahItem"></td></tr>
+        <tr><td class="label-col">Ukuran</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="ukuran"></td></tr>
+        <tr><td class="label-col">Material 1</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="material1"></td></tr>
+        <tr><td class="label-col">Material 2</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="material2"></td></tr>
+        <tr><td class="label-col">Material 3</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="material3"></td></tr>
+        <tr><td class="label-col">Berat ( KG )</td><td class="colon-col">:</td><td class="input-col"><input type="number" step="0.01" id="berat" placeholder="0"></td></tr>
+        <tr><td class="label-col">Keterangan</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="keterangan"></td></tr>
+      </table>
+
+      <div class="image-upload-col">
+        <div class="image-preview-box" id="previewContainer">
+          <span class="image-placeholder-text" id="placeholderText">Gambar Item</span>
+          <img id="imgPreview" src="" style="display:none;" alt="Preview Item">
+        </div>
+        <label for="inputGambar" class="btn-upload-label" id="lblGambar">Pilih Gambar</label>
+        <input type="file" id="inputGambar" accept="image/*" style="display:none;" onchange="previewImage(this)">
+        <button type="button" id="btnHapusGambar" onclick="hapusGambar()" style="display:none; margin-top:4px; background:none; border:none; color:#dc2626; cursor:pointer; font-size:10.5px; text-decoration:underline;">Hapus Gambar</button>
+      </div>
+    </div>
+
+    <div class="note">*Ajuan harga revisi terjadi apabila sampel yang sudah dibuat ada permintaan perbaikan (Perbaikan dari pabrik)</div>
+
+    <div class="footer">
+      <div class="signature-box"><div class="signature-line"></div><div class="signature-text">Pembuat SPKS</div></div>
+      <div class="button-group">
+        <button class="btn" id="btnSimpan" onclick="simpanData()">SIMPAN DATA</button>
+        <button class="btn btn-cancel" id="btnBatal" onclick="batalEdit()" style="display:none;">BATAL EDIT</button>
+        <button class="btn btn-excel" onclick="unduhExcelLangsung()">UNDUH EXCEL</button>
+        <button class="btn" style="background-color: #0284c7;" onclick="window.print()">CETAK / PDF</button>
+      </div>
+      <div class="signature-box"><div class="signature-line"></div><div class="signature-text">Penerima SPKS</div></div>
+    </div>
+  </div>
+
+  <!-- Table Data IndexedDB -->
+  <div class="history-section">
+    <div class="history-header">
+      <h3>Daftar Data SPKS Tersimpan (IndexedDB - High Capacity)</h3>
+      <div class="history-toolbar">
+        <label for="fileImportExcel" class="btn btn-import" id="btnImportExcelLabel" style="display: inline-block; cursor: pointer;">Import Excel</label>
+        <input type="file" id="fileImportExcel" accept=".xlsx, .xls, .csv" style="display:none;" onchange="importExcelData(event)">
+        <button class="btn btn-excel" onclick="unduhSemuaExcel()">Export Excel</button>
+
+        <label for="fileImportJson" class="btn btn-json-import" id="btnImportJsonLabel" style="display: inline-block; cursor: pointer;">Import JSON</label>
+        <input type="file" id="fileImportJson" accept=".json,application/json" style="display:none;" onchange="importJsonData(event)">
+        <button class="btn btn-json-export" onclick="exportJsonData()">Export JSON</button>
+
+        <button class="btn" id="btnHapusSemua" style="background-color: #dc2626;" onclick="hapusSemuaData()">Hapus Semua</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" onkeyup="resetPageAndRender()" placeholder="Cari No. SPKS, Buyer, Pengrajin, Nama Item...">
+    </div>
+    <div class="table-responsive">
+      <table class="history-table">
+        <thead>
+          <tr id="headerRow">
+            <th>No</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Pengrajin</th><th>Harga Sample</th><th>Harga Revisi</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Material 1</th><th>Material 2</th><th>Material 3</th><th>Berat (KG)</th><th>Keterangan</th><th id="thAksi">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelSimpan"></tbody>
+      </table>
+    </div>
+
+    <!-- Tombol & Info Paginasi -->
+    <div class="pagination-container">
+      <div class="pagination-info" id="paginationInfo">Menampilkan 0-0 dari 0 data</div>
+      <div class="pagination-buttons">
+        <button class="btn-page" id="btnPrev" onclick="prevPage()">Previous</button>
+        <button class="btn-page" id="btnNext" onclick="nextPage()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== INDEXEDDB HIGH CAPACITY CONFIG =====
+    const DB_NAME = "SPKS_HighCapacity_DB";
+    const DB_VERSION = 1;
+    const STORE_NAME = "spks";
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            const store = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+            store.createIndex("no_spks", "no_spks", { unique: false });
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function dbGetAll() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.id - a.id));
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGetById(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(Number(id));
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbUpsertSingle(payload, targetId = null) {
+      const db = await openDB();
+      const allData = await dbGetAll();
+
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const normNo = (payload.no_spks || "").trim().toLowerCase();
+        const existing = normNo ? allData.find(d => (d.no_spks || "").trim().toLowerCase() === normNo) : null;
+
+        if (targetId) {
+          payload.id = Number(targetId);
+          store.put(payload);
+        } else if (existing) {
+          payload.id = existing.id;
+          if (!payload.gambar && existing.gambar) payload.gambar = existing.gambar;
+          store.put(payload);
+        } else {
+          store.add(payload);
+        }
+
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    /**
+     * Import data (Excel / JSON):
+     * - Mengisi otomatis No. SPKS jika kosong.
+     * - Hanya meng-update data yang sudah ada berdasarkan No. SPKS (anti-duplikat).
+     * - Jika data di IndexedDB masih kosong, baris pertama (atau semua baris unik) dapat ditambahkan sebagai data awal agar import langsung berfungsi.
+     */
+    async function dbImportUpdateOrSeed(rows) {
+      const db = await openDB();
+      const existingList = await dbGetAll();
+      const existingMap = new Map();
+
+      existingList.forEach(item => {
+        const key = (item.no_spks || "").trim().toLowerCase();
+        if (key) existingMap.set(key, item);
+      });
+
+      const isDbEmpty = existingList.length === 0;
+      let updatedCount = 0;
+      let insertedCount = 0;
+      let skippedCount = 0;
+      const seenKeys = new Set();
+
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+
+        rows.forEach((row, idx) => {
+          let noSpksFinal = (row.no_spks || "").trim();
+          if (!noSpksFinal) {
+            noSpksFinal = buildNoSpksString(row.tgl_spks, idx + 1);
+          }
+
+          const key = noSpksFinal.toLowerCase();
+          if (seenKeys.has(key)) {
+            skippedCount++;
+            return;
+          }
+          seenKeys.add(key);
+
+          const normalizedRecord = {
+            no_spks: noSpksFinal,
+            po_buyer: row.po_buyer || "",
+            tgl_spks: row.tgl_spks || null,
+            tgl_selesai_spks: row.tgl_selesai_spks || null,
+            pengrajin: row.pengrajin || "",
+            harga_sample: row.harga_sample !== undefined && row.harga_sample !== "" && row.harga_sample !== null ? Number(row.harga_sample) : null,
+            harga_produksi: row.harga_produksi !== undefined && row.harga_produksi !== "" && row.harga_produksi !== null ? Number(row.harga_produksi) : null,
+            nama_item: row.nama_item || "",
+            jumlah_item: row.jumlah_item !== undefined && row.jumlah_item !== "" && row.jumlah_item !== null ? parseInt(row.jumlah_item) : null,
+            ukuran: row.ukuran || "",
+            material1: row.material1 || "",
+            material2: row.material2 || "",
+            material3: row.material3 || "",
+            berat: row.berat !== undefined && row.berat !== "" && row.berat !== null ? Number(row.berat) : null,
+            keterangan: row.keterangan || "",
+            gambar: row.gambar || ""
+          };
+
+          if (existingMap.has(key)) {
+            const oldItem = existingMap.get(key);
+            const merged = {
+              ...oldItem,
+              no_spks: normalizedRecord.no_spks,
+              po_buyer: normalizedRecord.po_buyer !== "" ? normalizedRecord.po_buyer : oldItem.po_buyer,
+              tgl_spks: normalizedRecord.tgl_spks || oldItem.tgl_spks,
+              tgl_selesai_spks: normalizedRecord.tgl_selesai_spks || oldItem.tgl_selesai_spks,
+              pengrajin: normalizedRecord.pengrajin !== "" ? normalizedRecord.pengrajin : oldItem.pengrajin,
+              harga_sample: normalizedRecord.harga_sample !== null ? normalizedRecord.harga_sample : oldItem.harga_sample,
+              harga_produksi: normalizedRecord.harga_produksi !== null ? normalizedRecord.harga_produksi : oldItem.harga_produksi,
+              nama_item: normalizedRecord.nama_item !== "" ? normalizedRecord.nama_item : oldItem.nama_item,
+              jumlah_item: normalizedRecord.jumlah_item !== null ? normalizedRecord.jumlah_item : oldItem.jumlah_item,
+              ukuran: normalizedRecord.ukuran !== "" ? normalizedRecord.ukuran : oldItem.ukuran,
+              material1: normalizedRecord.material1 !== "" ? normalizedRecord.material1 : oldItem.material1,
+              material2: normalizedRecord.material2 !== "" ? normalizedRecord.material2 : oldItem.material2,
+              material3: normalizedRecord.material3 !== "" ? normalizedRecord.material3 : oldItem.material3,
+              berat: normalizedRecord.berat !== null ? normalizedRecord.berat : oldItem.berat,
+              keterangan: normalizedRecord.keterangan !== "" ? normalizedRecord.keterangan : oldItem.keterangan,
+              gambar: normalizedRecord.gambar || oldItem.gambar || ""
+            };
+            store.put(merged);
+            updatedCount++;
+          } else if (isDbEmpty) {
+            store.add(normalizedRecord);
+            existingMap.set(key, normalizedRecord);
+            insertedCount++;
+          } else {
+            // Mode anti-duplikat / update-only saat database sudah berisi data
+            skippedCount++;
+          }
+        });
+
+        tx.oncomplete = () => resolve({ updatedCount, insertedCount, skippedCount });
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbDelete(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(Number(id));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbDeleteAll() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // ===== AKUN HAK AKSES ROLE =====
+    const USERS = [
+      { username: "admin", password: "123", role: "admin" },
+      { username: "RUDIYANTO", password: "123", role: "user" },
+      { username: "viewer", password: "123", role: "user2" }
+    ];
+
+    let editId = null;
+    let base64Gambar = "";
+    let currentPage = 1;
+    const rowsPerPage = 10;
+
+    function showZoom(e, src) {
+      const zoomBox = document.getElementById('imgZoomPreview');
+      const zoomImg = document.getElementById('imgZoomTag');
+      if (!src) return;
+      zoomImg.src = src;
+      zoomBox.style.display = 'block';
+      moveZoom(e);
+    }
+
+    function moveZoom(e) {
+      const zoomBox = document.getElementById('imgZoomPreview');
+      const offset = 15;
+      let left = e.clientX + offset;
+      let top = e.clientY + offset;
+      if (left + 300 > window.innerWidth) left = e.clientX - 300;
+      if (top + 300 > window.innerHeight) top = e.clientY - 300;
+      zoomBox.style.left = left + 'px';
+      zoomBox.style.top = top + 'px';
+    }
+
+    function hideZoom() {
+      document.getElementById('imgZoomPreview').style.display = 'none';
+    }
+
+    function cekStatusLogin() {
+      // Sesi tab selalu diutamakan; localStorage dipakai hanya jika "Ingat saya" dipilih.
+      let loggedRole = sessionStorage.getItem('spks_logged_role');
+      let loggedUser = sessionStorage.getItem('spks_logged_user');
+
+      if (!loggedRole) {
+        loggedRole = localStorage.getItem('spks_logged_role');
+        loggedUser = localStorage.getItem('spks_logged_user');
+        if (loggedRole && loggedUser) {
+          sessionStorage.setItem('spks_logged_role', loggedRole);
+          sessionStorage.setItem('spks_logged_user', loggedUser);
+          document.getElementById('rememberMe').checked = true;
+        }
+      }
+
+      const overlay = document.getElementById('loginOverlay');
+      if (loggedRole && loggedUser) {
+        overlay.style.display = 'none';
+        document.getElementById('userInfoBadge').innerText = `[ Login: ${loggedUser} (${loggedRole.toUpperCase()}) ]`;
+        terapkanAksesRole(loggedRole);
+      } else {
+        overlay.style.display = 'flex';
+      }
+    }
+
+    function prosesLogin(event) {
+      event.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const foundUser = USERS.find(u => u.username.toLowerCase() === user.toLowerCase() && u.password === pass);
+
+      if (foundUser) {
+        sessionStorage.setItem('spks_logged_role', foundUser.role);
+        sessionStorage.setItem('spks_logged_user', foundUser.username);
+
+        if (document.getElementById('rememberMe').checked) {
+          localStorage.setItem('spks_logged_role', foundUser.role);
+          localStorage.setItem('spks_logged_user', foundUser.username);
+        } else {
+          localStorage.removeItem('spks_logged_role');
+          localStorage.removeItem('spks_logged_user');
+        }
+
+        document.getElementById('loginError').style.display = 'none';
+        cekStatusLogin();
+        tampilkanData();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('spks_logged_role');
+      sessionStorage.removeItem('spks_logged_user');
+      localStorage.removeItem('spks_logged_role');
+      localStorage.removeItem('spks_logged_user');
+      document.getElementById('rememberMe').checked = false;
+      cekStatusLogin();
+    }
+
+    function terapkanAksesRole(role) {
+      const isUser2 = (role === 'user2');
+      const isAdmin = (role === 'admin');
+
+      document.getElementById('btnSimpan').disabled = isUser2;
+      document.getElementById('btnImportExcelLabel').style.display = isUser2 ? 'none' : 'inline-block';
+      document.getElementById('btnImportJsonLabel').style.display = isUser2 ? 'none' : 'inline-block';
+      document.getElementById('btnHapusSemua').style.display = isAdmin ? 'inline-block' : 'none';
+      document.getElementById('thAksi').style.display = isUser2 ? 'none' : 'table-cell';
+    }
+
+    function buildNoSpksString(tglInput, seqNumber = null) {
+      let dateObj = tglInput ? new Date(tglInput) : new Date();
+      if (isNaN(dateObj.getTime())) dateObj = new Date();
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const yy = String(dateObj.getFullYear()).slice(-2);
+      const seq = seqNumber
+        ? String(seqNumber).padStart(3, '0')
+        : String(Math.floor(Math.random() * 999) + 1).padStart(3, '0');
+      return `${dd}${mm}${yy}-${seq}`;
+    }
+
+    function generateNoSpks() {
+      const tglInput = document.getElementById('tglSpks').value;
+      document.getElementById('noSpks').value = buildNoSpksString(tglInput);
+    }
+
+    function generateNoSpksIfNew() {
+      if (!editId) generateNoSpks();
+    }
+
+    function previewImage(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          base64Gambar = e.target.result;
+          document.getElementById('imgPreview').src = base64Gambar;
+          document.getElementById('imgPreview').style.display = 'block';
+          document.getElementById('placeholderText').style.display = 'none';
+          document.getElementById('btnHapusGambar').style.display = 'inline-block';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function hapusGambar() {
+      base64Gambar = "";
+      document.getElementById('inputGambar').value = "";
+      document.getElementById('imgPreview').src = "";
+      document.getElementById('imgPreview').style.display = 'none';
+      document.getElementById('placeholderText').style.display = 'block';
+      document.getElementById('btnHapusGambar').style.display = 'none';
+    }
+
+    // ===== CRUD INDEXEDDB =====
+    async function simpanData() {
+      if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
+
+      let noSpksVal = document.getElementById('noSpks').value.trim();
+      if (!noSpksVal) {
+        noSpksVal = buildNoSpksString(document.getElementById('tglSpks').value);
+        document.getElementById('noSpks').value = noSpksVal;
+      }
+
+      const payload = {
+        no_spks: noSpksVal,
+        po_buyer: document.getElementById('poBuyer').value.trim(),
+        tgl_spks: document.getElementById('tglSpks').value || null,
+        tgl_selesai_spks: document.getElementById('tglSelesaiSpks').value || null,
+        pengrajin: document.getElementById('pengrajin').value.trim(),
+        harga_sample: document.getElementById('hargaSample').value ? parseFloat(document.getElementById('hargaSample').value) : null,
+        harga_produksi: document.getElementById('hargaProduksi').value ? parseFloat(document.getElementById('hargaProduksi').value) : null,
+        nama_item: document.getElementById('namaItem').value.trim(),
+        jumlah_item: document.getElementById('jumlahItem').value ? parseInt(document.getElementById('jumlahItem').value) : null,
+        ukuran: document.getElementById('ukuran').value.trim(),
+        material1: document.getElementById('material1').value.trim(),
+        material2: document.getElementById('material2').value.trim(),
+        material3: document.getElementById('material3').value.trim(),
+        berat: document.getElementById('berat').value ? parseFloat(document.getElementById('berat').value) : null,
+        keterangan: document.getElementById('keterangan').value.trim(),
+        gambar: base64Gambar
+      };
+
+      if (!payload.nama_item && !payload.po_buyer) {
+        alert("Isi setidaknya PO / Buyer atau Nama Item!");
+        return;
+      }
+
+      try {
+        await dbUpsertSingle(payload, editId);
+        alert("Data SPKS Berhasil Tersimpan di IndexedDB!");
+        resetForm();
+        tampilkanData();
+      } catch (err) {
+        alert("Gagal menyimpan data ke IndexedDB: " + err.message);
+      }
+    }
+
+    function resetPageAndRender() {
+      currentPage = 1;
+      tampilkanData();
+    }
+
+    async function tampilkanData() {
+      const tbody = document.getElementById('tabelSimpan');
+      const currentRole = sessionStorage.getItem('spks_logged_role');
+      const keyword = (document.getElementById('searchInput').value || '').toLowerCase();
+
+      const listData = await dbGetAll();
+      tbody.innerHTML = '';
+
+      if (!listData || listData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="18" style="text-align:center; color:#64748b;">Belum ada data tersimpan di IndexedDB</td></tr>`;
+        document.getElementById('paginationInfo').innerText = 'Menampilkan 0 dari 0 data';
+        document.getElementById('btnPrev').disabled = true;
+        document.getElementById('btnNext').disabled = true;
+        return;
+      }
+
+      const filteredData = listData.filter(item => {
+        const itemString = `${item.no_spks} ${item.po_buyer} ${item.nama_item} ${item.pengrajin}`.toLowerCase();
+        return !keyword || itemString.includes(keyword);
+      });
+
+      if (filteredData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="18" style="text-align:center; color:#64748b;">Data tidak ditemukan</td></tr>`;
+        document.getElementById('paginationInfo').innerText = 'Menampilkan 0 dari 0 data';
+        document.getElementById('btnPrev').disabled = true;
+        document.getElementById('btnNext').disabled = true;
+        return;
+      }
+
+      const totalItems = filteredData.length;
+      const totalPages = Math.ceil(totalItems / rowsPerPage);
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIndex = (currentPage - 1) * rowsPerPage;
+      const endIndex = Math.min(startIndex + rowsPerPage, totalItems);
+      const pageData = filteredData.slice(startIndex, endIndex);
+
+      pageData.forEach((item, index) => {
+        const fotoTag = item.gambar
+          ? `<img src="${item.gambar}" style="width:32px; height:32px; object-fit:cover; cursor:pointer; border-radius:3px;" onmouseover="showZoom(event, this.src)" onmousemove="moveZoom(event)" onmouseout="hideZoom()">`
+          : '-';
+
+        let tdAksi = (currentRole !== 'user2') ? `<td>
+          <button class="btn-action" style="background-color:#2563eb;" onclick="editData(${item.id})">Edit</button>
+          <button class="btn-action" style="background-color:#dc2626;" onclick="hapusData(${item.id})">Hapus</button>
+        </td>` : '';
+
+        tbody.innerHTML += `<tr>
+          <td>${startIndex + index + 1}</td>
+          <td>${fotoTag}</td>
+          <td><b>${item.no_spks || '-'}</b></td>
+          <td>${item.po_buyer || '-'}</td>
+          <td>${item.tgl_spks || '-'}</td>
+          <td>${item.tgl_selesai_spks || '-'}</td>
+          <td>${item.pengrajin || '-'}</td>
+          <td>${item.harga_sample ? 'Rp ' + Number(item.harga_sample).toLocaleString('id-ID') : '-'}</td>
+          <td>${item.harga_produksi ? 'Rp ' + Number(item.harga_produksi).toLocaleString('id-ID') : '-'}</td>
+          <td>${item.nama_item || '-'}</td>
+          <td>${item.jumlah_item || '-'}</td>
+          <td>${item.ukuran || '-'}</td>
+          <td>${item.material1 || '-'}</td>
+          <td>${item.material2 || '-'}</td>
+          <td>${item.material3 || '-'}</td>
+          <td>${item.berat ? item.berat + ' KG' : '-'}</td>
+          <td>${item.keterangan || '-'}</td>
+          ${tdAksi}
+        </tr>`;
+      });
+
+      document.getElementById('paginationInfo').innerText = `Menampilkan ${startIndex + 1}-${endIndex} dari ${totalItems} data (Halaman ${currentPage} / ${totalPages})`;
+      document.getElementById('btnPrev').disabled = (currentPage === 1);
+      document.getElementById('btnNext').disabled = (currentPage === totalPages);
+    }
+
+    function nextPage() { currentPage++; tampilkanData(); }
+    function prevPage() { currentPage--; tampilkanData(); }
+
+    async function editData(id) {
+      if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
+      const data = await dbGetById(id);
+      if (!data) return;
+
+      editId = id;
+      document.getElementById('noSpks').value = data.no_spks || '';
+      document.getElementById('poBuyer').value = data.po_buyer || '';
+      document.getElementById('tglSpks').value = data.tgl_spks || '';
+      document.getElementById('tglSelesaiSpks').value = data.tgl_selesai_spks || '';
+      document.getElementById('pengrajin').value = data.pengrajin || '';
+      document.getElementById('hargaSample').value = data.harga_sample || '';
+      document.getElementById('hargaProduksi').value = data.harga_produksi || '';
+      document.getElementById('namaItem').value = data.nama_item || '';
+      document.getElementById('jumlahItem').value = data.jumlah_item || '';
+      document.getElementById('ukuran').value = data.ukuran || '';
+      document.getElementById('material1').value = data.material1 || '';
+      document.getElementById('material2').value = data.material2 || '';
+      document.getElementById('material3').value = data.material3 || '';
+      document.getElementById('berat').value = data.berat || '';
+      document.getElementById('keterangan').value = data.keterangan || '';
+
+      if (data.gambar) {
+        base64Gambar = data.gambar;
+        document.getElementById('imgPreview').src = base64Gambar;
+        document.getElementById('imgPreview').style.display = 'block';
+        document.getElementById('placeholderText').style.display = 'none';
+        document.getElementById('btnHapusGambar').style.display = 'inline-block';
+      } else {
+        hapusGambar();
+      }
+
+      document.getElementById('btnSimpan').innerText = 'UPDATE DATA';
+      document.getElementById('btnBatal').style.display = 'inline-block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function hapusData(id) {
+      if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
+      if (confirm("Yakin ingin menghapus data ini dari IndexedDB?")) {
+        await dbDelete(id);
+        tampilkanData();
+      }
+    }
+
+    async function hapusSemuaData() {
+      if (sessionStorage.getItem('spks_logged_role') !== 'admin') {
+        alert("Akses ditolak: Hanya Admin yang dapat menghapus seluruh data!");
+        return;
+      }
+      if (confirm("Yakin ingin menghapus SELURUH data dari IndexedDB?")) {
+        await dbDeleteAll();
+        resetForm();
+        tampilkanData();
+        alert("Semua data berhasil dihapus dari IndexedDB!");
+      }
+    }
+
+    // ===== EXPORT & IMPORT EXCEL =====
+    async function unduhExcelLangsung() {
+      const workbook = new ExcelJS.Workbook();
+      const ws = workbook.addWorksheet('SPKS Item');
+
+      ws.columns = [
+        { header: 'No SPKS', key: 'noSpks', width: 16 },
+        { header: 'PO / Buyer', key: 'poBuyer', width: 20 },
+        { header: 'Tanggal SPKS', key: 'tglSpks', width: 15 },
+        { header: 'Pengrajin', key: 'pengrajin', width: 20 },
+        { header: 'Nama Item', key: 'namaItem', width: 25 },
+        { header: 'Harga Sample', key: 'hargaSample', width: 18 },
+        { header: 'Harga Revisi', key: 'hargaProduksi', width: 18 }
+      ];
+
+      ws.addRow({
+        noSpks: document.getElementById('noSpks').value,
+        poBuyer: document.getElementById('poBuyer').value,
+        tglSpks: document.getElementById('tglSpks').value,
+        pengrajin: document.getElementById('pengrajin').value,
+        namaItem: document.getElementById('namaItem').value,
+        hargaSample: document.getElementById('hargaSample').value ? Number(document.getElementById('hargaSample').value) : "",
+        hargaProduksi: document.getElementById('hargaProduksi').value ? Number(document.getElementById('hargaProduksi').value) : ""
+      });
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      saveAs(new Blob([buffer]), `SPKS_${document.getElementById('noSpks').value || 'Doc'}.xlsx`);
+    }
+
+    async function unduhSemuaExcel() {
+      const listData = await dbGetAll();
+      if (!listData || listData.length === 0) {
+        alert("Tidak ada data di IndexedDB untuk diunduh!");
+        return;
+      }
+
+      const workbook = new ExcelJS.Workbook();
+      const ws = workbook.addWorksheet('Rekap SPKS');
+
+      ws.columns = [
+        { header: 'No', key: 'no', width: 6 },
+        { header: 'No. SPKS', key: 'noSpks', width: 16 },
+        { header: 'PO / Buyer', key: 'poBuyer', width: 20 },
+        { header: 'Tanggal SPKS', key: 'tglSpks', width: 15 },
+        { header: 'Tanggal Selesai', key: 'tglSelesaiSpks', width: 15 },
+        { header: 'Pengrajin / SUB', key: 'pengrajin', width: 20 },
+        { header: 'Harga Sample', key: 'hargaSample', width: 18 },
+        { header: 'Harga Revisi', key: 'hargaProduksi', width: 18 },
+        { header: 'Nama Item', key: 'namaItem', width: 25 },
+        { header: 'Jumlah', key: 'jumlahItem', width: 10 },
+        { header: 'Ukuran', key: 'ukuran', width: 15 },
+        { header: 'Material 1', key: 'material1', width: 15 },
+        { header: 'Material 2', key: 'material2', width: 15 },
+        { header: 'Material 3', key: 'material3', width: 15 },
+        { header: 'Berat (KG)', key: 'berat', width: 12 },
+        { header: 'Keterangan', key: 'keterangan', width: 25 }
+      ];
+
+      ws.getRow(1).font = { bold: true, color: { argb: 'FFFFFF' } };
+      ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF16A34A' } };
+
+      listData.forEach((item, index) => {
+        ws.addRow({
+          no: index + 1,
+          noSpks: item.no_spks,
+          poBuyer: item.po_buyer,
+          tglSpks: item.tgl_spks,
+          tglSelesaiSpks: item.tgl_selesai_spks,
+          pengrajin: item.pengrajin,
+          hargaSample: item.harga_sample ? Number(item.harga_sample) : "",
+          hargaProduksi: item.harga_produksi ? Number(item.harga_produksi) : "",
+          namaItem: item.nama_item,
+          jumlahItem: item.jumlah_item ? Number(item.jumlah_item) : "",
+          ukuran: item.ukuran,
+          material1: item.material1,
+          material2: item.material2,
+          material3: item.material3,
+          berat: item.berat ? Number(item.berat) : "",
+          keterangan: item.keterangan
+        });
+      });
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      saveAs(new Blob([buffer]), `Rekap_SPKS_${new Date().getTime()}.xlsx`);
+    }
+
+    function normalizeRowFromObject(row, getVal) {
+      return {
+        no_spks: String(getVal(row, "no_spks", "No. SPKS", "No SPKS", "noSpks") || "").trim(),
+        po_buyer: String(getVal(row, "po_buyer", "PO / Buyer", "PO/Buyer", "Buyer", "poBuyer") || "").trim(),
+        tgl_spks: String(getVal(row, "tgl_spks", "Tanggal SPKS", "Tgl SPKS") || "").trim() || null,
+        tgl_selesai_spks: String(getVal(row, "tgl_selesai_spks", "Tanggal Selesai", "Tgl Selesai") || "").trim() || null,
+        pengrajin: String(getVal(row, "pengrajin", "Pengrajin / SUB", "Pengrajin") || "").trim(),
+        harga_sample: getVal(row, "harga_sample", "Harga Sample") !== "" && getVal(row, "harga_sample", "Harga Sample") !== null ? parseFloat(getVal(row, "harga_sample", "Harga Sample")) : null,
+        harga_produksi: getVal(row, "harga_produksi", "Harga Revisi") !== "" && getVal(row, "harga_produksi", "Harga Revisi") !== null ? parseFloat(getVal(row, "harga_produksi", "Harga Revisi")) : null,
+        nama_item: String(getVal(row, "nama_item", "Nama Item") || "").trim(),
+        jumlah_item: getVal(row, "jumlah_item", "Jumlah") !== "" && getVal(row, "jumlah_item", "Jumlah") !== null ? parseInt(getVal(row, "jumlah_item", "Jumlah")) : null,
+        ukuran: String(getVal(row, "ukuran", "Ukuran") || "").trim(),
+        material1: String(getVal(row, "material1", "Material 1") || "").trim(),
+        material2: String(getVal(row, "material2", "Material 2") || "").trim(),
+        material3: String(getVal(row, "material3", "Material 3") || "").trim(),
+        berat: getVal(row, "berat", "Berat (KG)", "Berat") !== "" && getVal(row, "berat", "Berat (KG)", "Berat") !== null ? parseFloat(getVal(row, "berat", "Berat (KG)", "Berat")) : null,
+        keterangan: String(getVal(row, "keterangan", "Keterangan") || "").trim(),
+        gambar: String(getVal(row, "gambar", "Gambar") || "").trim()
+      };
+    }
+
+    function importExcelData(event) {
+      if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+          if (jsonRows.length === 0) {
+            alert("File Excel kosong!");
+            return;
+          }
+
+          const getVal = (row, ...keys) => {
+            for (let k of keys) {
+              for (let key in row) {
+                if (key.trim().toLowerCase() === k.trim().toLowerCase()) return row[key];
+              }
+            }
+            return null;
+          };
+
+          const firstRow = jsonRows[0];
+          const firstNoSpks = String(getVal(firstRow, "no_spks", "No. SPKS", "No SPKS", "noSpks") || "").trim();
+          const firstTglSpks = String(getVal(firstRow, "tgl_spks", "Tanggal SPKS", "Tgl SPKS") || "").trim();
+          if (!editId) {
+            document.getElementById('noSpks').value = firstNoSpks || buildNoSpksString(firstTglSpks, 1);
+          }
+
+          const parsedBatch = jsonRows
+            .map(row => normalizeRowFromObject(row, getVal))
+            .filter(item => item.no_spks || item.nama_item || item.po_buyer);
+
+          const { updatedCount, insertedCount, skippedCount } = await dbImportUpdateOrSeed(parsedBatch);
+          alert(
+            `Import Excel selesai (Anti-Duplikat):\n` +
+            `- ${updatedCount} data berhasil di-update.\n` +
+            `- ${insertedCount} data baru ditambahkan.\n` +
+            `- ${skippedCount} data dilewati (duplikat / tidak cocok).`
+          );
+          tampilkanData();
+        } catch (err) {
+          alert("Gagal mengimpor file Excel: " + err.message);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // ===== EXPORT & IMPORT JSON =====
+    async function exportJsonData() {
+      const listData = await dbGetAll();
+      if (!listData || listData.length === 0) {
+        alert("Tidak ada data di IndexedDB untuk di-export ke JSON!");
+        return;
+      }
+
+      const cleanData = listData.map(({ id, ...rest }) => rest);
+      const exportPayload = {
+        app: "SPKS_HighCapacity_DB",
+        exported_at: new Date().toISOString(),
+        total: cleanData.length,
+        data: cleanData
+      };
+
+      const jsonStr = JSON.stringify(exportPayload, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      saveAs(blob, `SPKS_Backup_${new Date().toISOString().slice(0, 10)}.json`);
+    }
+
+    function importJsonData(event) {
+      if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsedJson = JSON.parse(e.target.result);
+          const rawRows = Array.isArray(parsedJson)
+            ? parsedJson
+            : (Array.isArray(parsedJson?.data) ? parsedJson.data : []);
+
+          if (rawRows.length === 0) {
+            alert("File JSON kosong atau format tidak valid!");
+            return;
+          }
+
+          const getVal = (row, ...keys) => {
+            for (let k of keys) {
+              for (let key in row) {
+                if (key.trim().toLowerCase() === k.trim().toLowerCase()) return row[key];
+              }
+            }
+            return null;
+          };
+
+          const firstRow = rawRows[0];
+          const firstNoSpks = String(getVal(firstRow, "no_spks", "No. SPKS", "No SPKS", "noSpks") || "").trim();
+          const firstTglSpks = String(getVal(firstRow, "tgl_spks", "Tanggal SPKS", "Tgl SPKS") || "").trim();
+          if (!editId) {
+            document.getElementById('noSpks').value = firstNoSpks || buildNoSpksString(firstTglSpks, 1);
+          }
+
+          const normalizedBatch = rawRows
+            .map(row => normalizeRowFromObject(row, getVal))
+            .filter(item => item.no_spks || item.nama_item || item.po_buyer);
+
+          const { updatedCount, insertedCount, skippedCount } = await dbImportUpdateOrSeed(normalizedBatch);
+          alert(
+            `Import JSON selesai (Anti-Duplikat):\n` +
+            `- ${updatedCount} data berhasil di-update.\n` +
+            `- ${insertedCount} data baru ditambahkan.\n` +
+            `- ${skippedCount} data dilewati (duplikat / tidak cocok).`
+          );
+          tampilkanData();
+        } catch (err) {
+          alert("Gagal membaca file JSON: " + err.message);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetForm() {
+      editId = null;
+      document.getElementById('poBuyer').value = '';
+      document.getElementById('tglSpks').value = '';
+      document.getElementById('tglSelesaiSpks').value = '';
+      document.getElementById('pengrajin').value = '';
+      document.getElementById('hargaSample').value = '';
+      document.getElementById('hargaProduksi').value = '';
+      document.getElementById('namaItem').value = '';
+      document.getElementById('jumlahItem').value = '';
+      document.getElementById('ukuran').value = '';
+      document.getElementById('material1').value = '';
+      document.getElementById('material2').value = '';
+      document.getElementById('material3').value = '';
+      document.getElementById('berat').value = '';
+      document.getElementById('keterangan').value = '';
+      hapusGambar();
+      document.getElementById('btnSimpan').innerText = 'SIMPAN DATA';
+      document.getElementById('btnBatal').style.display = 'none';
+      generateNoSpks();
+    }
+
+    function batalEdit() { resetForm(); }
+
+    window.onload = async function() {
+      cekStatusLogin();
+      await tampilkanData();
+      generateNoSpks();
+    };
+  </script>
+</body>
+</html>
