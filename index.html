@@ -37,9 +37,9 @@
     .image-placeholder-text { color: #64748b; font-size: 11px; font-weight: 600; text-align: center; padding: 4px; }
     .btn-upload-label { background-color: #2563eb; color: #ffffff; padding: 5px 12px; font-size: 11px; font-weight: 700; border-radius: 4px; cursor: pointer; display: inline-block; text-align: center; }
     .note { color: #dc2626; font-size: 11px; font-weight: 900; margin-top: 6px; line-height: 1.4; text-align: left; background-color: #fef2f2; padding: 6px 10px; border-radius: 4px; border: 1px solid #fca5a5; }
-    .footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 32px; gap: 20px; flex-wrap: wrap; }
-    .signature-box { text-align: center; width: 220px; }
-    .signature-line { border-bottom: 2px solid #334155; height: 76px; margin-bottom: 8px; }
+    .footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 25px; gap: 15px; flex-wrap: wrap; }
+    .signature-box { text-align: center; width: 180px; }
+    .signature-line { border-bottom: 2px solid #334155; margin-bottom: 6px; }
     .signature-text { font-size: 11.5px; font-weight: 800; color: #1e293b; }
     .button-group { display: flex; gap: 8px; margin-bottom: 2px; flex-wrap: wrap; justify-content: center; }
     .btn { background-color: #2563eb; color: #ffffff; border: none; border-radius: 4px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
@@ -445,7 +445,7 @@
       .container, .history-section { background: #fff !important; box-shadow: none !important; }
     }
 
-    /* ===== STATUS PENGERJAAN SAMPLE ===== */
+    /* ===== STATUS PENGERJAAN SAMPLE & UI ENHANCEMENTS ===== */
     .status-section {
       margin-bottom: 10px;
       padding: 10px 14px;
@@ -551,33 +551,57 @@
       color: #ffffff;
       box-shadow: 0 3px 8px rgba(105, 112, 79, .28);
     }
+
+    /* Warna Masing-masing Tahapan Status pada Tabel */
     .status-badge {
       display: inline-block;
-      padding: 3px 8px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 10.5px;
       font-weight: 800;
       white-space: nowrap;
       border: 1px solid transparent;
+      letter-spacing: 0.2px;
     }
-    .st-spks { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
-    .st-kerja { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-    .st-rangka-in { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
-    .st-anyam-in { background: #fae8ff; color: #86198f; border-color: #f0abfc; }
-    .st-rangka-ok { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
-    .st-anyam-ok { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
-    .st-finishing { background: #fef9c3; color: #854d0e; border-color: #fde047; }
-    .st-review { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .status-select-inline {
-      padding: 3px 6px;
-      border-radius: 7px;
+    select.status-select-table {
+      appearance: auto;
+      padding: 4px 8px;
+      border-radius: 999px;
       font-size: 10.5px;
-      font-weight: 700;
-      border: 1px solid rgba(177, 157, 128, .4);
-      background: rgba(255,255,255,.85);
-      color: #493a2c;
+      font-weight: 800;
       cursor: pointer;
+      outline: none;
+      max-width: 175px;
+      transition: filter .15s ease, transform .15s ease;
     }
+    select.status-select-table:hover {
+      filter: brightness(1.06);
+    }
+    select.status-select-table option {
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 700;
+    }
+    .st-spks { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }          /* Biru */
+    .st-kerja { background: #eab308; color: #1e293b; border-color: #ca8a04; }         /* Kuning */
+    .st-rangka-in { background: #38bdf8; color: #0c4a6e; border-color: #0284c7; }     /* Biru Muda */
+    .st-anyam-in { background: #f97316; color: #ffffff; border-color: #ea580c; }      /* Orange */
+    .st-rangka-ok { background: #0d9488; color: #ffffff; border-color: #0f766e; }     /* Teal */
+    .st-anyam-ok { background: #d97706; color: #ffffff; border-color: #b45309; }      /* Amber Tua */
+    .st-finishing { background: #8b5cf6; color: #ffffff; border-color: #7c3aed; }     /* Ungu */
+    .st-review { background: #16a34a; color: #ffffff; border-color: #15803d; }        /* Hijau */
+
+
+    /* Warna Dinamis Dropdown List Filter Status Sample */
+    #filterStatus.st-spks { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+    #filterStatus.st-kerja { background: #eab308; color: #1e293b; border-color: #ca8a04; }
+    #filterStatus.st-rangka-in { background: #38bdf8; color: #0c4a6e; border-color: #0284c7; }
+    #filterStatus.st-anyam-in { background: #f97316; color: #ffffff; border-color: #ea580c; }
+    #filterStatus.st-rangka-ok { background: #0d9488; color: #ffffff; border-color: #0f766e; }
+    #filterStatus.st-anyam-ok { background: #d97706; color: #ffffff; border-color: #b45309; }
+    #filterStatus.st-finishing { background: #8b5cf6; color: #ffffff; border-color: #7c3aed; }
+    #filterStatus.st-review { background: #16a34a; color: #ffffff; border-color: #15803d; }
+
     .search-box select {
       padding: 8px 12px;
       font-size: 12.5px;
@@ -590,17 +614,288 @@
       min-width: 210px;
       cursor: pointer;
     }
+
+    /* Jarak Tanda Tangan Lebih Luas */
+    .footer {
+      margin-top: 42px;
+      padding-top: 10px;
+    }
+    .signature-box {
+      width: 210px;
+    }
+    .signature-line {
+      height: 68px;
+      border-bottom: 2px solid #475569;
+      margin-bottom: 8px;
+    }
+
+    /* ===== SIDEBAR AKSES CEPAT ===== */
+    .app-layout {
+      display: flex;
+      width: 100%;
+      max-width: 1380px;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .sidebar {
+      width: 235px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 18px;
+      background: rgba(255, 255, 255, .58);
+      border: 1px solid rgba(255, 255, 255, .84);
+      border-radius: 22px;
+      padding: 18px 14px;
+      box-shadow: 0 12px 32px rgba(128, 111, 87, .12), inset 0 1px 0 rgba(255,255,255,.78);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      transition: transform .25s ease, width .25s ease;
+      z-index: 900;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(151, 132, 105, .22);
+    }
+    .sidebar-brand-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #5d4936;
+      letter-spacing: 0.4px;
+    }
+    .sidebar-group-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #8c7a64;
+      margin: 12px 6px 6px;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sidebar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      background: rgba(255, 255, 255, .48);
+      color: #5a5147;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .sidebar-btn:hover {
+      background: rgba(255, 255, 255, .88);
+      transform: translateX(2px);
+      box-shadow: 0 4px 10px rgba(126, 107, 81, .1);
+    }
+    .sidebar-btn.active-nav {
+      background: linear-gradient(135deg, #a99a78, #8d9270);
+      color: #ffffff;
+      border-color: rgba(255,255,255,.5);
+    }
+    .sidebar-count {
+      background: rgba(112, 84, 61, .14);
+      color: #5d4936;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .sidebar-btn.active-nav .sidebar-count {
+      background: rgba(255, 255, 255, .28);
+      color: #ffffff;
+    }
+    .main-content-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .main-content-area .container,
+    .main-content-area .history-section {
+      max-width: 100%;
+    }
+    .mobile-sidebar-toggle {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1100;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.8);
+      background: linear-gradient(135deg, #a99a78, #8d9270);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(73, 58, 44, .28);
+      cursor: pointer;
+    }
+    @media (max-width: 980px) {
+      .app-layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        bottom: 12px;
+        width: 260px;
+        overflow-y: auto;
+        transform: translateX(-115%);
+        z-index: 1200;
+        background: rgba(252, 249, 242, .96);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+
+    /* ===== POP-UP MODAL PREVIEW GAMBAR (KLIK) ===== */
+    .img-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 25, 20, .72);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      z-index: 100000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .img-modal-overlay.show {
+      display: flex;
+    }
+    .img-modal-card {
+      position: relative;
+      background: rgba(255, 253, 248, .96);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 20px;
+      padding: 16px 18px 18px;
+      max-width: min(92vw, 680px);
+      max-height: 90vh;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: popScale .18s ease-out;
+    }
+    @keyframes popScale {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .img-modal-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(151, 132, 105, .22);
+      padding-bottom: 8px;
+    }
+    .img-modal-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #5d4936;
+    }
+    .img-modal-close {
+      background: #b58c7d;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .img-modal-close:hover {
+      filter: brightness(1.08);
+    }
+    .img-modal-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      max-height: 74vh;
+      width: 100%;
+    }
+    .img-modal-body img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(177, 157, 128, .3);
+      background: #ffffff;
+    }
+
     @media print {
-      .status-section { display: none !important; }
+      .status-section,
+      .sidebar,
+      .mobile-sidebar-toggle,
+      .img-modal-overlay {
+        display: none !important;
+      }
+      .app-layout {
+        display: block !important;
+        max-width: 100% !important;
+      }
+      .main-content-area {
+        display: block !important;
+        width: 100% !important;
+      }
+      .footer {
+        margin-top: 48px !important;
+      }
+      .signature-line {
+        height: 75px !important;
+        border-bottom: 2px solid #334155 !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Element Pop-up Zoom Mengambang -->
+  <!-- Element Pop-up Zoom Mengambang (Hover) -->
   <div id="imgZoomPreview">
     <img id="imgZoomTag" src="" alt="Zoom Preview">
   </div>
+
+  <!-- Modal Pop-up Preview Gambar (Klik) -->
+  <div id="imgClickModal" class="img-modal-overlay" onclick="tutupModalGambar(event)">
+    <div class="img-modal-card" onclick="event.stopPropagation()">
+      <div class="img-modal-header">
+        <span class="img-modal-title" id="imgModalCaption">Preview Gambar Item</span>
+        <button type="button" class="img-modal-close" onclick="tutupModalGambar()">Tutup ✕</button>
+      </div>
+      <div class="img-modal-body">
+        <img id="imgModalFull" src="" alt="Full Preview Item">
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Toggle Sidebar Mobile -->
+  <button type="button" class="mobile-sidebar-toggle" onclick="toggleSidebar()">☰ Menu SPKS</button>
 
   <!-- Modal Login -->
   <div id="loginOverlay" class="login-overlay">
@@ -625,6 +920,82 @@
     </div>
   </div>
 
+  <div class="app-layout">
+    <!-- Sidebar Navigasi Cepat -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-brand-title">NAVIGASI SPKS</span>
+      </div>
+
+      <div class="sidebar-group-title">Menu Utama</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn" onclick="sidebarScrollTo('formContainer')">
+          <span>📝 Form Input SPKS</span>
+        </button>
+        <button type="button" class="sidebar-btn" onclick="sidebarBuatBaru()">
+          <span>➕ Buat SPKS Baru</span>
+        </button>
+        <button type="button" class="sidebar-btn" onclick="sidebarScrollTo('historySection')">
+          <span>📋 Daftar Data SPKS</span>
+          <span class="sidebar-count" id="sideCountAll">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-group-title">Filter Status Sample</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn active-nav" data-status-nav="" onclick="sidebarFilterStatus('')">
+          <span>Semua Status</span>
+          <span class="sidebar-count" id="sideCountAll2">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="SPKS Dibuat" onclick="sidebarFilterStatus('SPKS Dibuat')">
+          <span>🔵 SPKS Dibuat</span>
+          <span class="sidebar-count" id="sideCountSpks">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Sedang Dikerjakan" onclick="sidebarFilterStatus('Sedang Dikerjakan')">
+          <span>🟡 Sedang Dikerjakan</span>
+          <span class="sidebar-count" id="sideCountKerja">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Rangka Masuk" onclick="sidebarFilterStatus('Rangka Masuk')">
+          <span>🩵 Rangka Masuk</span>
+          <span class="sidebar-count" id="sideCountRangkaIn">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Proses Anyam" onclick="sidebarFilterStatus('Proses Anyam')">
+          <span>🟠 Proses Anyam</span>
+          <span class="sidebar-count" id="sideCountAnyamIn">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Rangka Selesai" onclick="sidebarFilterStatus('Rangka Selesai')">
+          <span>🟢 Rangka Selesai</span>
+          <span class="sidebar-count" id="sideCountRangkaOk">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Anyam Selesai" onclick="sidebarFilterStatus('Anyam Selesai')">
+          <span>🟤 Anyam Selesai</span>
+          <span class="sidebar-count" id="sideCountAnyamOk">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Masuk proses finishing" onclick="sidebarFilterStatus('Masuk proses finishing')">
+          <span>🟣 Proses Finishing</span>
+          <span class="sidebar-count" id="sideCountFinishing">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Sample siap di review" onclick="sidebarFilterStatus('Sample siap di review')">
+          <span>✅ Siap di Review</span>
+          <span class="sidebar-count" id="sideCountReview">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-group-title">Aksi Cepat</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn" onclick="unduhSemuaExcel()">
+          <span>📊 Export Semua Excel</span>
+        </button>
+        <button type="button" class="sidebar-btn" onclick="exportJsonData()">
+          <span>💾 Backup JSON</span>
+        </button>
+        <button type="button" class="sidebar-btn" onclick="window.print()">
+          <span>🖨️ Cetak Form SPKS</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main-content-area">
   <!-- Form SPKS Utama -->
   <div class="container" id="formContainer">
     <div class="header">
@@ -715,7 +1086,7 @@
   </div>
 
   <!-- Table Data IndexedDB -->
-  <div class="history-section">
+  <div class="history-section" id="historySection">
     <div class="history-header">
       <h3>Daftar Data SPKS Tersimpan (IndexedDB - High Capacity)</h3>
       <div class="history-toolbar">
@@ -732,9 +1103,9 @@
     </div>
     <div class="search-box">
       <input type="text" id="searchInput" onkeyup="resetPageAndRender()" placeholder="Cari No. SPKS, Buyer, Pengrajin, Nama Item...">
-      <select id="filterStatus" onchange="resetPageAndRender()">
+      <select id="filterStatus" onchange="syncSidebarFilter(this.value); resetPageAndRender()">
         <option value="">Semua Status Sample</option>
-        <option value="SPKS diberikan">SPKS diberikan</option>
+        <option value="SPKS Dibuat">SPKS Dibuat</option>
         <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
         <option value="Rangka Masuk">Rangka Masuk</option>
         <option value="Proses Anyam">Proses Anyam</option>
@@ -762,6 +1133,9 @@
         <button class="btn-page" id="btnPrev" onclick="prevPage()">Previous</button>
         <button class="btn-page" id="btnNext" onclick="nextPage()">Next</button>
       </div>
+    </div>
+  </div>
+
     </div>
   </div>
 
@@ -881,7 +1255,7 @@
             material3: row.material3 || "",
             berat: row.berat !== undefined && row.berat !== "" && row.berat !== null ? Number(row.berat) : null,
             keterangan: row.keterangan || "",
-            status_sample: row.status_sample || "SPKS diberikan",
+            status_sample: row.status_sample || "SPKS Dibuat",
             ada_rangka: row.ada_rangka !== undefined ? Boolean(row.ada_rangka) : true,
             ada_anyam: row.ada_anyam !== undefined ? Boolean(row.ada_anyam) : true,
             gambar: row.gambar || ""
@@ -906,7 +1280,7 @@
               material3: normalizedRecord.material3 !== "" ? normalizedRecord.material3 : oldItem.material3,
               berat: normalizedRecord.berat !== null ? normalizedRecord.berat : oldItem.berat,
               keterangan: normalizedRecord.keterangan !== "" ? normalizedRecord.keterangan : oldItem.keterangan,
-              status_sample: normalizedRecord.status_sample || oldItem.status_sample || "SPKS diberikan",
+              status_sample: normalizedRecord.status_sample || oldItem.status_sample || "SPKS Dibuat",
               ada_rangka: normalizedRecord.ada_rangka !== undefined ? normalizedRecord.ada_rangka : (oldItem.ada_rangka !== undefined ? oldItem.ada_rangka : true),
               ada_anyam: normalizedRecord.ada_anyam !== undefined ? normalizedRecord.ada_anyam : (oldItem.ada_anyam !== undefined ? oldItem.ada_anyam : true),
               gambar: normalizedRecord.gambar || oldItem.gambar || ""
@@ -950,7 +1324,7 @@
 
     // ===== STATUS PENGERJAAN SAMPLE =====
     const ALL_SAMPLE_STATUSES = [
-      { value: "SPKS diberikan", label: "SPKS diberikan", cond: null, badge: "st-spks" },
+      { value: "SPKS Dibuat", label: "SPKS Dibuat", cond: null, badge: "st-spks" },
       { value: "Sedang Dikerjakan", label: "Sedang Dikerjakan", cond: null, badge: "st-kerja" },
       { value: "Rangka Masuk", label: "Rangka Masuk", cond: "rangka", badge: "st-rangka-in" },
       { value: "Proses Anyam", label: "Proses Anyam", cond: "anyam", badge: "st-anyam-in" },
@@ -978,7 +1352,7 @@
       if (!selectEl) return;
       const adaRangka = document.getElementById('adaRangka').checked;
       const adaAnyam = document.getElementById('adaAnyam').checked;
-      const currentVal = preferredValue || selectEl.value || "SPKS diberikan";
+      const currentVal = preferredValue || selectEl.value || "SPKS Dibuat";
 
       const available = getActiveStatuses(adaRangka, adaAnyam);
       selectEl.innerHTML = available
@@ -1066,6 +1440,89 @@
 
     function hideZoom() {
       document.getElementById('imgZoomPreview').style.display = 'none';
+    }
+
+    // ===== POP-UP MODAL GAMBAR (KLIK) =====
+    function bukaModalGambar(src, caption = 'Preview Gambar Item') {
+      if (!src) return;
+      hideZoom();
+      document.getElementById('imgModalFull').src = src;
+      document.getElementById('imgModalCaption').innerText = caption || 'Preview Gambar Item';
+      document.getElementById('imgClickModal').classList.add('show');
+    }
+
+    function tutupModalGambar(event = null) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('imgClickModal').classList.remove('show');
+      document.getElementById('imgModalFull').src = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') tutupModalGambar();
+    });
+
+    // ===== SIDEBAR NAVIGASI & STATISTIK =====
+    function toggleSidebar() {
+      document.getElementById('appSidebar').classList.toggle('open');
+    }
+
+    function closeSidebarMobile() {
+      document.getElementById('appSidebar').classList.remove('open');
+    }
+
+    function sidebarScrollTo(elementId) {
+      closeSidebarMobile();
+      const el = document.getElementById(elementId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function sidebarBuatBaru() {
+      resetForm();
+      sidebarScrollTo('formContainer');
+    }
+
+    function sidebarFilterStatus(statusVal) {
+      document.getElementById('filterStatus').value = statusVal;
+      applyFilterStatusColor(statusVal);
+      document.querySelectorAll('[data-status-nav]').forEach(btn => {
+        btn.classList.toggle('active-nav', btn.getAttribute('data-status-nav') === statusVal);
+      });
+      resetPageAndRender();
+      sidebarScrollTo('historySection');
+    }
+
+    function applyFilterStatusColor(val) {
+      const sel = document.getElementById('filterStatus');
+      if (!sel) return;
+      const allBadgeClasses = ALL_SAMPLE_STATUSES.map(s => s.badge);
+      sel.classList.remove(...allBadgeClasses);
+      if (val) {
+        sel.classList.add(getStatusBadgeClass(val));
+      }
+    }
+
+    function syncSidebarFilter(val) {
+      applyFilterStatusColor(val);
+      document.querySelectorAll('[data-status-nav]').forEach(btn => {
+        btn.classList.toggle('active-nav', btn.getAttribute('data-status-nav') === val);
+      });
+    }
+
+    function updateSidebarStats(listData) {
+      const total = listData.length;
+      const countBy = (st) => listData.filter(d => (d.status_sample || 'SPKS Dibuat').toLowerCase() === st.toLowerCase()).length;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+
+      setTxt('sideCountAll', total);
+      setTxt('sideCountAll2', total);
+      setTxt('sideCountSpks', countBy('SPKS Dibuat'));
+      setTxt('sideCountKerja', countBy('Sedang Dikerjakan'));
+      setTxt('sideCountRangkaIn', countBy('Rangka Masuk'));
+      setTxt('sideCountAnyamIn', countBy('Proses Anyam'));
+      setTxt('sideCountRangkaOk', countBy('Rangka Selesai'));
+      setTxt('sideCountAnyamOk', countBy('Anyam Selesai'));
+      setTxt('sideCountFinishing', countBy('Masuk proses finishing'));
+      setTxt('sideCountReview', countBy('Sample siap di review'));
     }
 
     function cekStatusLogin() {
@@ -1211,7 +1668,7 @@
         material3: document.getElementById('material3').value.trim(),
         berat: document.getElementById('berat').value ? parseFloat(document.getElementById('berat').value) : null,
         keterangan: document.getElementById('keterangan').value.trim(),
-        status_sample: document.getElementById('statusSample').value || "SPKS diberikan",
+        status_sample: document.getElementById('statusSample').value || "SPKS Dibuat",
         ada_rangka: document.getElementById('adaRangka').checked,
         ada_anyam: document.getElementById('adaAnyam').checked,
         gambar: base64Gambar
@@ -1244,6 +1701,7 @@
       const statusFilter = (document.getElementById('filterStatus').value || '').toLowerCase();
 
       const listData = await dbGetAll();
+      updateSidebarStats(listData || []);
       tbody.innerHTML = '';
 
       if (!listData || listData.length === 0) {
@@ -1255,7 +1713,7 @@
       }
 
       const filteredData = listData.filter(item => {
-        const st = (item.status_sample || 'SPKS diberikan').toLowerCase();
+        const st = (item.status_sample || 'SPKS Dibuat').toLowerCase();
         const itemString = `${item.no_spks} ${item.po_buyer} ${item.nama_item} ${item.pengrajin} ${st}`.toLowerCase();
         const matchKeyword = !keyword || itemString.includes(keyword);
         const matchStatus = !statusFilter || st === statusFilter;
@@ -1280,25 +1738,27 @@
       const pageData = filteredData.slice(startIndex, endIndex);
 
       pageData.forEach((item, index) => {
+        const safeTitle = (item.no_spks ? item.no_spks + ' - ' : '') + (item.nama_item || 'Gambar Item');
         const fotoTag = item.gambar
-          ? `<img src="${item.gambar}" style="width:32px; height:32px; object-fit:cover; cursor:pointer; border-radius:3px;" onmouseover="showZoom(event, this.src)" onmousemove="moveZoom(event)" onmouseout="hideZoom()">`
+          ? `<img src="${item.gambar}" data-caption="${safeTitle.replace(/"/g, '&quot;')}" style="width:36px; height:36px; object-fit:cover; cursor:pointer; border-radius:6px; border:1px solid rgba(112,84,61,.35);" title="Klik untuk perbesar gambar" onclick="bukaModalGambar(this.src, this.dataset.caption)" onmouseover="showZoom(event, this.src)" onmousemove="moveZoom(event)" onmouseout="hideZoom()">`
           : '-';
 
-        const statusVal = item.status_sample || 'SPKS diberikan';
+        const statusVal = item.status_sample || 'SPKS Dibuat';
         const badgeCls = getStatusBadgeClass(statusVal);
-        const itemRangka = item.ada_rangka !== undefined ? item.ada_rangka : true;
-        const itemAnyam = item.ada_anyam !== undefined ? item.ada_anyam : true;
-        const rowStatuses = getActiveStatuses(itemRangka, itemAnyam);
-        const hasValInRow = rowStatuses.some(s => s.value === statusVal);
-        const optsList = hasValInRow ? rowStatuses : [{ value: statusVal, label: statusVal }, ...rowStatuses];
-
-        const statusCell = (currentRole !== 'user2')
-          ? `<td>
-              <select class="status-select-inline ${badgeCls}" onchange="ubahStatusLangsung(${item.id}, this.value)" title="Ubah status pengerjaan sample">
-                ${optsList.map(s => `<option value="${s.value}" ${s.value === statusVal ? 'selected' : ''}>${s.label}</option>`).join('')}
-              </select>
-            </td>`
-          : `<td><span class="status-badge ${badgeCls}">${statusVal}</span></td>`;
+        let statusCell = '';
+        if (currentRole !== 'user2') {
+          const itemStatuses = getActiveStatuses(item.ada_rangka !== false, item.ada_anyam !== false);
+          if (!itemStatuses.some(s => s.value.toLowerCase() === statusVal.toLowerCase())) {
+            const matchedFull = ALL_SAMPLE_STATUSES.find(s => s.value.toLowerCase() === statusVal.toLowerCase());
+            if (matchedFull) itemStatuses.push(matchedFull);
+          }
+          const optionsHtml = itemStatuses.map(s =>
+            `<option value="${s.value}" ${s.value.toLowerCase() === statusVal.toLowerCase() ? 'selected' : ''}>${s.label}</option>`
+          ).join('');
+          statusCell = `<td><select class="status-badge status-select-table ${badgeCls}" onchange="ubahStatusLangsung(${item.id}, this.value)" title="Ubah status sample">${optionsHtml}</select></td>`;
+        } else {
+          statusCell = `<td><span class="status-badge ${badgeCls}">${statusVal}</span></td>`;
+        }
 
         let tdAksi = (currentRole !== 'user2') ? `<td>
           <button class="btn-action" style="background-color:#2563eb;" onclick="editData(${item.id})">Edit</button>
@@ -1354,7 +1814,7 @@
       document.getElementById('keterangan').value = data.keterangan || '';
       document.getElementById('adaRangka').checked = data.ada_rangka !== undefined ? Boolean(data.ada_rangka) : true;
       document.getElementById('adaAnyam').checked = data.ada_anyam !== undefined ? Boolean(data.ada_anyam) : true;
-      updateStatusOptions(data.status_sample || 'SPKS diberikan');
+      updateStatusOptions(data.status_sample || 'SPKS Dibuat');
 
       if (data.gambar) {
         base64Gambar = data.gambar;
@@ -1426,7 +1886,7 @@
         namaItem: document.getElementById('namaItem').value,
         hargaSample: document.getElementById('hargaSample').value ? Number(document.getElementById('hargaSample').value) : "",
         hargaProduksi: document.getElementById('hargaProduksi').value ? Number(document.getElementById('hargaProduksi').value) : "",
-        statusSample: document.getElementById('statusSample').value || "SPKS diberikan"
+        statusSample: document.getElementById('statusSample').value || "SPKS Dibuat"
       });
 
       const buffer = await workbook.xlsx.writeBuffer();
@@ -1484,7 +1944,7 @@
           material3: item.material3,
           berat: item.berat ? Number(item.berat) : "",
           keterangan: item.keterangan,
-          statusSample: item.status_sample || "SPKS diberikan"
+          statusSample: item.status_sample || "SPKS Dibuat"
         });
       });
 
@@ -1509,7 +1969,10 @@
         material3: String(getVal(row, "material3", "Material 3") || "").trim(),
         berat: getVal(row, "berat", "Berat (KG)", "Berat") !== "" && getVal(row, "berat", "Berat (KG)", "Berat") !== null ? parseFloat(getVal(row, "berat", "Berat (KG)", "Berat")) : null,
         keterangan: String(getVal(row, "keterangan", "Keterangan") || "").trim(),
-        status_sample: String(getVal(row, "status_sample", "Status Sample", "Status") || "SPKS diberikan").trim() || "SPKS diberikan",
+        status_sample: (() => {
+          const rawSt = String(getVal(row, "status_sample", "Status Sample", "Status") || "SPKS Dibuat").trim() || "SPKS Dibuat";
+          return rawSt.toLowerCase() === "spks diberikan" ? "SPKS Dibuat" : rawSt;
+        })(),
         ada_rangka: getVal(row, "ada_rangka") !== null && getVal(row, "ada_rangka") !== "" ? Boolean(getVal(row, "ada_rangka")) : true,
         ada_anyam: getVal(row, "ada_anyam") !== null && getVal(row, "ada_anyam") !== "" ? Boolean(getVal(row, "ada_anyam")) : true,
         gambar: String(getVal(row, "gambar", "Gambar") || "").trim()
@@ -1665,7 +2128,7 @@
       document.getElementById('keterangan').value = '';
       document.getElementById('adaRangka').checked = true;
       document.getElementById('adaAnyam').checked = true;
-      updateStatusOptions('SPKS diberikan');
+      updateStatusOptions('SPKS Dibuat');
       hapusGambar();
       document.getElementById('btnSimpan').innerText = 'SIMPAN DATA';
       document.getElementById('btnBatal').style.display = 'none';
@@ -1675,7 +2138,7 @@
     function batalEdit() { resetForm(); }
 
     window.onload = async function() {
-      updateStatusOptions('SPKS diberikan');
+      updateStatusOptions('SPKS Dibuat');
       cekStatusLogin();
       await tampilkanData();
       generateNoSpks();
