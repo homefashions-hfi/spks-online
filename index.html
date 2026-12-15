@@ -1109,9 +1109,9 @@
           <td class="label-col">Anyam</td>
           <td class="colon-col">:</td>
           <td class="input-col"><input type="text" id="material2" placeholder="Anyam"></td>
-          <td class="label-col">Aksessoris</td>
+          <td class="label-col">Finishing</td>
           <td class="colon-col">:</td>
-          <td class="input-col"><input type="text" id="material3" placeholder="Aksessoris"></td>
+          <td class="input-col"><input type="text" id="material3" placeholder="Finishing"></td>
         </tr>
         <tr>
           <td class="label-col">Berat Rangka</td>
@@ -1191,7 +1191,7 @@
       <table class="history-table">
         <thead>
           <tr id="headerRow">
-            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Subkon Rangka</th><th>Subkon Anyam</th><th>Subkon Finishing</th><th>Harga Rangka</th><th>Harga Anyam</th><th>Harga Finishing</th><th>Total Cost</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Rangka</th><th>Anyam</th><th>Aksessoris</th><th>Berat Rangka</th><th>Berat Anyam</th><th>Berat Aksesoris</th><th>NW (KG)</th><th>GW (KG)</th><th>Keterangan</th>
+            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Subkon Rangka</th><th>Subkon Anyam</th><th>Subkon Finishing</th><th>Harga Rangka</th><th>Harga Anyam</th><th>Harga Finishing</th><th>Total Cost</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Rangka</th><th>Anyam</th><th>Finishing</th><th>Berat Rangka</th><th>Berat Anyam</th><th>Berat Aksesoris</th><th>NW (KG)</th><th>GW (KG)</th><th>Keterangan</th>
           </tr>
         </thead>
         <tbody id="tabelSimpan"></tbody>
@@ -2188,7 +2188,7 @@
         'No', 'Status Sample', 'Foto', 'No. SPKS', 'PO / Buyer',
         'Tgl SPKS', 'Tgl Selesai', 'Subkon Rangka', 'Subkon Anyam', 'Subkon Finishing', 'Harga Rangka',
         'Harga Anyam', 'Harga Finishing', 'Total Cost', 'Nama Item',
-        'Jumlah', 'Ukuran', 'Rangka', 'Anyam', 'Aksessoris',
+        'Jumlah', 'Ukuran', 'Rangka', 'Anyam', 'Finishing',
         'Berat Rangka', 'Berat Anyam', 'Berat Aksesoris',
         'NW (KG)', 'GW (KG)', 'Keterangan'
       ];
@@ -2299,10 +2299,10 @@
         ukuran: String(getVal(row, "ukuran", "Ukuran") || "").trim(),
         material1: String(getVal(row, "material1", "Material 1", "Rangka", "rangka") || "").trim(),
         material2: String(getVal(row, "material2", "Material 2", "Anyam", "anyam") || "").trim(),
-        material3: String(getVal(row, "material3", "Material 3", "Aksessoris", "aksessoris", "Aksesori") || "").trim(),
+        material3: String(getVal(row, "material3", "Material 3", "Finishing", "Finishing", "Aksesori") || "").trim(),
         berat: getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== "" && getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== null ? parseFloat(getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat")) : null,
         berat_anyam: getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== "" && getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== null ? parseFloat(getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam")) : null,
-        berat_aksesoris: getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Aksessoris") !== "" && getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Aksessoris") !== null ? parseFloat(getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Aksessoris")) : null,
+        berat_aksesoris: getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing") !== "" && getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing") !== null ? parseFloat(getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing")) : null,
         nw: getVal(row, "nw", "NW (KG)", "NW") !== "" && getVal(row, "nw", "NW (KG)", "NW") !== null ? parseFloat(getVal(row, "nw", "NW (KG)", "NW")) : null,
         gw: getVal(row, "gw", "GW (KG)", "GW") !== "" && getVal(row, "gw", "GW (KG)", "GW") !== null ? parseFloat(getVal(row, "gw", "GW (KG)", "GW")) : null,
         keterangan: String(getVal(row, "keterangan", "Keterangan") || "").trim(),
