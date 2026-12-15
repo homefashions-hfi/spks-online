@@ -23,7 +23,7 @@
     .form-table td { border: 1px solid #64748b; padding: 4px 8px; vertical-align: middle; font-size: 12.5px; }
     .label-col { width: 15%; font-weight: 700; color: #0f172a; background-color: #f1f5f9; white-space: nowrap; }
     .colon-col { width: 12px; text-align: center; font-weight: 700; color: #334155; background-color: #f1f5f9; }
-    .input-col input { width: 100%; border: none; outline: none; font-size: 12.5px; background: #ffffff; color: #0f172a; font-weight: 600; padding: 2px 4px; }
+    .input-col { min-width: 0; } .input-col input { width: 100%; min-width: 0; box-sizing: border-box; border: none; outline: none; font-size: 12.5px; background: #ffffff; color: #0f172a; font-weight: 600; padding: 3px 6px; }
     .harga-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; border: 1.5px solid #0284c7; background-color: #e0f2fe; }
     .harga-table td { border: 1px solid #0284c7; padding: 5px 10px; font-size: 12.5px; vertical-align: middle; }
     .harga-box { display: flex; align-items: center; gap: 6px; }
@@ -983,11 +983,20 @@
 
       <div class="sidebar-group-title">Aksi Cepat</div>
       <nav class="sidebar-nav">
+        <label for="fileImportExcel" class="sidebar-btn" id="btnImportExcelLabel" style="cursor:pointer;">
+          <span>📥 Import Excel</span>
+        </label>
         <button type="button" class="sidebar-btn" onclick="unduhSemuaExcel()">
-          <span>📊 Export Semua Excel</span>
+          <span>📊 Export Excel</span>
         </button>
+        <label for="fileImportJson" class="sidebar-btn" id="btnImportJsonLabel" style="cursor:pointer;">
+          <span>📂 Import JSON</span>
+        </label>
         <button type="button" class="sidebar-btn" onclick="exportJsonData()">
-          <span>💾 Backup JSON</span>
+          <span>💾 Export JSON</span>
+        </button>
+        <button type="button" class="sidebar-btn" id="btnHapusSemua" style="background:rgba(220,38,38,0.14); color:#b91c1c; border-color:rgba(220,38,38,0.3);" onclick="hapusSemuaData()">
+          <span>🗑️ Hapus Semua</span>
         </button>
         <button type="button" class="sidebar-btn" onclick="window.print()">
           <span>🖨️ Cetak Form SPKS</span>
@@ -1027,37 +1036,83 @@
     </table>
 
 
-    <!-- Status Pengerjaan Sample -->
-    <div class="status-section">
-      <div class="status-header-row">
-        <label for="statusSample">Status Pengerjaan Sample :</label>
-        <div class="status-controls">
-          <div class="status-checks">
-            <label title="Centang jika item memiliki proses rangka">
-              <input type="checkbox" id="adaRangka" checked onchange="updateStatusOptions()">
-              <span>Ada Rangka</span>
-            </label>
-            <label title="Centang jika item memiliki proses anyam">
-              <input type="checkbox" id="adaAnyam" checked onchange="updateStatusOptions()">
-              <span>Ada Proses Anyam</span>
-            </label>
-          </div>
-          <select id="statusSample" onchange="renderStatusStepper()"></select>
-        </div>
-      </div>
-      <div class="status-stepper" id="statusStepper"></div>
-    </div>
+    <!-- Kontrol status tersembunyi untuk sinkronisasi form & tabel -->
+    <input type="checkbox" id="adaRangka" checked style="display:none;">
+    <input type="checkbox" id="adaAnyam" checked style="display:none;">
+    <select id="statusSample" style="display:none;">
+      <option value="SPKS Dibuat" selected>SPKS Dibuat</option>
+      <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+      <option value="Rangka Masuk">Rangka Masuk</option>
+      <option value="Proses Anyam">Proses Anyam</option>
+      <option value="Rangka Selesai">Rangka Selesai</option>
+      <option value="Anyam Selesai">Anyam Selesai</option>
+      <option value="Masuk proses finishing">Masuk proses finishing</option>
+      <option value="Sample siap di review">Sample siap di review</option>
+    </select>
 
     <div class="section2-container">
-      <table class="form-table">
-        <tr><td class="label-col">Nama Item</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="namaItem"></td></tr>
-        <tr><td class="label-col">Jumlah Item</td><td class="colon-col">:</td><td class="input-col"><input type="number" id="jumlahItem"></td></tr>
-        <tr><td class="label-col">Ukuran</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="ukuran"></td></tr>
-        <tr><td class="label-col">Material 1</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="material1"></td></tr>
-        <tr><td class="label-col">Material 2</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="material2"></td></tr>
-        <tr><td class="label-col">Material 3</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="material3"></td></tr>
-        <tr><td class="label-col">Berat ( KG )</td><td class="colon-col">:</td><td class="input-col"><input type="number" step="0.01" id="berat" placeholder="0"></td></tr>
-        <tr><td class="label-col">Keterangan</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="keterangan"></td></tr>
+      <table class="form-table" style="table-layout: fixed;">
+        <colgroup>
+          <col style="width: 130px;">
+          <col style="width: 24px;">
+          <col style="width: 1fr;">
+          <col style="width: 130px;">
+          <col style="width: 24px;">
+          <col style="width: 1fr;">
+          <col style="width: 135px;">
+          <col style="width: 24px;">
+          <col style="width: 1fr;">
+        </colgroup>
+        <tr>
+          <td class="label-col">Nama Item</td>
+          <td class="colon-col">:</td>
+          <td class="input-col" colspan="7"><input type="text" id="namaItem" placeholder="Nama item..."></td>
+        </tr>
+        <tr>
+          <td class="label-col">Jumlah Item</td>
+          <td class="colon-col">:</td>
+          <td class="input-col" colspan="7"><input type="number" id="jumlahItem" placeholder="0"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Ukuran</td>
+          <td class="colon-col">:</td>
+          <td class="input-col" colspan="7"><input type="text" id="ukuran" placeholder="P x L x T"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Rangka</td>
+          <td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="material1" placeholder="Rangka"></td>
+          <td class="label-col">Anyam</td>
+          <td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="material2" placeholder="Anyam"></td>
+          <td class="label-col">Aksessoris</td>
+          <td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="material3" placeholder="Aksessoris"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Berat Rangka</td>
+          <td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="berat" placeholder="0 KG"></td>
+          <td class="label-col">Berat Anyam</td>
+          <td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="beratAnyam" placeholder="0 KG"></td>
+          <td class="label-col">Berat Aksesoris</td>
+          <td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="beratAksesoris" placeholder="0 KG"></td>
+        </tr>
+        <tr>
+          <td class="label-col">NW ( KG )</td>
+          <td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="nw" placeholder="0"></td>
+          <td class="label-col">GW ( KG )</td>
+          <td class="colon-col">:</td>
+          <td class="input-col" colspan="4"><input type="number" step="0.01" id="gw" placeholder="0"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Keterangan</td>
+          <td class="colon-col">:</td>
+          <td class="input-col" colspan="7"><input type="text" id="keterangan" placeholder="Keterangan tambahan..."></td>
+        </tr>
       </table>
 
       <div class="image-upload-col">
@@ -1090,15 +1145,8 @@
     <div class="history-header">
       <h3>Daftar Data SPKS Tersimpan (IndexedDB - High Capacity)</h3>
       <div class="history-toolbar">
-        <label for="fileImportExcel" class="btn btn-import" id="btnImportExcelLabel" style="display: inline-block; cursor: pointer;">Import Excel</label>
         <input type="file" id="fileImportExcel" accept=".xlsx, .xls, .csv" style="display:none;" onchange="importExcelData(event)">
-        <button class="btn btn-excel" onclick="unduhSemuaExcel()">Export Excel</button>
-
-        <label for="fileImportJson" class="btn btn-json-import" id="btnImportJsonLabel" style="display: inline-block; cursor: pointer;">Import JSON</label>
         <input type="file" id="fileImportJson" accept=".json,application/json" style="display:none;" onchange="importJsonData(event)">
-        <button class="btn btn-json-export" onclick="exportJsonData()">Export JSON</button>
-
-        <button class="btn" id="btnHapusSemua" style="background-color: #dc2626;" onclick="hapusSemuaData()">Hapus Semua</button>
       </div>
     </div>
     <div class="search-box">
@@ -1119,7 +1167,7 @@
       <table class="history-table">
         <thead>
           <tr id="headerRow">
-            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Pengrajin</th><th>Harga Sample</th><th>Harga Revisi</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Material 1</th><th>Material 2</th><th>Material 3</th><th>Berat (KG)</th><th>Keterangan</th>
+            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Pengrajin</th><th>Harga Sample</th><th>Harga Revisi</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Rangka</th><th>Anyam</th><th>Aksessoris</th><th>Berat Rangka</th><th>Berat Anyam</th><th>Berat Aksesoris</th><th>NW (KG)</th><th>GW (KG)</th><th>Keterangan</th>
           </tr>
         </thead>
         <tbody id="tabelSimpan"></tbody>
@@ -1254,6 +1302,10 @@
             material2: row.material2 || "",
             material3: row.material3 || "",
             berat: row.berat !== undefined && row.berat !== "" && row.berat !== null ? Number(row.berat) : null,
+            berat_anyam: row.berat_anyam !== undefined && row.berat_anyam !== "" && row.berat_anyam !== null ? Number(row.berat_anyam) : null,
+            berat_aksesoris: row.berat_aksesoris !== undefined && row.berat_aksesoris !== "" && row.berat_aksesoris !== null ? Number(row.berat_aksesoris) : null,
+            nw: row.nw !== undefined && row.nw !== "" && row.nw !== null ? Number(row.nw) : null,
+            gw: row.gw !== undefined && row.gw !== "" && row.gw !== null ? Number(row.gw) : null,
             keterangan: row.keterangan || "",
             status_sample: row.status_sample || "SPKS Dibuat",
             ada_rangka: row.ada_rangka !== undefined ? Boolean(row.ada_rangka) : true,
@@ -1279,6 +1331,10 @@
               material2: normalizedRecord.material2 !== "" ? normalizedRecord.material2 : oldItem.material2,
               material3: normalizedRecord.material3 !== "" ? normalizedRecord.material3 : oldItem.material3,
               berat: normalizedRecord.berat !== null ? normalizedRecord.berat : oldItem.berat,
+              berat_anyam: normalizedRecord.berat_anyam !== null ? normalizedRecord.berat_anyam : oldItem.berat_anyam,
+              berat_aksesoris: normalizedRecord.berat_aksesoris !== null ? normalizedRecord.berat_aksesoris : oldItem.berat_aksesoris,
+              nw: normalizedRecord.nw !== null ? normalizedRecord.nw : oldItem.nw,
+              gw: normalizedRecord.gw !== null ? normalizedRecord.gw : oldItem.gw,
               keterangan: normalizedRecord.keterangan !== "" ? normalizedRecord.keterangan : oldItem.keterangan,
               status_sample: normalizedRecord.status_sample || oldItem.status_sample || "SPKS Dibuat",
               ada_rangka: normalizedRecord.ada_rangka !== undefined ? normalizedRecord.ada_rangka : (oldItem.ada_rangka !== undefined ? oldItem.ada_rangka : true),
@@ -1592,9 +1648,9 @@
       document.getElementById('statusSample').disabled = isUser2;
       document.getElementById('adaRangka').disabled = isUser2;
       document.getElementById('adaAnyam').disabled = isUser2;
-      document.getElementById('btnImportExcelLabel').style.display = isUser2 ? 'none' : 'inline-block';
-      document.getElementById('btnImportJsonLabel').style.display = isUser2 ? 'none' : 'inline-block';
-      document.getElementById('btnHapusSemua').style.display = isAdmin ? 'inline-block' : 'none';
+      document.getElementById('btnImportExcelLabel').style.display = isUser2 ? 'none' : 'flex';
+      document.getElementById('btnImportJsonLabel').style.display = isUser2 ? 'none' : 'flex';
+      document.getElementById('btnHapusSemua').style.display = isAdmin ? 'flex' : 'none';
       document.getElementById('thAksi').style.display = isUser2 ? 'none' : 'table-cell';
     }
 
@@ -1667,6 +1723,10 @@
         material2: document.getElementById('material2').value.trim(),
         material3: document.getElementById('material3').value.trim(),
         berat: document.getElementById('berat').value ? parseFloat(document.getElementById('berat').value) : null,
+        berat_anyam: document.getElementById('beratAnyam').value ? parseFloat(document.getElementById('beratAnyam').value) : null,
+        berat_aksesoris: document.getElementById('beratAksesoris').value ? parseFloat(document.getElementById('beratAksesoris').value) : null,
+        nw: document.getElementById('nw').value ? parseFloat(document.getElementById('nw').value) : null,
+        gw: document.getElementById('gw').value ? parseFloat(document.getElementById('gw').value) : null,
         keterangan: document.getElementById('keterangan').value.trim(),
         status_sample: document.getElementById('statusSample').value || "SPKS Dibuat",
         ada_rangka: document.getElementById('adaRangka').checked,
@@ -1705,7 +1765,7 @@
       tbody.innerHTML = '';
 
       if (!listData || listData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="19" style="text-align:center; color:#64748b;">Belum ada data tersimpan di IndexedDB</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="23" style="text-align:center; color:#64748b;">Belum ada data tersimpan di IndexedDB</td></tr>`;
         document.getElementById('paginationInfo').innerText = 'Menampilkan 0 dari 0 data';
         document.getElementById('btnPrev').disabled = true;
         document.getElementById('btnNext').disabled = true;
@@ -1721,7 +1781,7 @@
       });
 
       if (filteredData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="19" style="text-align:center; color:#64748b;">Data tidak ditemukan</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="23" style="text-align:center; color:#64748b;">Data tidak ditemukan</td></tr>`;
         document.getElementById('paginationInfo').innerText = 'Menampilkan 0 dari 0 data';
         document.getElementById('btnPrev').disabled = true;
         document.getElementById('btnNext').disabled = true;
@@ -1760,9 +1820,10 @@
           statusCell = `<td><span class="status-badge ${badgeCls}">${statusVal}</span></td>`;
         }
 
-        let tdAksi = (currentRole !== 'user2') ? `<td>
+        let tdAksi = (currentRole !== 'user2') ? `<td style="white-space:nowrap;">
           <button class="btn-action" style="background-color:#2563eb;" onclick="editData(${item.id})">Edit</button>
           <button class="btn-action" style="background-color:#0284c7;" onclick="cetakData(${item.id})">CETAK</button>
+          <button class="btn-action" style="background-color:#dc2626;" onclick="hapusItemData(${item.id})">Hapus</button>
         </td>` : '';
 
         tbody.innerHTML += `<tr>
@@ -1784,6 +1845,10 @@
           <td>${item.material2 || '-'}</td>
           <td>${item.material3 || '-'}</td>
           <td>${item.berat ? item.berat + ' KG' : '-'}</td>
+          <td>${item.berat_anyam ? item.berat_anyam + ' KG' : '-'}</td>
+          <td>${item.berat_aksesoris ? item.berat_aksesoris + ' KG' : '-'}</td>
+          <td>${item.nw ? item.nw + ' KG' : '-'}</td>
+          <td>${item.gw ? item.gw + ' KG' : '-'}</td>
           <td>${item.keterangan || '-'}</td>
         </tr>`;
       });
@@ -1811,6 +1876,10 @@
       document.getElementById('material2').value = data.material2 || '';
       document.getElementById('material3').value = data.material3 || '';
       document.getElementById('berat').value = data.berat || '';
+      document.getElementById('beratAnyam').value = data.berat_anyam || '';
+      document.getElementById('beratAksesoris').value = data.berat_aksesoris || '';
+      document.getElementById('nw').value = data.nw || '';
+      document.getElementById('gw').value = data.gw || '';
       document.getElementById('keterangan').value = data.keterangan || '';
       document.getElementById('adaRangka').checked = data.ada_rangka !== undefined ? Boolean(data.ada_rangka) : true;
       document.getElementById('adaAnyam').checked = data.ada_anyam !== undefined ? Boolean(data.ada_anyam) : true;
@@ -1847,6 +1916,18 @@
       isiFormDariData(data);
       window.scrollTo({ top: 0, behavior: 'instant' });
       window.print();
+    }
+
+    async function hapusItemData(id) {
+      if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
+      const item = await dbGetById(id);
+      if (!item) return;
+      const label = `${item.no_spks || '-'}${item.nama_item ? ' (' + item.nama_item + ')' : ''}`;
+      if (confirm(`Yakin ingin menghapus data SPKS ${label}?`)) {
+        await dbDelete(id);
+        if (editId === id) resetForm();
+        await tampilkanData();
+      }
     }
 
     async function hapusSemuaData() {
@@ -1915,10 +1996,14 @@
         { header: 'Nama Item', key: 'namaItem', width: 25 },
         { header: 'Jumlah', key: 'jumlahItem', width: 10 },
         { header: 'Ukuran', key: 'ukuran', width: 15 },
-        { header: 'Material 1', key: 'material1', width: 15 },
-        { header: 'Material 2', key: 'material2', width: 15 },
-        { header: 'Material 3', key: 'material3', width: 15 },
-        { header: 'Berat (KG)', key: 'berat', width: 12 },
+        { header: 'Rangka', key: 'material1', width: 15 },
+        { header: 'Anyam', key: 'material2', width: 15 },
+        { header: 'Aksessoris', key: 'material3', width: 15 },
+        { header: 'Berat Rangka (KG)', key: 'berat', width: 16 },
+        { header: 'Berat Anyam (KG)', key: 'beratAnyam', width: 16 },
+        { header: 'Berat Aksesoris (KG)', key: 'beratAksesoris', width: 18 },
+        { header: 'NW (KG)', key: 'nw', width: 12 },
+        { header: 'GW (KG)', key: 'gw', width: 12 },
         { header: 'Keterangan', key: 'keterangan', width: 25 },
         { header: 'Status Sample', key: 'statusSample', width: 24 }
       ];
@@ -1943,6 +2028,10 @@
           material2: item.material2,
           material3: item.material3,
           berat: item.berat ? Number(item.berat) : "",
+          beratAnyam: item.berat_anyam ? Number(item.berat_anyam) : "",
+          beratAksesoris: item.berat_aksesoris ? Number(item.berat_aksesoris) : "",
+          nw: item.nw ? Number(item.nw) : "",
+          gw: item.gw ? Number(item.gw) : "",
           keterangan: item.keterangan,
           statusSample: item.status_sample || "SPKS Dibuat"
         });
@@ -1964,10 +2053,14 @@
         nama_item: String(getVal(row, "nama_item", "Nama Item") || "").trim(),
         jumlah_item: getVal(row, "jumlah_item", "Jumlah") !== "" && getVal(row, "jumlah_item", "Jumlah") !== null ? parseInt(getVal(row, "jumlah_item", "Jumlah")) : null,
         ukuran: String(getVal(row, "ukuran", "Ukuran") || "").trim(),
-        material1: String(getVal(row, "material1", "Material 1") || "").trim(),
-        material2: String(getVal(row, "material2", "Material 2") || "").trim(),
-        material3: String(getVal(row, "material3", "Material 3") || "").trim(),
-        berat: getVal(row, "berat", "Berat (KG)", "Berat") !== "" && getVal(row, "berat", "Berat (KG)", "Berat") !== null ? parseFloat(getVal(row, "berat", "Berat (KG)", "Berat")) : null,
+        material1: String(getVal(row, "material1", "Material 1", "Rangka", "rangka") || "").trim(),
+        material2: String(getVal(row, "material2", "Material 2", "Anyam", "anyam") || "").trim(),
+        material3: String(getVal(row, "material3", "Material 3", "Aksessoris", "aksessoris", "Aksesori") || "").trim(),
+        berat: getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== "" && getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== null ? parseFloat(getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat")) : null,
+        berat_anyam: getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== "" && getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== null ? parseFloat(getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam")) : null,
+        berat_aksesoris: getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Aksessoris") !== "" && getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Aksessoris") !== null ? parseFloat(getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Aksessoris")) : null,
+        nw: getVal(row, "nw", "NW (KG)", "NW") !== "" && getVal(row, "nw", "NW (KG)", "NW") !== null ? parseFloat(getVal(row, "nw", "NW (KG)", "NW")) : null,
+        gw: getVal(row, "gw", "GW (KG)", "GW") !== "" && getVal(row, "gw", "GW (KG)", "GW") !== null ? parseFloat(getVal(row, "gw", "GW (KG)", "GW")) : null,
         keterangan: String(getVal(row, "keterangan", "Keterangan") || "").trim(),
         status_sample: (() => {
           const rawSt = String(getVal(row, "status_sample", "Status Sample", "Status") || "SPKS Dibuat").trim() || "SPKS Dibuat";
@@ -2125,6 +2218,10 @@
       document.getElementById('material2').value = '';
       document.getElementById('material3').value = '';
       document.getElementById('berat').value = '';
+      document.getElementById('beratAnyam').value = '';
+      document.getElementById('beratAksesoris').value = '';
+      document.getElementById('nw').value = '';
+      document.getElementById('gw').value = '';
       document.getElementById('keterangan').value = '';
       document.getElementById('adaRangka').checked = true;
       document.getElementById('adaAnyam').checked = true;
