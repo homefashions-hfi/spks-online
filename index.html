@@ -337,6 +337,12 @@
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
     }
+    @media (max-width: 760px) {
+      .harga-table tr { display: flex; flex-direction: column; }
+      .harga-table td { width: 100% !important; }
+      .status-controls { justify-content: flex-start; }
+      #statusSample { min-width: 0; width: 100%; }
+    }
     @media (max-width: 650px) {
       body { padding: 12px 8px; }
       .container { padding: 16px 12px; border-radius: 14px; }
@@ -1030,25 +1036,35 @@
 
     <table class="harga-table">
       <tr>
-        <td style="width: 50%;"><div class="harga-box"><label>Harga Sample Rp :</label><input type="number" id="hargaSample" placeholder="0"></div></td>
-        <td style="width: 50%;"><div class="harga-box"><label>Harga Revisi Rp :</label><input type="number" id="hargaProduksi" placeholder="0"></div></td>
+        <td style="width: 33.333%;"><div class="harga-box"><label>Harga Rangka Rp. :</label><input type="number" id="hargaRangka" placeholder="0" min="0"></div></td>
+        <td style="width: 33.333%;"><div class="harga-box"><label>Harga Anyam Rp. :</label><input type="number" id="hargaAnyam" placeholder="0" min="0"></div></td>
+        <td style="width: 33.333%;"><div class="harga-box"><label>Harga Aksesoris Rp. :</label><input type="number" id="hargaAksesoris" placeholder="0" min="0"></div></td>
       </tr>
     </table>
 
-
-    <!-- Kontrol status tersembunyi untuk sinkronisasi form & tabel -->
-    <input type="checkbox" id="adaRangka" checked style="display:none;">
-    <input type="checkbox" id="adaAnyam" checked style="display:none;">
-    <select id="statusSample" style="display:none;">
-      <option value="SPKS Dibuat" selected>SPKS Dibuat</option>
-      <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
-      <option value="Rangka Masuk">Rangka Masuk</option>
-      <option value="Proses Anyam">Proses Anyam</option>
-      <option value="Rangka Selesai">Rangka Selesai</option>
-      <option value="Anyam Selesai">Anyam Selesai</option>
-      <option value="Masuk proses finishing">Masuk proses finishing</option>
-      <option value="Sample siap di review">Sample siap di review</option>
-    </select>
+    <!-- Status pengerjaan sample -->
+    <section class="status-section" aria-label="Status Pengerjaan Sample">
+      <div class="status-header-row">
+        <label for="statusSample">Status Pengerjaan Sample :</label>
+        <div class="status-controls">
+          <div class="status-checks">
+            <label><input type="checkbox" id="adaRangka" checked> Ada Rangka</label>
+            <label><input type="checkbox" id="adaAnyam" checked> Ada Proses Anyam</label>
+          </div>
+          <select id="statusSample" aria-label="Status pengerjaan sample" style="display:none;">
+            <option value="SPKS Dibuat" selected>SPKS Dibuat</option>
+            <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+            <option value="Rangka Masuk">Rangka Masuk</option>
+            <option value="Proses Anyam">Proses Anyam</option>
+            <option value="Rangka Selesai">Rangka Selesai</option>
+            <option value="Anyam Selesai">Anyam Selesai</option>
+            <option value="Masuk proses finishing">Masuk proses finishing</option>
+            <option value="Sample siap di review">Sample siap di review</option>
+          </select>
+        </div>
+      </div>
+      <div class="status-stepper" id="statusStepper"></div>
+    </section>
 
     <div class="section2-container">
       <table class="form-table" style="table-layout: fixed;">
@@ -1714,8 +1730,9 @@
         tgl_spks: document.getElementById('tglSpks').value || null,
         tgl_selesai_spks: document.getElementById('tglSelesaiSpks').value || null,
         pengrajin: document.getElementById('pengrajin').value.trim(),
-        harga_sample: document.getElementById('hargaSample').value ? parseFloat(document.getElementById('hargaSample').value) : null,
-        harga_produksi: document.getElementById('hargaProduksi').value ? parseFloat(document.getElementById('hargaProduksi').value) : null,
+        harga_rangka: document.getElementById('hargaRangka').value ? parseFloat(document.getElementById('hargaRangka').value) : null,
+        harga_anyam: document.getElementById('hargaAnyam').value ? parseFloat(document.getElementById('hargaAnyam').value) : null,
+        harga_aksesoris: document.getElementById('hargaAksesoris').value ? parseFloat(document.getElementById('hargaAksesoris').value) : null,
         nama_item: document.getElementById('namaItem').value.trim(),
         jumlah_item: document.getElementById('jumlahItem').value ? parseInt(document.getElementById('jumlahItem').value) : null,
         ukuran: document.getElementById('ukuran').value.trim(),
@@ -1867,8 +1884,9 @@
       document.getElementById('tglSpks').value = data.tgl_spks || '';
       document.getElementById('tglSelesaiSpks').value = data.tgl_selesai_spks || '';
       document.getElementById('pengrajin').value = data.pengrajin || '';
-      document.getElementById('hargaSample').value = data.harga_sample || '';
-      document.getElementById('hargaProduksi').value = data.harga_produksi || '';
+      document.getElementById('hargaRangka').value = data.harga_rangka ?? data.harga_sample ?? '';
+      document.getElementById('hargaAnyam').value = data.harga_anyam ?? data.harga_produksi ?? '';
+      document.getElementById('hargaAksesoris').value = data.harga_aksesoris ?? '';
       document.getElementById('namaItem').value = data.nama_item || '';
       document.getElementById('jumlahItem').value = data.jumlah_item || '';
       document.getElementById('ukuran').value = data.ukuran || '';
@@ -1954,8 +1972,9 @@
         { header: 'Tanggal SPKS', key: 'tglSpks', width: 15 },
         { header: 'Pengrajin', key: 'pengrajin', width: 20 },
         { header: 'Nama Item', key: 'namaItem', width: 25 },
-        { header: 'Harga Sample', key: 'hargaSample', width: 18 },
-        { header: 'Harga Revisi', key: 'hargaProduksi', width: 18 },
+        { header: 'Harga Rangka', key: 'hargaRangka', width: 18 },
+        { header: 'Harga Anyam', key: 'hargaAnyam', width: 18 },
+        { header: 'Harga Aksesoris', key: 'hargaAksesoris', width: 18 },
         { header: 'Status Sample', key: 'statusSample', width: 24 }
       ];
 
@@ -1965,8 +1984,9 @@
         tglSpks: document.getElementById('tglSpks').value,
         pengrajin: document.getElementById('pengrajin').value,
         namaItem: document.getElementById('namaItem').value,
-        hargaSample: document.getElementById('hargaSample').value ? Number(document.getElementById('hargaSample').value) : "",
-        hargaProduksi: document.getElementById('hargaProduksi').value ? Number(document.getElementById('hargaProduksi').value) : "",
+        hargaRangka: document.getElementById('hargaRangka').value ? Number(document.getElementById('hargaRangka').value) : "",
+        hargaAnyam: document.getElementById('hargaAnyam').value ? Number(document.getElementById('hargaAnyam').value) : "",
+        hargaAksesoris: document.getElementById('hargaAksesoris').value ? Number(document.getElementById('hargaAksesoris').value) : "",
         statusSample: document.getElementById('statusSample').value || "SPKS Dibuat"
       });
 
@@ -1991,8 +2011,9 @@
         { header: 'Tanggal SPKS', key: 'tglSpks', width: 15 },
         { header: 'Tanggal Selesai', key: 'tglSelesaiSpks', width: 15 },
         { header: 'Pengrajin / SUB', key: 'pengrajin', width: 20 },
-        { header: 'Harga Sample', key: 'hargaSample', width: 18 },
-        { header: 'Harga Revisi', key: 'hargaProduksi', width: 18 },
+        { header: 'Harga Rangka', key: 'hargaRangka', width: 18 },
+        { header: 'Harga Anyam', key: 'hargaAnyam', width: 18 },
+        { header: 'Harga Aksesoris', key: 'hargaAksesoris', width: 18 },
         { header: 'Nama Item', key: 'namaItem', width: 25 },
         { header: 'Jumlah', key: 'jumlahItem', width: 10 },
         { header: 'Ukuran', key: 'ukuran', width: 15 },
@@ -2019,8 +2040,9 @@
           tglSpks: item.tgl_spks,
           tglSelesaiSpks: item.tgl_selesai_spks,
           pengrajin: item.pengrajin,
-          hargaSample: item.harga_sample ? Number(item.harga_sample) : "",
-          hargaProduksi: item.harga_produksi ? Number(item.harga_produksi) : "",
+          hargaRangka: item.harga_rangka ?? item.harga_sample ?? "",
+          hargaAnyam: item.harga_anyam ?? item.harga_produksi ?? "",
+          hargaAksesoris: item.harga_aksesoris ?? "",
           namaItem: item.nama_item,
           jumlahItem: item.jumlah_item ? Number(item.jumlah_item) : "",
           ukuran: item.ukuran,
@@ -2048,8 +2070,9 @@
         tgl_spks: String(getVal(row, "tgl_spks", "Tanggal SPKS", "Tgl SPKS") || "").trim() || null,
         tgl_selesai_spks: String(getVal(row, "tgl_selesai_spks", "Tanggal Selesai", "Tgl Selesai") || "").trim() || null,
         pengrajin: String(getVal(row, "pengrajin", "Pengrajin / SUB", "Pengrajin") || "").trim(),
-        harga_sample: getVal(row, "harga_sample", "Harga Sample") !== "" && getVal(row, "harga_sample", "Harga Sample") !== null ? parseFloat(getVal(row, "harga_sample", "Harga Sample")) : null,
-        harga_produksi: getVal(row, "harga_produksi", "Harga Revisi") !== "" && getVal(row, "harga_produksi", "Harga Revisi") !== null ? parseFloat(getVal(row, "harga_produksi", "Harga Revisi")) : null,
+        harga_rangka: getVal(row, "harga_rangka", "Harga Rangka", "harga_sample", "Harga Sample") !== "" && getVal(row, "harga_rangka", "Harga Rangka", "harga_sample", "Harga Sample") !== null ? parseFloat(getVal(row, "harga_rangka", "Harga Rangka", "harga_sample", "Harga Sample")) : null,
+        harga_anyam: getVal(row, "harga_anyam", "Harga Anyam", "harga_produksi", "Harga Revisi") !== "" && getVal(row, "harga_anyam", "Harga Anyam", "harga_produksi", "Harga Revisi") !== null ? parseFloat(getVal(row, "harga_anyam", "Harga Anyam", "harga_produksi", "Harga Revisi")) : null,
+        harga_aksesoris: getVal(row, "harga_aksesoris", "Harga Aksesoris") !== "" && getVal(row, "harga_aksesoris", "Harga Aksesoris") !== null ? parseFloat(getVal(row, "harga_aksesoris", "Harga Aksesoris")) : null,
         nama_item: String(getVal(row, "nama_item", "Nama Item") || "").trim(),
         jumlah_item: getVal(row, "jumlah_item", "Jumlah") !== "" && getVal(row, "jumlah_item", "Jumlah") !== null ? parseInt(getVal(row, "jumlah_item", "Jumlah")) : null,
         ukuran: String(getVal(row, "ukuran", "Ukuran") || "").trim(),
@@ -2209,8 +2232,9 @@
       document.getElementById('tglSpks').value = '';
       document.getElementById('tglSelesaiSpks').value = '';
       document.getElementById('pengrajin').value = '';
-      document.getElementById('hargaSample').value = '';
-      document.getElementById('hargaProduksi').value = '';
+      document.getElementById('hargaRangka').value = '';
+      document.getElementById('hargaAnyam').value = '';
+      document.getElementById('hargaAksesoris').value = '';
       document.getElementById('namaItem').value = '';
       document.getElementById('jumlahItem').value = '';
       document.getElementById('ukuran').value = '';
@@ -2236,6 +2260,9 @@
 
     window.onload = async function() {
       updateStatusOptions('SPKS Dibuat');
+      document.getElementById('statusSample').addEventListener('change', renderStatusStepper);
+      document.getElementById('adaRangka').addEventListener('change', () => updateStatusOptions());
+      document.getElementById('adaAnyam').addEventListener('change', () => updateStatusOptions());
       cekStatusLogin();
       await tampilkanData();
       generateNoSpks();
