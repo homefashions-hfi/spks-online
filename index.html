@@ -1079,28 +1079,28 @@
           <span>🟡 SPKS Diterima Subkon</span>
           <span class="sidebar-count" id="sideCountKerja">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Rangka Masuk" onclick="sidebarFilterStatus('Rangka Masuk')">
-          <span>🩵 Rangka Masuk</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Sample Siap" onclick="sidebarFilterStatus('Sample Siap')">
+          <span>🩵 Sample Siap</span>
           <span class="sidebar-count" id="sideCountRangkaIn">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Rangka Selesai" onclick="sidebarFilterStatus('Rangka Selesai')">
-          <span>🟢 Rangka Selesai</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Sample Di ACC" onclick="sidebarFilterStatus('Sample Di ACC')">
+          <span>🟢 Sample Di ACC</span>
           <span class="sidebar-count" id="sideCountRangkaOk">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Proses Anyam" onclick="sidebarFilterStatus('Proses Anyam')">
-          <span>🟠 Proses Anyam</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Anyam Siap" onclick="sidebarFilterStatus('Anyam Siap')">
+          <span>🟠 Anyam Siap</span>
           <span class="sidebar-count" id="sideCountAnyamIn">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Anyam Selesai" onclick="sidebarFilterStatus('Anyam Selesai')">
-          <span>🟤 Anyam Selesai</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Anyam Di ACC" onclick="sidebarFilterStatus('Anyam Di ACC')">
+          <span>🟤 Anyam Di ACC</span>
           <span class="sidebar-count" id="sideCountAnyamOk">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Masuk proses finishing" onclick="sidebarFilterStatus('Masuk proses finishing')">
           <span>🟣 Proses Finishing</span>
           <span class="sidebar-count" id="sideCountFinishing">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sample ACC" onclick="sidebarFilterStatus('Sample ACC')">
-          <span>✅ SAMPLE ACC</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Sample Selesai" onclick="sidebarFilterStatus('Sample Selesai')">
+          <span>✅ SAMPLE SELESAI</span>
           <span class="sidebar-count" id="sideCountReview">0</span>
         </button>
       </nav>
@@ -1175,17 +1175,17 @@
         <div class="status-controls">
           <div class="status-checks">
             <label><input type="checkbox" id="adaRangka" checked> Ada Rangka</label>
-            <label><input type="checkbox" id="adaAnyam" checked> Ada Proses Anyam</label>
+            <label><input type="checkbox" id="adaAnyam" checked> Ada Anyam Siap</label>
           </div>
           <select id="statusSample" aria-label="Status pengerjaan sample" style="display:none;">
             <option value="SPKS Dibuat" selected>SPKS Dibuat</option>
             <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
-            <option value="Rangka Masuk">Rangka Masuk</option>
-            <option value="Rangka Selesai">Rangka Selesai</option>
-            <option value="Proses Anyam">Proses Anyam</option>
-            <option value="Anyam Selesai">Anyam Selesai</option>
+            <option value="Sample Siap">Sample Siap</option>
+            <option value="Sample Di ACC">Sample Di ACC</option>
+            <option value="Anyam Siap">Anyam Siap</option>
+            <option value="Anyam Di ACC">Anyam Di ACC</option>
             <option value="Masuk proses finishing">Masuk proses finishing</option>
-            <option value="Sample ACC">Sample ACC</option>
+            <option value="Sample Selesai">Sample Selesai</option>
           </select>
         </div>
       </div>
@@ -1297,12 +1297,12 @@
         <option value="">Semua Status Sample</option>
         <option value="SPKS Dibuat">SPKS Dibuat</option>
         <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
-        <option value="Rangka Masuk">Rangka Masuk</option>
-        <option value="Rangka Selesai">Rangka Selesai</option>
-        <option value="Proses Anyam">Proses Anyam</option>
-        <option value="Anyam Selesai">Anyam Selesai</option>
+        <option value="Sample Siap">Sample Siap</option>
+        <option value="Sample Di ACC">Sample Di ACC</option>
+        <option value="Anyam Siap">Anyam Siap</option>
+        <option value="Anyam Di ACC">Anyam Di ACC</option>
         <option value="Masuk proses finishing">Masuk proses finishing</option>
-        <option value="Sample ACC">Sample ACC</option>
+        <option value="Sample Selesai">Sample Selesai</option>
       </select>
     </div>
     <div class="table-responsive">
@@ -1470,6 +1470,8 @@
               subkon_rangka: normalizedRecord.subkon_rangka || oldItem.subkon_rangka || "",
               subkon_anyam: normalizedRecord.subkon_anyam || oldItem.subkon_anyam || "",
               subkon_finishing: normalizedRecord.subkon_finishing || oldItem.subkon_finishing || "",
+              harga_rangka: row.harga_rangka !== undefined && row.harga_rangka !== null ? Number(row.harga_rangka) : (oldItem.harga_rangka ?? oldItem.harga_sample),
+              harga_anyam: row.harga_anyam !== undefined && row.harga_anyam !== null ? Number(row.harga_anyam) : (oldItem.harga_anyam ?? oldItem.harga_produksi),
               harga_sample: normalizedRecord.harga_sample !== null ? normalizedRecord.harga_sample : oldItem.harga_sample,
               harga_produksi: normalizedRecord.harga_produksi !== null ? normalizedRecord.harga_produksi : oldItem.harga_produksi,
               nama_item: normalizedRecord.nama_item !== "" ? normalizedRecord.nama_item : oldItem.nama_item,
@@ -1530,12 +1532,12 @@
     const ALL_SAMPLE_STATUSES = [
       { value: "SPKS Dibuat", label: "SPKS Dibuat", cond: null, badge: "st-spks" },
       { value: "SPKS Diterima Subkon", label: "SPKS Diterima Subkon", cond: null, badge: "st-kerja" },
-      { value: "Rangka Masuk", label: "Rangka Masuk", cond: "rangka", badge: "st-rangka-in" },
-      { value: "Rangka Selesai", label: "Rangka Selesai", cond: "rangka", badge: "st-rangka-ok" },
-      { value: "Proses Anyam", label: "Proses Anyam", cond: "anyam", badge: "st-anyam-in" },
-      { value: "Anyam Selesai", label: "Anyam Selesai", cond: "anyam", badge: "st-anyam-ok" },
+      { value: "Sample Siap", label: "Sample Siap", cond: "rangka", badge: "st-rangka-in" },
+      { value: "Sample Di ACC", label: "Sample Di ACC", cond: "rangka", badge: "st-rangka-ok" },
+      { value: "Anyam Siap", label: "Anyam Siap", cond: "anyam", badge: "st-anyam-in" },
+      { value: "Anyam Di ACC", label: "Anyam Di ACC", cond: "anyam", badge: "st-anyam-ok" },
       { value: "Masuk proses finishing", label: "Masuk proses finishing", cond: null, badge: "st-finishing" },
-      { value: "Sample ACC", label: "Sample ACC", cond: null, badge: "st-review" }
+      { value: "Sample Selesai", label: "Sample Selesai", cond: null, badge: "st-review" }
     ];
 
     function getActiveStatuses(adaRangka, adaAnyam) {
@@ -1599,8 +1601,8 @@
       const data = await dbGetById(id);
       if (!data) return;
       data.status_sample = newStatus;
-      if (newStatus === "Rangka Masuk" || newStatus === "Rangka Selesai") data.ada_rangka = true;
-      if (newStatus === "Proses Anyam" || newStatus === "Anyam Selesai") data.ada_anyam = true;
+      if (newStatus === "Sample Siap" || newStatus === "Sample Di ACC") data.ada_rangka = true;
+      if (newStatus === "Anyam Siap" || newStatus === "Anyam Di ACC") data.ada_anyam = true;
       await dbUpsertSingle(data, id);
       if (editId === id) {
         document.getElementById('adaRangka').checked = data.ada_rangka !== false;
@@ -1721,12 +1723,12 @@
       setTxt('sideCountAll2', total);
       setTxt('sideCountSpks', countBy('SPKS Dibuat'));
       setTxt('sideCountKerja', countBy('SPKS Diterima Subkon'));
-      setTxt('sideCountRangkaIn', countBy('Rangka Masuk'));
-      setTxt('sideCountAnyamIn', countBy('Proses Anyam'));
-      setTxt('sideCountRangkaOk', countBy('Rangka Selesai'));
-      setTxt('sideCountAnyamOk', countBy('Anyam Selesai'));
+      setTxt('sideCountRangkaIn', countBy('Sample Siap'));
+      setTxt('sideCountAnyamIn', countBy('Anyam Siap'));
+      setTxt('sideCountRangkaOk', countBy('Sample Di ACC'));
+      setTxt('sideCountAnyamOk', countBy('Anyam Di ACC'));
       setTxt('sideCountFinishing', countBy('Masuk proses finishing'));
-      setTxt('sideCountReview', countBy('Sample ACC'));
+      setTxt('sideCountReview', countBy('Sample Selesai'));
     }
 
     function cekStatusLogin() {
@@ -2432,10 +2434,28 @@
         keterangan: String(getVal(row, "keterangan", "Keterangan") || "").trim(),
         status_sample: (() => {
           const rawSt = String(getVal(row, "status_sample", "Status Sample", "Status") || "SPKS Dibuat").trim() || "SPKS Dibuat";
+          const legacyStatusMap = {
+            "rangka masuk": "Sample Siap",
+            "rangka selesai": "Sample Di ACC",
+            "proses anyam": "Anyam Siap",
+            "anyam selesai": "Anyam Di ACC"
+          };
+          if (legacyStatusMap[rawSt.toLowerCase()]) return legacyStatusMap[rawSt.toLowerCase()];
           return rawSt.toLowerCase() === "spks diberikan" ? "SPKS Dibuat" : rawSt;
         })(),
-        ada_rangka: getVal(row, "ada_rangka") !== null && getVal(row, "ada_rangka") !== "" ? Boolean(getVal(row, "ada_rangka")) : true,
-        ada_anyam: getVal(row, "ada_anyam") !== null && getVal(row, "ada_anyam") !== "" ? Boolean(getVal(row, "ada_anyam")) : true,
+        // Baca nilai boolean JSON secara akurat; Boolean("false") akan salah terbaca sebagai true.
+        ada_rangka: (() => {
+          const value = getVal(row, "ada_rangka", "adaRangka", "Ada Rangka");
+          if (value === null || value === undefined || value === "") return true;
+          if (typeof value === "string") return !["false", "0", "tidak", "no"].includes(value.trim().toLowerCase());
+          return Boolean(value);
+        })(),
+        ada_anyam: (() => {
+          const value = getVal(row, "ada_anyam", "adaAnyam", "Ada Anyam");
+          if (value === null || value === undefined || value === "") return true;
+          if (typeof value === "string") return !["false", "0", "tidak", "no"].includes(value.trim().toLowerCase());
+          return Boolean(value);
+        })(),
         gambar: String(getVal(row, "gambar", "Gambar") || "").trim()
       };
     }
@@ -2551,7 +2571,14 @@
           }
 
           const normalizedBatch = rawRows
-            .map(row => normalizeRowFromObject(row, getVal))
+            .map(row => {
+              const item = normalizeRowFromObject(row, getVal);
+              // Pastikan tahap proses yang tercatat tetap mengaktifkan jenis pekerjaan terkait.
+              // Ini juga kompatibel dengan file backup lama yang belum menyimpan flag pekerjaan.
+              if (["Sample Siap", "Sample Di ACC"].includes(item.status_sample)) item.ada_rangka = true;
+              if (["Anyam Siap", "Anyam Di ACC"].includes(item.status_sample)) item.ada_anyam = true;
+              return item;
+            })
             .filter(item => item.no_spks || item.nama_item || item.po_buyer);
 
           const { updatedCount, insertedCount, skippedCount } = await dbImportUpdateOrSeed(normalizedBatch);
