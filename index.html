@@ -878,6 +878,55 @@
         border-bottom: 2px solid #334155 !important;
       }
     }
+  
+    /* ===== STATUS SAMPLE: FLAT DESIGN ===== */
+    .status-section {
+      background: #ffffff;
+      border: 1px solid #e5e1d8;
+      border-radius: 6px;
+      box-shadow: none;
+      padding: 12px 14px;
+    }
+    .status-stepper {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 2px;
+    }
+    .step-pill {
+      flex: 1 0 auto;
+      min-width: 112px;
+      padding: 9px 10px;
+      border: 1px solid #ded8cc;
+      border-radius: 4px;
+      background: #f5f3ee;
+      color: #71685b;
+      box-shadow: none;
+      transform: none;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+    .step-pill:hover {
+      background: #ebe7de;
+      transform: none;
+      box-shadow: none;
+    }
+    .step-pill.done {
+      background: #e5eadc;
+      border-color: #cbd5bd;
+      color: #4e6040;
+    }
+    .step-pill.active {
+      background: #7f8966;
+      border-color: #7f8966;
+      color: #ffffff;
+      box-shadow: none;
+    }
+    @media (max-width: 760px) {
+      .status-stepper { justify-content: flex-start; }
+      .step-pill { min-width: 145px; }
+    }
+
   </style>
 </head>
 <body>
@@ -957,21 +1006,21 @@
           <span>🔵 SPKS Dibuat</span>
           <span class="sidebar-count" id="sideCountSpks">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sedang Dikerjakan" onclick="sidebarFilterStatus('Sedang Dikerjakan')">
-          <span>🟡 Sedang Dikerjakan</span>
+        <button type="button" class="sidebar-btn" data-status-nav="SPKS Diterima Subkon" onclick="sidebarFilterStatus('SPKS Diterima Subkon')">
+          <span>🟡 SPKS Diterima Subkon</span>
           <span class="sidebar-count" id="sideCountKerja">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Rangka Masuk" onclick="sidebarFilterStatus('Rangka Masuk')">
           <span>🩵 Rangka Masuk</span>
           <span class="sidebar-count" id="sideCountRangkaIn">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Proses Anyam" onclick="sidebarFilterStatus('Proses Anyam')">
-          <span>🟠 Proses Anyam</span>
-          <span class="sidebar-count" id="sideCountAnyamIn">0</span>
-        </button>
         <button type="button" class="sidebar-btn" data-status-nav="Rangka Selesai" onclick="sidebarFilterStatus('Rangka Selesai')">
           <span>🟢 Rangka Selesai</span>
           <span class="sidebar-count" id="sideCountRangkaOk">0</span>
+        </button>
+        <button type="button" class="sidebar-btn" data-status-nav="Proses Anyam" onclick="sidebarFilterStatus('Proses Anyam')">
+          <span>🟠 Proses Anyam</span>
+          <span class="sidebar-count" id="sideCountAnyamIn">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Anyam Selesai" onclick="sidebarFilterStatus('Anyam Selesai')">
           <span>🟤 Anyam Selesai</span>
@@ -1061,10 +1110,10 @@
           </div>
           <select id="statusSample" aria-label="Status pengerjaan sample" style="display:none;">
             <option value="SPKS Dibuat" selected>SPKS Dibuat</option>
-            <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+            <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
             <option value="Rangka Masuk">Rangka Masuk</option>
-            <option value="Proses Anyam">Proses Anyam</option>
             <option value="Rangka Selesai">Rangka Selesai</option>
+            <option value="Proses Anyam">Proses Anyam</option>
             <option value="Anyam Selesai">Anyam Selesai</option>
             <option value="Masuk proses finishing">Masuk proses finishing</option>
             <option value="Sample ACC">Sample ACC</option>
@@ -1178,10 +1227,10 @@
       <select id="filterStatus" onchange="syncSidebarFilter(this.value); resetPageAndRender()">
         <option value="">Semua Status Sample</option>
         <option value="SPKS Dibuat">SPKS Dibuat</option>
-        <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+        <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
         <option value="Rangka Masuk">Rangka Masuk</option>
-        <option value="Proses Anyam">Proses Anyam</option>
         <option value="Rangka Selesai">Rangka Selesai</option>
+        <option value="Proses Anyam">Proses Anyam</option>
         <option value="Anyam Selesai">Anyam Selesai</option>
         <option value="Masuk proses finishing">Masuk proses finishing</option>
         <option value="Sample ACC">Sample ACC</option>
@@ -1411,10 +1460,10 @@
     // ===== STATUS PENGERJAAN SAMPLE =====
     const ALL_SAMPLE_STATUSES = [
       { value: "SPKS Dibuat", label: "SPKS Dibuat", cond: null, badge: "st-spks" },
-      { value: "Sedang Dikerjakan", label: "Sedang Dikerjakan", cond: null, badge: "st-kerja" },
+      { value: "SPKS Diterima Subkon", label: "SPKS Diterima Subkon", cond: null, badge: "st-kerja" },
       { value: "Rangka Masuk", label: "Rangka Masuk", cond: "rangka", badge: "st-rangka-in" },
-      { value: "Proses Anyam", label: "Proses Anyam", cond: "anyam", badge: "st-anyam-in" },
       { value: "Rangka Selesai", label: "Rangka Selesai", cond: "rangka", badge: "st-rangka-ok" },
+      { value: "Proses Anyam", label: "Proses Anyam", cond: "anyam", badge: "st-anyam-in" },
       { value: "Anyam Selesai", label: "Anyam Selesai", cond: "anyam", badge: "st-anyam-ok" },
       { value: "Masuk proses finishing", label: "Masuk proses finishing", cond: null, badge: "st-finishing" },
       { value: "Sample ACC", label: "Sample ACC", cond: null, badge: "st-review" }
@@ -1602,7 +1651,7 @@
       setTxt('sideCountAll', total);
       setTxt('sideCountAll2', total);
       setTxt('sideCountSpks', countBy('SPKS Dibuat'));
-      setTxt('sideCountKerja', countBy('Sedang Dikerjakan'));
+      setTxt('sideCountKerja', countBy('SPKS Diterima Subkon'));
       setTxt('sideCountRangkaIn', countBy('Rangka Masuk'));
       setTxt('sideCountAnyamIn', countBy('Proses Anyam'));
       setTxt('sideCountRangkaOk', countBy('Rangka Selesai'));
@@ -1801,6 +1850,12 @@
       const statusFilter = (document.getElementById('filterStatus').value || '').toLowerCase();
 
       const listData = await dbGetAll();
+      // Kompatibilitas data lama: nama status sebelumnya dipetakan ke nama baru.
+      (listData || []).forEach(item => {
+        if (item.status_sample === 'Sedang Dikerjakan') {
+          item.status_sample = 'SPKS Diterima Subkon';
+        }
+      });
       updateSidebarStats(listData || []);
       tbody.innerHTML = '';
 
