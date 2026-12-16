@@ -981,7 +981,7 @@
           <span>🟣 Proses Finishing</span>
           <span class="sidebar-count" id="sideCountFinishing">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sample siap di review" onclick="sidebarFilterStatus('Sample siap di review')">
+        <button type="button" class="sidebar-btn" data-status-nav="Sample ACC" onclick="sidebarFilterStatus('Sample ACC')">
           <span>✅ Siap di Review</span>
           <span class="sidebar-count" id="sideCountReview">0</span>
         </button>
@@ -1067,7 +1067,7 @@
             <option value="Rangka Selesai">Rangka Selesai</option>
             <option value="Anyam Selesai">Anyam Selesai</option>
             <option value="Masuk proses finishing">Masuk proses finishing</option>
-            <option value="Sample siap di review">Sample siap di review</option>
+            <option value="Sample ACC">Sample ACC</option>
           </select>
         </div>
       </div>
@@ -1184,7 +1184,7 @@
         <option value="Rangka Selesai">Rangka Selesai</option>
         <option value="Anyam Selesai">Anyam Selesai</option>
         <option value="Masuk proses finishing">Masuk proses finishing</option>
-        <option value="Sample siap di review">Sample siap di review</option>
+        <option value="Sample ACC">Sample ACC</option>
       </select>
     </div>
     <div class="table-responsive">
@@ -1417,7 +1417,7 @@
       { value: "Rangka Selesai", label: "Rangka Selesai", cond: "rangka", badge: "st-rangka-ok" },
       { value: "Anyam Selesai", label: "Anyam Selesai", cond: "anyam", badge: "st-anyam-ok" },
       { value: "Masuk proses finishing", label: "Masuk proses finishing", cond: null, badge: "st-finishing" },
-      { value: "Sample siap di review", label: "Sample siap di review", cond: null, badge: "st-review" }
+      { value: "Sample ACC", label: "Sample ACC", cond: null, badge: "st-review" }
     ];
 
     function getActiveStatuses(adaRangka, adaAnyam) {
@@ -1608,7 +1608,7 @@
       setTxt('sideCountRangkaOk', countBy('Rangka Selesai'));
       setTxt('sideCountAnyamOk', countBy('Anyam Selesai'));
       setTxt('sideCountFinishing', countBy('Masuk proses finishing'));
-      setTxt('sideCountReview', countBy('Sample siap di review'));
+      setTxt('sideCountReview', countBy('Sample ACC'));
     }
 
     function cekStatusLogin() {
