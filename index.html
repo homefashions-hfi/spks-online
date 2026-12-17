@@ -1075,32 +1075,24 @@
           <span>🔵 SPKS Dibuat</span>
           <span class="sidebar-count" id="sideCountSpks">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="SPKS Diterima Subkon" onclick="sidebarFilterStatus('SPKS Diterima Subkon')">
-          <span>🟡 SPKS Diterima Subkon</span>
-          <span class="sidebar-count" id="sideCountKerja">0</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Menunggu Subkon" onclick="sidebarFilterStatus('Menunggu Subkon')">
+          <span>🟡 Menunggu Subkon</span>
+          <span class="sidebar-count" id="sideCountWaiting">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sample Siap" onclick="sidebarFilterStatus('Sample Siap')">
-          <span>🩵 Sample Siap</span>
-          <span class="sidebar-count" id="sideCountRangkaIn">0</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Dalam Pengerjaan" onclick="sidebarFilterStatus('Dalam Pengerjaan')">
+          <span>🟠 Dalam Pengerjaan</span>
+          <span class="sidebar-count" id="sideCountProgress">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sample Di ACC" onclick="sidebarFilterStatus('Sample Di ACC')">
-          <span>🟢 Sample Di ACC</span>
-          <span class="sidebar-count" id="sideCountRangkaOk">0</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Siap Finishing" onclick="sidebarFilterStatus('Siap Finishing')">
+          <span>🩵 Siap Finishing</span>
+          <span class="sidebar-count" id="sideCountReady">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Anyam Siap" onclick="sidebarFilterStatus('Anyam Siap')">
-          <span>🟠 Anyam Siap</span>
-          <span class="sidebar-count" id="sideCountAnyamIn">0</span>
-        </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Anyam Di ACC" onclick="sidebarFilterStatus('Anyam Di ACC')">
-          <span>🟤 Anyam Di ACC</span>
-          <span class="sidebar-count" id="sideCountAnyamOk">0</span>
-        </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Masuk proses finishing" onclick="sidebarFilterStatus('Masuk proses finishing')">
+        <button type="button" class="sidebar-btn" data-status-nav="Proses Finishing" onclick="sidebarFilterStatus('Proses Finishing')">
           <span>🟣 Proses Finishing</span>
           <span class="sidebar-count" id="sideCountFinishing">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Sample Selesai" onclick="sidebarFilterStatus('Sample Selesai')">
-          <span>✅ SAMPLE SELESAI</span>
+          <span>✅ Sample Selesai</span>
           <span class="sidebar-count" id="sideCountReview">0</span>
         </button>
       </nav>
@@ -1290,15 +1282,13 @@
     <div class="search-box">
       <input type="text" id="searchInput" onkeyup="resetPageAndRender()" placeholder="Cari No. SPKS, Buyer, Subkon, Nama Item...">
       <select id="filterStatus" onchange="syncSidebarFilter(this.value); resetPageAndRender()">
-        <option value="">Semua Status Sample</option>
+        <option value="">Status Aktif (Belum Selesai)</option>
         <option value="SPKS Dibuat">SPKS Dibuat</option>
-        <option value="Menunggu Subkon">Menunggu Subkon</option><option value="Dalam Pengerjaan">Dalam Pengerjaan</option><option value="Siap Finishing">Siap Finishing</option><option value="Proses Finishing">Proses Finishing</option><option value="SPKS Diterima Subkon">SPKS Diterima Subkon (Data Lama)</option>
-        <option value="Sample Siap">Sample Siap</option>
-        <option value="Sample Di ACC">Sample Di ACC</option>
-        <option value="Anyam Siap">Anyam Siap</option>
-        <option value="Anyam Di ACC">Anyam Di ACC</option>
-        <option value="Masuk proses finishing">Masuk proses finishing</option>
-        <option value="Sample Selesai">Sample Selesai</option>
+        <option value="Menunggu Subkon">Menunggu Subkon</option>
+        <option value="Dalam Pengerjaan">Dalam Pengerjaan</option>
+        <option value="Siap Finishing">Siap Finishing</option>
+        <option value="Proses Finishing">Proses Finishing</option>
+        <option value="Sample Selesai">Sample Selesai (Lihat Arsip)</option>
       </select>
     </div>
     <div class="table-responsive">
@@ -1743,16 +1733,20 @@
     }
 
     function updateSidebarStats(listData) {
-      const total = listData.length;
-      const countBy = (st) => listData.filter(d => normalizeWorkflowRecord(d).status_sample.toLowerCase() === st.toLowerCase()).length;
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-      setTxt('sideCountAll', total); setTxt('sideCountAll2', total);
+      const normalized = (listData || []).map(item => normalizeWorkflowRecord(item));
+      const countBy = (status) => normalized.filter(item =>
+        String(item.status_sample || '').trim().toLowerCase() === status.toLowerCase()
+      ).length;
+      const setTxt = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = value;
+      };
+      setTxt('sideCountAll', normalized.length);
+      setTxt('sideCountAll2', normalized.length);
       setTxt('sideCountSpks', countBy('SPKS Dibuat'));
-      setTxt('sideCountKerja', countBy('Menunggu Subkon') + countBy('Dalam Pengerjaan'));
-      setTxt('sideCountRangkaIn', listData.filter(d => normalizeWorkflowRecord(d).status_rangka === 'Rangka Siap').length);
-      setTxt('sideCountAnyamIn', listData.filter(d => normalizeWorkflowRecord(d).status_anyam === 'Anyam Siap').length);
-      setTxt('sideCountRangkaOk', listData.filter(d => normalizeWorkflowRecord(d).status_rangka === 'Rangka Di ACC').length);
-      setTxt('sideCountAnyamOk', listData.filter(d => normalizeWorkflowRecord(d).status_anyam === 'Anyam Di ACC').length);
+      setTxt('sideCountWaiting', countBy('Menunggu Subkon'));
+      setTxt('sideCountProgress', countBy('Dalam Pengerjaan'));
+      setTxt('sideCountReady', countBy('Siap Finishing'));
       setTxt('sideCountFinishing', countBy('Proses Finishing'));
       setTxt('sideCountReview', countBy('Sample Selesai'));
     }
@@ -1975,12 +1969,21 @@
         const st = normalizeWorkflowRecord(item).status_sample.toLowerCase();
         const itemString = `${item.no_spks} ${item.po_buyer} ${item.nama_item} ${item.subkon_rangka || ''} ${item.subkon_anyam || ''} ${item.subkon_dekorasi || ''} ${item.subkon_finishing || ''} ${item.pengrajin || ''} ${st}`.toLowerCase();
         const matchKeyword = !keyword || itemString.includes(keyword);
-        const matchStatus = !statusFilter || st === statusFilter;
+        // Tampilan utama hanya menampilkan pekerjaan yang belum selesai.
+        // Data Sample Selesai tetap tersimpan dan bisa dibuka melalui filter arsip.
+        const matchStatus = statusFilter
+          ? st === statusFilter
+          : st !== 'sample selesai';
         return matchKeyword && matchStatus;
       });
 
       if (filteredData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="28" style="text-align:center; color:#64748b;">Data tidak ditemukan</td></tr>`;
+        const emptyMessage = statusFilter === 'sample selesai'
+          ? 'Belum ada data Sample Selesai.'
+          : (!statusFilter
+              ? 'Tidak ada item yang sedang dikerjakan. Item Sample Selesai disimpan di arsip.'
+              : 'Data tidak ditemukan untuk status ini.');
+        tbody.innerHTML = `<tr><td colspan="28" style="text-align:center; color:#64748b;">${emptyMessage}</td></tr>`;
         document.getElementById('paginationInfo').innerText = 'Menampilkan 0 dari 0 data';
         document.getElementById('btnPrev').disabled = true;
         document.getElementById('btnNext').disabled = true;
