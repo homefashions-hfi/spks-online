@@ -1083,16 +1083,16 @@
           <span>🩵 Sample Siap</span>
           <span class="sidebar-count" id="sideCountRangkaIn">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sample/Rangka ACC" onclick="sidebarFilterStatus('Sample/Rangka ACC')">
-          <span>🟢 Sample/Rangka ACC</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Sample Di ACC" onclick="sidebarFilterStatus('Sample Di ACC')">
+          <span>🟢 Sample Di ACC</span>
           <span class="sidebar-count" id="sideCountRangkaOk">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Anyam Siap" onclick="sidebarFilterStatus('Anyam Siap')">
           <span>🟠 Anyam Siap</span>
           <span class="sidebar-count" id="sideCountAnyamIn">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sample/Anyam ACC" onclick="sidebarFilterStatus('Sample/Anyam ACC')">
-          <span>🟤 Sample/Anyam ACC</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Anyam Di ACC" onclick="sidebarFilterStatus('Anyam Di ACC')">
+          <span>🟤 Anyam Di ACC</span>
           <span class="sidebar-count" id="sideCountAnyamOk">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Masuk proses finishing" onclick="sidebarFilterStatus('Masuk proses finishing')">
@@ -1151,6 +1151,7 @@
       <tr><td class="label-col">Tanggal Selesai SPKS</td><td class="colon-col">:</td><td class="input-col"><input type="date" id="tglSelesaiSpks"></td></tr>
       <tr><td class="label-col">Subkon Rangka</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonRangka" placeholder="Nama subkon rangka"></td></tr>
       <tr><td class="label-col">Subkon Anyam</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonAnyam" placeholder="Nama subkon anyam"></td></tr>
+      <tr><td class="label-col">Subkon Dekorasi Rotan</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonDekorasi" placeholder="Nama subkon dekorasi rotan"></td></tr>
       <tr><td class="label-col">Subkon Finishing</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonFinishing" placeholder="Nama subkon finishing"></td></tr>
     </table>
 
@@ -1165,31 +1166,26 @@
       <button type="button" class="btn" onclick="cetakSemuaSubkon()">🖨️ Cetak 3 SPKS Subkon</button>
       <button type="button" class="btn" onclick="cetakSPKSSubkon('rangka')">Cetak Rangka</button>
       <button type="button" class="btn" onclick="cetakSPKSSubkon('anyam')">Cetak Anyam</button>
+      <button type="button" class="btn" onclick="cetakSPKSSubkon('dekorasi')">Cetak Dekorasi</button>
       <button type="button" class="btn" onclick="cetakSPKSSubkon('finishing')">Cetak Finishing</button>
     </div>
 
-    <!-- Status pengerjaan sample -->
+    <!-- Status pengerjaan sample: setiap alur kerja berdiri sendiri -->
     <section class="status-section" aria-label="Status Pengerjaan Sample">
       <div class="status-header-row">
-        <label for="statusSample">Status Pengerjaan Sample :</label>
+        <label>Status Pengerjaan Sample :</label>
         <div class="status-controls">
           <div class="status-checks">
             <label><input type="checkbox" id="adaRangka" checked> Ada Rangka</label>
-            <label><input type="checkbox" id="adaAnyam" checked> Ada Anyam Siap</label>
+            <label><input type="checkbox" id="adaAnyam" checked> Ada Anyam</label>
+            <label><input type="checkbox" id="adaDekorasi"> Ada Dekorasi Rotan</label>
           </div>
-          <select id="statusSample" aria-label="Status pengerjaan sample" style="display:none;">
-            <option value="SPKS Dibuat" selected>SPKS Dibuat</option>
-            <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
-            <option value="Sample Siap">Sample Siap</option>
-            <option value="Sample/Rangka ACC">Sample/Rangka ACC</option>
-            <option value="Anyam Siap">Anyam Siap</option>
-            <option value="Sample/Anyam ACC">Sample/Anyam ACC</option>
-            <option value="Masuk proses finishing">Masuk proses finishing</option>
-            <option value="Sample Selesai">Sample Selesai</option>
-          </select>
+          <span id="statusOverallBadge" class="status-badge st-spks">SPKS Dibuat</span>
+          <select id="statusSample" aria-label="Status keseluruhan sample" style="display:none;"><option value="SPKS Dibuat">SPKS Dibuat</option></select>
         </div>
       </div>
-      <div class="status-stepper" id="statusStepper"></div>
+      <div id="statusProgressText" style="font-size:12px;color:#64748b;margin:8px 0 10px;">0 dari 0 proses komponen telah di-ACC</div>
+      <div class="status-stepper" id="statusStepper" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
     </section>
 
     <div class="section2-container">
@@ -1296,11 +1292,11 @@
       <select id="filterStatus" onchange="syncSidebarFilter(this.value); resetPageAndRender()">
         <option value="">Semua Status Sample</option>
         <option value="SPKS Dibuat">SPKS Dibuat</option>
-        <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
+        <option value="Menunggu Subkon">Menunggu Subkon</option><option value="Dalam Pengerjaan">Dalam Pengerjaan</option><option value="Siap Finishing">Siap Finishing</option><option value="Proses Finishing">Proses Finishing</option><option value="SPKS Diterima Subkon">SPKS Diterima Subkon (Data Lama)</option>
         <option value="Sample Siap">Sample Siap</option>
-        <option value="Sample/Rangka ACC">Sample/Rangka ACC</option>
+        <option value="Sample Di ACC">Sample Di ACC</option>
         <option value="Anyam Siap">Anyam Siap</option>
-        <option value="Sample/Anyam ACC">Sample/Anyam ACC</option>
+        <option value="Anyam Di ACC">Anyam Di ACC</option>
         <option value="Masuk proses finishing">Masuk proses finishing</option>
         <option value="Sample Selesai">Sample Selesai</option>
       </select>
@@ -1309,7 +1305,7 @@
       <table class="history-table">
         <thead>
           <tr id="headerRow">
-            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Subkon Rangka</th><th>Subkon Anyam</th><th>Subkon Finishing</th><th>Harga Rangka</th><th>Harga Anyam</th><th>Harga Finishing</th><th>Total Cost</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Rangka</th><th>Anyam</th><th>Finishing</th><th>Berat Rangka</th><th>Berat Anyam</th><th>Berat Aksesoris</th><th>NW (KG)</th><th>GW (KG)</th><th>Keterangan</th>
+            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Subkon Rangka</th><th>Subkon Anyam</th><th>Subkon Dekorasi</th><th>Subkon Finishing</th><th>Harga Rangka</th><th>Harga Anyam</th><th>Harga Finishing</th><th>Total Cost</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Rangka</th><th>Anyam</th><th>Finishing</th><th>Berat Rangka</th><th>Berat Anyam</th><th>Berat Aksesoris</th><th>NW (KG)</th><th>GW (KG)</th><th>Keterangan</th>
           </tr>
         </thead>
         <tbody id="tabelSimpan"></tbody>
@@ -1453,6 +1449,9 @@
             gw: row.gw !== undefined && row.gw !== "" && row.gw !== null ? Number(row.gw) : null,
             keterangan: row.keterangan || "",
             status_sample: row.status_sample || "SPKS Dibuat",
+            ada_dekorasi: row.ada_dekorasi !== undefined ? Boolean(row.ada_dekorasi) : false,
+            subkon_dekorasi: row.subkon_dekorasi || '',
+            status_rangka: row.status_rangka || null, status_anyam: row.status_anyam || null, status_dekorasi: row.status_dekorasi || null, status_finishing: row.status_finishing || null,
             ada_rangka: row.ada_rangka !== undefined ? Boolean(row.ada_rangka) : true,
             ada_anyam: row.ada_anyam !== undefined ? Boolean(row.ada_anyam) : true,
             gambar: row.gambar || ""
@@ -1469,6 +1468,8 @@
               pengrajin: normalizedRecord.pengrajin !== "" ? normalizedRecord.pengrajin : oldItem.pengrajin,
               subkon_rangka: normalizedRecord.subkon_rangka || oldItem.subkon_rangka || "",
               subkon_anyam: normalizedRecord.subkon_anyam || oldItem.subkon_anyam || "",
+              subkon_dekorasi: normalizedRecord.subkon_dekorasi || oldItem.subkon_dekorasi || '',
+              status_rangka: normalizedRecord.status_rangka || oldItem.status_rangka || null, status_anyam: normalizedRecord.status_anyam || oldItem.status_anyam || null, status_dekorasi: normalizedRecord.status_dekorasi || oldItem.status_dekorasi || null, status_finishing: normalizedRecord.status_finishing || oldItem.status_finishing || null, ada_dekorasi: (row.ada_dekorasi !== undefined || row.adaDekorasi !== undefined || row['Ada Dekorasi Rotan'] !== undefined) ? normalizedRecord.ada_dekorasi : (oldItem.ada_dekorasi || false),
               subkon_finishing: normalizedRecord.subkon_finishing || oldItem.subkon_finishing || "",
               harga_rangka: row.harga_rangka !== undefined && row.harga_rangka !== null ? Number(row.harga_rangka) : (oldItem.harga_rangka ?? oldItem.harga_sample),
               harga_anyam: row.harga_anyam !== undefined && row.harga_anyam !== null ? Number(row.harga_anyam) : (oldItem.harga_anyam ?? oldItem.harga_produksi),
@@ -1528,88 +1529,115 @@
     }
 
 
-    // ===== STATUS PENGERJAAN SAMPLE =====
+    // ===== STATUS PENGERJAAN SAMPLE: WORKSTREAM INDEPENDEN =====
+    const WORKFLOW = {
+      rangka: { label: 'Rangka', field: 'status_rangka', activeField: 'ada_rangka', subkonField: 'subkon_rangka', ready: 'Rangka Siap', acc: 'Rangka Di ACC', options: ['Menunggu Subkon', 'Diterima Subkon', 'Rangka Siap', 'Rangka Di ACC'] },
+      anyam: { label: 'Anyam', field: 'status_anyam', activeField: 'ada_anyam', subkonField: 'subkon_anyam', ready: 'Anyam Siap', acc: 'Anyam Di ACC', options: ['Menunggu Subkon', 'Diterima Subkon', 'Anyam Siap', 'Anyam Di ACC'] },
+      dekorasi: { label: 'Dekorasi Rotan', field: 'status_dekorasi', activeField: 'ada_dekorasi', subkonField: 'subkon_dekorasi', ready: 'Dekorasi Siap', acc: 'Dekorasi Di ACC', options: ['Menunggu Subkon', 'Diterima Subkon', 'Dekorasi Siap', 'Dekorasi Di ACC'] },
+      finishing: { label: 'Finishing', field: 'status_finishing', activeField: null, subkonField: 'subkon_finishing', ready: 'Proses Finishing', acc: 'Sample Selesai', options: ['Belum Masuk Finishing', 'Proses Finishing', 'Sample Selesai'] }
+    };
+    let workflowDraftStatuses = { status_rangka: 'Menunggu Subkon', status_anyam: 'Menunggu Subkon', status_dekorasi: 'Menunggu Subkon', status_finishing: 'Belum Masuk Finishing' };
     const ALL_SAMPLE_STATUSES = [
-      { value: "SPKS Dibuat", label: "SPKS Dibuat", cond: null, badge: "st-spks" },
-      { value: "SPKS Diterima Subkon", label: "SPKS Diterima Subkon", cond: null, badge: "st-kerja" },
-      { value: "Sample Siap", label: "Sample Siap", cond: "rangka", badge: "st-rangka-in" },
-      { value: "Sample/Rangka ACC", label: "Sample/Rangka ACC", cond: "rangka", badge: "st-rangka-ok" },
-      { value: "Anyam Siap", label: "Anyam Siap", cond: "anyam", badge: "st-anyam-in" },
-      { value: "Sample/Anyam ACC", label: "Sample/Anyam ACC", cond: "anyam", badge: "st-anyam-ok" },
-      { value: "Masuk proses finishing", label: "Masuk proses finishing", cond: null, badge: "st-finishing" },
-      { value: "Sample Selesai", label: "Sample Selesai", cond: null, badge: "st-review" }
+      { value: 'SPKS Dibuat', label: 'SPKS Dibuat', badge: 'st-spks' },
+      { value: 'Menunggu Subkon', label: 'Menunggu Subkon', badge: 'st-kerja' },
+      { value: 'Dalam Pengerjaan', label: 'Dalam Pengerjaan', badge: 'st-kerja' },
+      { value: 'Siap Finishing', label: 'Siap Finishing', badge: 'st-rangka-ok' },
+      { value: 'Proses Finishing', label: 'Proses Finishing', badge: 'st-finishing' },
+      { value: 'Sample Selesai', label: 'Sample Selesai', badge: 'st-review' }
     ];
-
-    function getActiveStatuses(adaRangka, adaAnyam) {
-      return ALL_SAMPLE_STATUSES.filter(s => {
-        if (s.cond === "rangka" && !adaRangka) return false;
-        if (s.cond === "anyam" && !adaAnyam) return false;
-        return true;
-      });
+    function normalizeWorkflowRecord(data) {
+      const d = { ...data };
+      // Data lama: pertahankan arti status historisnya dengan memetakannya ke jalur terkait.
+      const legacy = String(d.status_sample || 'SPKS Dibuat').toLowerCase();
+      if (d.ada_rangka === undefined) d.ada_rangka = true;
+      if (d.ada_anyam === undefined) d.ada_anyam = true;
+      if (d.ada_dekorasi === undefined) d.ada_dekorasi = false;
+      if (!d.status_rangka) d.status_rangka = ({'sample siap':'Rangka Siap','sample di acc':'Rangka Di ACC','rangka masuk':'Rangka Siap','rangka selesai':'Rangka Di ACC'}[legacy]) || (d.ada_rangka ? (legacy === 'spks diterima subkon' ? 'Diterima Subkon' : 'Menunggu Subkon') : null);
+      if (!d.status_anyam) d.status_anyam = ({'anyam siap':'Anyam Siap','anyam di acc':'Anyam Di ACC','proses anyam':'Anyam Siap','anyam selesai':'Anyam Di ACC'}[legacy]) || (d.ada_anyam ? (legacy === 'spks diterima subkon' ? 'Diterima Subkon' : 'Menunggu Subkon') : null);
+      if (!d.status_dekorasi) d.status_dekorasi = d.ada_dekorasi ? 'Menunggu Subkon' : null;
+      if (!d.status_finishing) d.status_finishing = (legacy === 'masuk proses finishing' ? 'Proses Finishing' : legacy === 'sample selesai' ? 'Sample Selesai' : 'Belum Masuk Finishing');
+      d.subkon_dekorasi = d.subkon_dekorasi || '';
+      d.status_sample = calculateOverallStatus(d);
+      return d;
     }
-
+    function getActiveWorkflowKeys(data) {
+      const d = data || formWorkflowData();
+      return ['rangka','anyam','dekorasi','finishing'].filter(k => k === 'finishing' || Boolean(d[WORKFLOW[k].activeField]));
+    }
+    function calculateOverallStatus(data) {
+      const d = data || formWorkflowData();
+      const activeComponents = ['rangka','anyam','dekorasi'].filter(k => d[WORKFLOW[k].activeField]);
+      const componentStatuses = activeComponents.map(k => d[WORKFLOW[k].field]);
+      if (d.status_finishing === 'Sample Selesai') return 'Sample Selesai';
+      if (d.status_finishing === 'Proses Finishing') return 'Proses Finishing';
+      if (!activeComponents.length || componentStatuses.every((st,k) => st === WORKFLOW[activeComponents[k]].acc)) return 'Siap Finishing';
+      if (componentStatuses.some(st => st && st !== 'Menunggu Subkon' && st !== 'Diterima Subkon')) return 'Dalam Pengerjaan';
+      if (componentStatuses.some(st => st === 'Diterima Subkon')) return 'Dalam Pengerjaan';
+      if (componentStatuses.length && componentStatuses.every(st => st === 'Menunggu Subkon')) return 'Menunggu Subkon';
+      return 'SPKS Dibuat';
+    }
+    function formWorkflowData() {
+      return {
+        ada_rangka: document.getElementById('adaRangka').checked,
+        ada_anyam: document.getElementById('adaAnyam').checked,
+        ada_dekorasi: document.getElementById('adaDekorasi').checked,
+        status_rangka: document.getElementById('status_rangka')?.value || workflowDraftStatuses.status_rangka,
+        status_anyam: document.getElementById('status_anyam')?.value || workflowDraftStatuses.status_anyam,
+        status_dekorasi: document.getElementById('status_dekorasi')?.value || workflowDraftStatuses.status_dekorasi,
+        status_finishing: document.getElementById('status_finishing')?.value || workflowDraftStatuses.status_finishing
+      };
+    }
     function getStatusBadgeClass(statusVal) {
-      const found = ALL_SAMPLE_STATUSES.find(s => s.value.toLowerCase() === (statusVal || "").toLowerCase());
-      return found ? found.badge : "st-spks";
+      const found = ALL_SAMPLE_STATUSES.find(s => s.value.toLowerCase() === String(statusVal || '').toLowerCase());
+      return found ? found.badge : 'st-spks';
     }
-
-    function updateStatusOptions(preferredValue = null) {
-      const selectEl = document.getElementById('statusSample');
-      if (!selectEl) return;
-      const adaRangka = document.getElementById('adaRangka').checked;
-      const adaAnyam = document.getElementById('adaAnyam').checked;
-      const currentVal = preferredValue || selectEl.value || "SPKS Dibuat";
-
-      const available = getActiveStatuses(adaRangka, adaAnyam);
-      selectEl.innerHTML = available
-        .map(s => `<option value="${s.value}">${s.label}</option>`)
-        .join('');
-
-      const exists = available.some(s => s.value === currentVal);
-      selectEl.value = exists ? currentVal : available[0].value;
-      renderStatusStepper();
-    }
-
-    function renderStatusStepper() {
+    function renderStatusStepper(data = null) {
       const stepper = document.getElementById('statusStepper');
-      const selectEl = document.getElementById('statusSample');
-      if (!stepper || !selectEl) return;
-
-      const adaRangka = document.getElementById('adaRangka').checked;
-      const adaAnyam = document.getElementById('adaAnyam').checked;
-      const available = getActiveStatuses(adaRangka, adaAnyam);
-      const currentVal = selectEl.value;
-      const activeIdx = available.findIndex(s => s.value === currentVal);
-
-      stepper.innerHTML = available.map((s, idx) => {
-        let cls = "step-pill";
-        if (idx < activeIdx) cls += " done";
-        else if (idx === activeIdx) cls += " active";
-        return `<div class="${cls}" onclick="pilihStatusStepper('${s.value}')" title="Klik untuk set status: ${s.label}">${idx + 1}. ${s.label}</div>`;
+      if (!stepper) return;
+      const d = data || formWorkflowData();
+      ['status_rangka','status_anyam','status_dekorasi','status_finishing'].forEach(field => { const el = document.getElementById(field); if (el && el.value) workflowDraftStatuses[field] = el.value; else if (d[field]) workflowDraftStatuses[field] = d[field]; });
+      const active = getActiveWorkflowKeys(d);
+      let accCount = 0, componentCount = 0;
+      stepper.innerHTML = active.map(key => {
+        const w = WORKFLOW[key];
+        const value = d[w.field] || (key === 'finishing' ? 'Belum Masuk Finishing' : 'Menunggu Subkon');
+        const subkon = d[w.subkonField] || 'Belum ditentukan';
+        if (key !== 'finishing') { componentCount++; if (value === w.acc) accCount++; }
+        const options = w.options.map(o => `<option value="${o}" ${o === value ? 'selected' : ''}>${o}</option>`).join('');
+        return `<div class="workflow-card" style="background:#fff;border:1px solid #dbe3ec;border-radius:10px;padding:12px;box-shadow:0 1px 3px #0f172a0d;"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;"><b style="color:#1e293b;">${w.label}</b><span style="font-size:11px;color:#64748b;">${key === 'finishing' ? 'Tahap akhir' : 'Komponen'}</span></div><div style="font-size:12px;color:#64748b;margin-bottom:8px;">Subkon: <b>${escapeHtmlSPKS(subkon)}</b></div><select ${sessionStorage.getItem('spks_logged_role') === 'user2' ? 'disabled' : ''} id="${w.field}" onchange="ubahStatusWorkflow('${key}',this.value)" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;">${options}</select></div>`;
       }).join('');
+      const pct = componentCount ? Math.round(accCount / componentCount * 100) : 100;
+      document.getElementById('statusProgressText').textContent = `${accCount} dari ${componentCount} proses komponen telah di-ACC (${pct}%) · Finishing: ${d.status_finishing || 'Belum Masuk Finishing'}`;
+      const overall = calculateOverallStatus(d);
+      const badge = document.getElementById('statusOverallBadge');
+      badge.textContent = overall; badge.className = `status-badge ${getStatusBadgeClass(overall)}`;
+      document.getElementById('statusSample').value = overall;
     }
-
-    function pilihStatusStepper(val) {
+    function updateStatusOptions() {
+      const ids = ['adaRangka','adaAnyam','adaDekorasi'];
+      ids.forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener && (el.onchange = () => { syncWorkflowVisibility(); renderStatusStepper(); }); });
+      syncWorkflowVisibility(); renderStatusStepper();
+    }
+    function syncWorkflowVisibility() { renderStatusStepper(); }
+    async function ubahStatusWorkflow(key, newStatus) {
       if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
-      const selectEl = document.getElementById('statusSample');
-      selectEl.value = val;
+      const w = WORKFLOW[key]; if (!w) return;
+      workflowDraftStatuses[w.field] = newStatus;
+      if (key === 'finishing') {
+        const d = formWorkflowData();
+        const active = ['rangka','anyam','dekorasi'].filter(k => d[WORKFLOW[k].activeField]);
+        if (newStatus !== 'Belum Masuk Finishing' && active.some(k => d[WORKFLOW[k].field] !== WORKFLOW[k].acc)) {
+          alert('Finishing belum dapat dimulai. Pastikan seluruh komponen aktif (Rangka, Anyam, Dekorasi Rotan) sudah Di ACC.');
+          document.getElementById('status_finishing').value = 'Belum Masuk Finishing'; return;
+        }
+      }
       renderStatusStepper();
     }
-
     async function ubahStatusLangsung(id, newStatus) {
       if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
-      const data = await dbGetById(id);
-      if (!data) return;
-      data.status_sample = newStatus;
-      if (newStatus === "Sample Siap" || newStatus === "Sample/Rangka ACC") data.ada_rangka = true;
-      if (newStatus === "Anyam Siap" || newStatus === "Sample/Anyam ACC") data.ada_anyam = true;
-      await dbUpsertSingle(data, id);
-      if (editId === id) {
-        document.getElementById('adaRangka').checked = data.ada_rangka !== false;
-        document.getElementById('adaAnyam').checked = data.ada_anyam !== false;
-        updateStatusOptions(newStatus);
-      }
-      tampilkanData();
+      const data = await dbGetById(id); if (!data) return;
+      const d = normalizeWorkflowRecord(data); d.status_sample = newStatus;
+      await dbUpsertSingle(d, id); tampilkanData();
     }
 
     // ===== AKUN HAK AKSES ROLE =====
@@ -1716,18 +1744,16 @@
 
     function updateSidebarStats(listData) {
       const total = listData.length;
-      const countBy = (st) => listData.filter(d => (d.status_sample || 'SPKS Dibuat').toLowerCase() === st.toLowerCase()).length;
+      const countBy = (st) => listData.filter(d => normalizeWorkflowRecord(d).status_sample.toLowerCase() === st.toLowerCase()).length;
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
-
-      setTxt('sideCountAll', total);
-      setTxt('sideCountAll2', total);
+      setTxt('sideCountAll', total); setTxt('sideCountAll2', total);
       setTxt('sideCountSpks', countBy('SPKS Dibuat'));
-      setTxt('sideCountKerja', countBy('SPKS Diterima Subkon'));
-      setTxt('sideCountRangkaIn', countBy('Sample Siap'));
-      setTxt('sideCountAnyamIn', countBy('Anyam Siap'));
-      setTxt('sideCountRangkaOk', countBy('Sample/Rangka ACC'));
-      setTxt('sideCountAnyamOk', countBy('Sample/Anyam ACC'));
-      setTxt('sideCountFinishing', countBy('Masuk proses finishing'));
+      setTxt('sideCountKerja', countBy('Menunggu Subkon') + countBy('Dalam Pengerjaan'));
+      setTxt('sideCountRangkaIn', listData.filter(d => normalizeWorkflowRecord(d).status_rangka === 'Rangka Siap').length);
+      setTxt('sideCountAnyamIn', listData.filter(d => normalizeWorkflowRecord(d).status_anyam === 'Anyam Siap').length);
+      setTxt('sideCountRangkaOk', listData.filter(d => normalizeWorkflowRecord(d).status_rangka === 'Rangka Di ACC').length);
+      setTxt('sideCountAnyamOk', listData.filter(d => normalizeWorkflowRecord(d).status_anyam === 'Anyam Di ACC').length);
+      setTxt('sideCountFinishing', countBy('Proses Finishing'));
       setTxt('sideCountReview', countBy('Sample Selesai'));
     }
 
@@ -1798,6 +1824,7 @@
       document.getElementById('statusSample').disabled = isUser2;
       document.getElementById('adaRangka').disabled = isUser2;
       document.getElementById('adaAnyam').disabled = isUser2;
+      if (document.getElementById('adaDekorasi')) document.getElementById('adaDekorasi').disabled = isUser2;
       document.getElementById('btnImportExcelLabel').style.display = isUser2 ? 'none' : 'flex';
       document.getElementById('btnImportJsonLabel').style.display = isUser2 ? 'none' : 'flex';
       document.getElementById('btnHapusSemua').style.display = isAdmin ? 'flex' : 'none';
@@ -1865,6 +1892,7 @@
         tgl_selesai_spks: document.getElementById('tglSelesaiSpks').value || null,
         subkon_rangka: document.getElementById('subkonRangka').value.trim(),
         subkon_anyam: document.getElementById('subkonAnyam').value.trim(),
+        subkon_dekorasi: document.getElementById('subkonDekorasi').value.trim(),
         subkon_finishing: document.getElementById('subkonFinishing').value.trim(),
         pengrajin: '',
         harga_rangka: document.getElementById('hargaRangka').value ? parseFloat(document.getElementById('hargaRangka').value) : null,
@@ -1883,9 +1911,14 @@
         nw: document.getElementById('nw').value ? parseFloat(document.getElementById('nw').value) : null,
         gw: document.getElementById('gw').value ? parseFloat(document.getElementById('gw').value) : null,
         keterangan: document.getElementById('keterangan').value.trim(),
-        status_sample: document.getElementById('statusSample').value || "SPKS Dibuat",
+        status_sample: calculateOverallStatus(formWorkflowData()),
         ada_rangka: document.getElementById('adaRangka').checked,
         ada_anyam: document.getElementById('adaAnyam').checked,
+        ada_dekorasi: document.getElementById('adaDekorasi').checked,
+        status_rangka: document.getElementById('status_rangka')?.value || workflowDraftStatuses.status_rangka,
+        status_anyam: document.getElementById('status_anyam')?.value || workflowDraftStatuses.status_anyam,
+        status_dekorasi: document.getElementById('status_dekorasi')?.value || workflowDraftStatuses.status_dekorasi,
+        status_finishing: document.getElementById('status_finishing')?.value || workflowDraftStatuses.status_finishing,
         gambar: base64Gambar
       };
 
@@ -1931,7 +1964,7 @@
       tbody.innerHTML = '';
 
       if (!listData || listData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="27" style="text-align:center; color:#64748b;">Belum ada data tersimpan di IndexedDB</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="28" style="text-align:center; color:#64748b;">Belum ada data tersimpan di IndexedDB</td></tr>`;
         document.getElementById('paginationInfo').innerText = 'Menampilkan 0 dari 0 data';
         document.getElementById('btnPrev').disabled = true;
         document.getElementById('btnNext').disabled = true;
@@ -1939,15 +1972,15 @@
       }
 
       const filteredData = listData.filter(item => {
-        const st = (item.status_sample || 'SPKS Dibuat').toLowerCase();
-        const itemString = `${item.no_spks} ${item.po_buyer} ${item.nama_item} ${item.subkon_rangka || ''} ${item.subkon_anyam || ''} ${item.subkon_finishing || ''} ${item.pengrajin || ''} ${st}`.toLowerCase();
+        const st = normalizeWorkflowRecord(item).status_sample.toLowerCase();
+        const itemString = `${item.no_spks} ${item.po_buyer} ${item.nama_item} ${item.subkon_rangka || ''} ${item.subkon_anyam || ''} ${item.subkon_dekorasi || ''} ${item.subkon_finishing || ''} ${item.pengrajin || ''} ${st}`.toLowerCase();
         const matchKeyword = !keyword || itemString.includes(keyword);
         const matchStatus = !statusFilter || st === statusFilter;
         return matchKeyword && matchStatus;
       });
 
       if (filteredData.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="27" style="text-align:center; color:#64748b;">Data tidak ditemukan</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="28" style="text-align:center; color:#64748b;">Data tidak ditemukan</td></tr>`;
         document.getElementById('paginationInfo').innerText = 'Menampilkan 0 dari 0 data';
         document.getElementById('btnPrev').disabled = true;
         document.getElementById('btnNext').disabled = true;
@@ -1969,22 +2002,10 @@
           ? `<img src="${item.gambar}" data-caption="${safeTitle.replace(/"/g, '&quot;')}" style="width:36px; height:36px; object-fit:cover; cursor:pointer; border-radius:6px; border:1px solid rgba(112,84,61,.35);" title="Klik untuk perbesar gambar" onclick="bukaModalGambar(this.src, this.dataset.caption)" onmouseover="showZoom(event, this.src)" onmousemove="moveZoom(event)" onmouseout="hideZoom()">`
           : '-';
 
-        const statusVal = item.status_sample || 'SPKS Dibuat';
+        const normalizedStatusItem = normalizeWorkflowRecord(item);
+        const statusVal = normalizedStatusItem.status_sample || 'SPKS Dibuat';
         const badgeCls = getStatusBadgeClass(statusVal);
-        let statusCell = '';
-        if (currentRole !== 'user2') {
-          const itemStatuses = getActiveStatuses(item.ada_rangka !== false, item.ada_anyam !== false);
-          if (!itemStatuses.some(s => s.value.toLowerCase() === statusVal.toLowerCase())) {
-            const matchedFull = ALL_SAMPLE_STATUSES.find(s => s.value.toLowerCase() === statusVal.toLowerCase());
-            if (matchedFull) itemStatuses.push(matchedFull);
-          }
-          const optionsHtml = itemStatuses.map(s =>
-            `<option value="${s.value}" ${s.value.toLowerCase() === statusVal.toLowerCase() ? 'selected' : ''}>${s.label}</option>`
-          ).join('');
-          statusCell = `<td><select class="status-badge status-select-table ${badgeCls}" onchange="ubahStatusLangsung(${item.id}, this.value)" title="Ubah status sample">${optionsHtml}</select></td>`;
-        } else {
-          statusCell = `<td><span class="status-badge ${badgeCls}">${statusVal}</span></td>`;
-        }
+        const statusCell = `<td><span class="status-badge ${badgeCls}" title="Status keseluruhan dihitung otomatis">${statusVal}</span><div style="font-size:10px;color:#64748b;margin-top:4px;line-height:1.45;">R: ${normalizedStatusItem.status_rangka || '-'}<br>A: ${normalizedStatusItem.status_anyam || '-'}<br>D: ${normalizedStatusItem.status_dekorasi || '-'}<br>F: ${normalizedStatusItem.status_finishing || '-'}</div></td>`;
 
         let tdAksi = (currentRole !== 'user2') ? `<td style="white-space:nowrap;">
           <button class="btn-action" style="background-color:#2563eb;" onclick="editData(${item.id})">Edit</button>
@@ -2003,6 +2024,7 @@
           <td>${item.tgl_selesai_spks || '-'}</td>
           <td>${item.subkon_rangka || '-'}</td>
           <td>${item.subkon_anyam || '-'}</td>
+          <td>${item.subkon_dekorasi || '-'}</td>
           <td>${item.subkon_finishing || '-'}</td>
           <td>${(item.harga_rangka ?? item.harga_sample) != null ? 'Rp ' + Number(item.harga_rangka ?? item.harga_sample).toLocaleString('id-ID') : '-'}</td>
           <td>${(item.harga_anyam ?? item.harga_produksi) != null ? 'Rp ' + Number(item.harga_anyam ?? item.harga_produksi).toLocaleString('id-ID') : '-'}</td>
@@ -2038,6 +2060,7 @@
       document.getElementById('tglSelesaiSpks').value = data.tgl_selesai_spks || '';
       document.getElementById('subkonRangka').value = data.subkon_rangka || '';
       document.getElementById('subkonAnyam').value = data.subkon_anyam || '';
+      document.getElementById('subkonDekorasi').value = data.subkon_dekorasi || '';
       document.getElementById('subkonFinishing').value = data.subkon_finishing || '';
       document.getElementById('hargaRangka').value = data.harga_rangka ?? data.harga_sample ?? '';
       document.getElementById('hargaAnyam').value = data.harga_anyam ?? data.harga_produksi ?? '';
@@ -2054,9 +2077,12 @@
       document.getElementById('nw').value = data.nw || '';
       document.getElementById('gw').value = data.gw || '';
       document.getElementById('keterangan').value = data.keterangan || '';
-      document.getElementById('adaRangka').checked = data.ada_rangka !== undefined ? Boolean(data.ada_rangka) : true;
-      document.getElementById('adaAnyam').checked = data.ada_anyam !== undefined ? Boolean(data.ada_anyam) : true;
-      updateStatusOptions(data.status_sample || 'SPKS Dibuat');
+      const wf = normalizeWorkflowRecord(data);
+      document.getElementById('adaRangka').checked = Boolean(wf.ada_rangka);
+      document.getElementById('adaAnyam').checked = Boolean(wf.ada_anyam);
+      document.getElementById('adaDekorasi').checked = Boolean(wf.ada_dekorasi);
+      updateStatusOptions();
+      renderStatusStepper(wf);
 
       if (data.gambar) {
         base64Gambar = data.gambar;
@@ -2078,6 +2104,7 @@
       const cfgs = {
         rangka: { title: 'SPKS SUBKON RANGKA', supplier: data.subkon_rangka, price: data.harga_rangka ?? data.harga_sample, work: data.material1 || 'Pembuatan rangka', code: 'R' },
         anyam: { title: 'SPKS SUBKON ANYAM', supplier: data.subkon_anyam, price: data.harga_anyam ?? data.harga_produksi, work: data.material2 || 'Pekerjaan anyam', code: 'A' },
+        dekorasi: { title: 'SPKS SUBKON DEKORASI ROTAN', supplier: data.subkon_dekorasi, price: null, work: 'Pekerjaan dekorasi rotan', code: 'D' },
         finishing: { title: 'SPKS SUBKON FINISHING', supplier: data.subkon_finishing, price: data.harga_finishing ?? data.harga_aksesoris, work: data.material3 || 'Pekerjaan finishing', code: 'F' }
       };
       const c = cfgs[jenis];
@@ -2211,9 +2238,9 @@
         </body></html>`);
       w.document.close();
     }
-    function dataSubkonDariForm(){return {no_spks:document.getElementById('noSpks').value,po_buyer:document.getElementById('poBuyer').value,tgl_spks:document.getElementById('tglSpks').value,tgl_selesai_spks:document.getElementById('tglSelesaiSpks').value,nama_item:document.getElementById('namaItem').value,jumlah_item:document.getElementById('jumlahItem').value,ukuran:document.getElementById('ukuran').value,material1:document.getElementById('material1').value,material2:document.getElementById('material2').value,material3:document.getElementById('material3').value,keterangan:document.getElementById('keterangan').value,subkon_rangka:document.getElementById('subkonRangka').value,subkon_anyam:document.getElementById('subkonAnyam').value,subkon_finishing:document.getElementById('subkonFinishing').value,harga_rangka:document.getElementById('hargaRangka').value,harga_anyam:document.getElementById('hargaAnyam').value,harga_finishing:document.getElementById('hargaAksesoris').value,gambar:base64Gambar};}
-    async function cetakSPKSSubkon(jenis){const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();const key={rangka:'subkon_rangka',anyam:'subkon_anyam',finishing:'subkon_finishing'}[jenis];if(!data[key]){alert('Nama subkon untuk pekerjaan ini belum diisi.');return;}bukaCetakDokumenSubkon(data,[jenis]);}
-    async function cetakSemuaSubkon(){const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();const keys={rangka:'subkon_rangka',anyam:'subkon_anyam',finishing:'subkon_finishing'};const jobs=Object.keys(keys).filter(j=>data[keys[j]]);if(!jobs.length){alert('Isi minimal satu nama subkon terlebih dahulu.');return;}bukaCetakDokumenSubkon(data,jobs);}
+    function dataSubkonDariForm(){return {no_spks:document.getElementById('noSpks').value,po_buyer:document.getElementById('poBuyer').value,tgl_spks:document.getElementById('tglSpks').value,tgl_selesai_spks:document.getElementById('tglSelesaiSpks').value,nama_item:document.getElementById('namaItem').value,jumlah_item:document.getElementById('jumlahItem').value,ukuran:document.getElementById('ukuran').value,material1:document.getElementById('material1').value,material2:document.getElementById('material2').value,material3:document.getElementById('material3').value,keterangan:document.getElementById('keterangan').value,subkon_rangka:document.getElementById('subkonRangka').value,subkon_anyam:document.getElementById('subkonAnyam').value,subkon_dekorasi:document.getElementById('subkonDekorasi').value,subkon_finishing:document.getElementById('subkonFinishing').value,harga_rangka:document.getElementById('hargaRangka').value,harga_anyam:document.getElementById('hargaAnyam').value,harga_finishing:document.getElementById('hargaAksesoris').value,gambar:base64Gambar};}
+    async function cetakSPKSSubkon(jenis){const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();const key={rangka:'subkon_rangka',anyam:'subkon_anyam',dekorasi:'subkon_dekorasi',finishing:'subkon_finishing'}[jenis];if(!data[key]){alert('Nama subkon untuk pekerjaan ini belum diisi.');return;}bukaCetakDokumenSubkon(data,[jenis]);}
+    async function cetakSemuaSubkon(){const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();const keys={rangka:'subkon_rangka',anyam:'subkon_anyam',dekorasi:'subkon_dekorasi',finishing:'subkon_finishing'};const jobs=Object.keys(keys).filter(j=>data[keys[j]]);if(!jobs.length){alert('Isi minimal satu nama subkon terlebih dahulu.');return;}bukaCetakDokumenSubkon(data,jobs);}
 
     async function editData(id) {
       if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
@@ -2273,6 +2300,8 @@
         { header: 'Tanggal SPKS', key: 'tglSpks', width: 15 },
         { header: 'Subkon Rangka', key: 'subkonRangka', width: 20 },
         { header: 'Subkon Anyam', key: 'subkonAnyam', width: 20 },
+        { header: 'Subkon Dekorasi Rotan', key: 'subkonDekorasi', width: 22 },
+        { header: 'Status Rangka', key: 'statusRangka', width: 18 }, { header: 'Status Anyam', key: 'statusAnyam', width: 18 }, { header: 'Status Dekorasi', key: 'statusDekorasi', width: 18 }, { header: 'Status Finishing', key: 'statusFinishing', width: 20 },
         { header: 'Subkon Finishing', key: 'subkonFinishing', width: 20 },
         { header: 'Nama Item', key: 'namaItem', width: 25 },
         { header: 'Harga Rangka', key: 'hargaRangka', width: 18 },
@@ -2288,6 +2317,8 @@
         tglSpks: document.getElementById('tglSpks').value,
         subkonRangka: document.getElementById('subkonRangka').value,
         subkonAnyam: document.getElementById('subkonAnyam').value,
+        subkonDekorasi: document.getElementById('subkonDekorasi').value,
+        statusRangka: document.getElementById('status_rangka')?.value || '', statusAnyam: document.getElementById('status_anyam')?.value || '', statusDekorasi: document.getElementById('status_dekorasi')?.value || '', statusFinishing: document.getElementById('status_finishing')?.value || '',
         subkonFinishing: document.getElementById('subkonFinishing').value,
         namaItem: document.getElementById('namaItem').value,
         hargaRangka: document.getElementById('hargaRangka').value ? Number(document.getElementById('hargaRangka').value) : "",
@@ -2312,13 +2343,13 @@
       const ws = workbook.addWorksheet('Daftar Data SPKS');
       const headers = [
         'No', 'Status Sample', 'Foto', 'No. SPKS', 'PO / Buyer',
-        'Tgl SPKS', 'Tgl Selesai', 'Subkon Rangka', 'Subkon Anyam', 'Subkon Finishing', 'Harga Rangka',
+        'Tgl SPKS', 'Tgl Selesai', 'Subkon Rangka', 'Subkon Anyam', 'Subkon Dekorasi', 'Subkon Finishing', 'Status Rangka', 'Status Anyam', 'Status Dekorasi', 'Status Finishing', 'Harga Rangka',
         'Harga Anyam', 'Harga Finishing', 'Total Cost', 'Nama Item',
         'Jumlah', 'Ukuran', 'Rangka', 'Anyam', 'Finishing',
         'Berat Rangka', 'Berat Anyam', 'Berat Aksesoris',
         'NW (KG)', 'GW (KG)', 'Keterangan'
       ];
-      const widths = [6, 24, 14, 16, 20, 14, 14, 20, 20, 20, 20, 17, 17, 17, 18, 25, 10, 15, 15, 15, 15, 14, 14, 16, 12, 12, 25];
+      const widths = [6, 24, 14, 16, 20, 14, 14, 20, 20, 22, 20, 18, 18, 18, 20, 17, 17, 17, 18, 25, 10, 15, 15, 15, 15, 14, 14, 16, 12, 12, 25];
       ws.columns = headers.map((header, i) => ({ header, key: `c${i}`, width: widths[i] }));
       ws.views = [{ state: 'frozen', ySplit: 1 }];
       ws.autoFilter = { from: 'A1', to: `${String.fromCharCode(64 + headers.length)}1` };
@@ -2343,7 +2374,7 @@
         const total = (Number(rangka) || 0) + (Number(anyam) || 0) + (Number(finishing) || 0);
         const row = ws.addRow([
           index + 1,
-          item.status_sample || 'SPKS Dibuat',
+          normalizeWorkflowRecord(item).status_sample || 'SPKS Dibuat',
           '',
           item.no_spks || '',
           item.po_buyer || '',
@@ -2351,7 +2382,12 @@
           item.tgl_selesai_spks || '',
           item.subkon_rangka || '',
           item.subkon_anyam || '',
+          item.subkon_dekorasi || '',
           item.subkon_finishing || '',
+          normalizeWorkflowRecord(item).status_rangka || '',
+          normalizeWorkflowRecord(item).status_anyam || '',
+          normalizeWorkflowRecord(item).status_dekorasi || '',
+          normalizeWorkflowRecord(item).status_finishing || '',
           money(rangka),
           money(anyam),
           money(finishing),
@@ -2436,9 +2472,9 @@
           const rawSt = String(getVal(row, "status_sample", "Status Sample", "Status") || "SPKS Dibuat").trim() || "SPKS Dibuat";
           const legacyStatusMap = {
             "rangka masuk": "Sample Siap",
-            "rangka selesai": "Sample/Rangka ACC",
+            "rangka selesai": "Sample Di ACC",
             "proses anyam": "Anyam Siap",
-            "anyam selesai": "Sample/Anyam ACC"
+            "anyam selesai": "Anyam Di ACC"
           };
           if (legacyStatusMap[rawSt.toLowerCase()]) return legacyStatusMap[rawSt.toLowerCase()];
           return rawSt.toLowerCase() === "spks diberikan" ? "SPKS Dibuat" : rawSt;
@@ -2456,6 +2492,12 @@
           if (typeof value === "string") return !["false", "0", "tidak", "no"].includes(value.trim().toLowerCase());
           return Boolean(value);
         })(),
+        ada_dekorasi: (() => { const v = getVal(row, "ada_dekorasi", "adaDekorasi", "Ada Dekorasi Rotan"); if (v === null || v === undefined || v === "") return false; return typeof v === "string" ? !["false","0","tidak","no"].includes(v.trim().toLowerCase()) : Boolean(v); })(),
+        subkon_dekorasi: String(getVal(row, "subkon_dekorasi", "Subkon Dekorasi Rotan") || "").trim(),
+        status_rangka: getVal(row, "status_rangka", "Status Rangka") || null,
+        status_anyam: getVal(row, "status_anyam", "Status Anyam") || null,
+        status_dekorasi: getVal(row, "status_dekorasi", "Status Dekorasi") || null,
+        status_finishing: getVal(row, "status_finishing", "Status Finishing") || null,
         gambar: String(getVal(row, "gambar", "Gambar") || "").trim()
       };
     }
@@ -2523,7 +2565,7 @@
         return;
       }
 
-      const cleanData = listData.map(({ id, ...rest }) => rest);
+      const cleanData = listData.map(item => { const { id, ...rest } = normalizeWorkflowRecord(item); return rest; });
       const exportPayload = {
         app: "SPKS_HighCapacity_DB",
         exported_at: new Date().toISOString(),
@@ -2572,11 +2614,11 @@
 
           const normalizedBatch = rawRows
             .map(row => {
-              const item = normalizeRowFromObject(row, getVal);
+              const item = normalizeWorkflowRecord(normalizeRowFromObject(row, getVal));
               // Pastikan tahap proses yang tercatat tetap mengaktifkan jenis pekerjaan terkait.
               // Ini juga kompatibel dengan file backup lama yang belum menyimpan flag pekerjaan.
-              if (["Sample Siap", "Sample/Rangka ACC"].includes(item.status_sample)) item.ada_rangka = true;
-              if (["Anyam Siap", "Sample/Anyam ACC"].includes(item.status_sample)) item.ada_anyam = true;
+              if (["Sample Siap", "Sample Di ACC"].includes(item.status_sample)) item.ada_rangka = true;
+              if (["Anyam Siap", "Anyam Di ACC"].includes(item.status_sample)) item.ada_anyam = true;
               return item;
             })
             .filter(item => item.no_spks || item.nama_item || item.po_buyer);
@@ -2605,6 +2647,7 @@
       document.getElementById('tglSelesaiSpks').value = '';
       document.getElementById('subkonRangka').value = '';
       document.getElementById('subkonAnyam').value = '';
+      document.getElementById('subkonDekorasi').value = '';
       document.getElementById('subkonFinishing').value = '';
       document.getElementById('hargaRangka').value = '';
       document.getElementById('hargaAnyam').value = '';
@@ -2623,21 +2666,31 @@
       document.getElementById('keterangan').value = '';
       document.getElementById('adaRangka').checked = true;
       document.getElementById('adaAnyam').checked = true;
-      updateStatusOptions('SPKS Dibuat');
+      document.getElementById('adaDekorasi').checked = false;
+      workflowDraftStatuses = { status_rangka: 'Menunggu Subkon', status_anyam: 'Menunggu Subkon', status_dekorasi: 'Menunggu Subkon', status_finishing: 'Belum Masuk Finishing' };
+      updateStatusOptions();
       hapusGambar();
       document.getElementById('btnSimpan').innerText = 'SIMPAN DATA';
       document.getElementById('btnBatal').style.display = 'none';
       generateNoSpks();
     }
 
+    async function migrasiWorkflowLama() {
+      const records = await dbGetAll();
+      for (const record of records) {
+        const normalized = normalizeWorkflowRecord(record);
+        const needsMigration = record.status_rangka === undefined || record.status_anyam === undefined || record.status_finishing === undefined || record.ada_dekorasi === undefined || record.status_sample !== normalized.status_sample;
+        if (needsMigration) await dbUpsertSingle(normalized, record.id);
+      }
+    }
+
     function batalEdit() { resetForm(); }
 
     window.onload = async function() {
-      updateStatusOptions('SPKS Dibuat');
-      document.getElementById('statusSample').addEventListener('change', renderStatusStepper);
-      document.getElementById('adaRangka').addEventListener('change', () => updateStatusOptions());
-      document.getElementById('adaAnyam').addEventListener('change', () => updateStatusOptions());
+      updateStatusOptions();
+      ['adaRangka','adaAnyam','adaDekorasi'].forEach(id => document.getElementById(id).addEventListener('change', () => renderStatusStepper()));
       cekStatusLogin();
+      await migrasiWorkflowLama();
       await tampilkanData();
       generateNoSpks();
     };
