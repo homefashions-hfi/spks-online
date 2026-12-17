@@ -2005,7 +2005,14 @@
         const normalizedStatusItem = normalizeWorkflowRecord(item);
         const statusVal = normalizedStatusItem.status_sample || 'SPKS Dibuat';
         const badgeCls = getStatusBadgeClass(statusVal);
-        const statusCell = `<td><span class="status-badge ${badgeCls}" title="Status keseluruhan dihitung otomatis">${statusVal}</span><div style="font-size:10px;color:#64748b;margin-top:4px;line-height:1.45;">R: ${normalizedStatusItem.status_rangka || '-'}<br>A: ${normalizedStatusItem.status_anyam || '-'}<br>D: ${normalizedStatusItem.status_dekorasi || '-'}<br>F: ${normalizedStatusItem.status_finishing || '-'}</div></td>`;
+        const detailStatus = [];
+        // Ringkasan R/A/D ditampilkan hanya jika jenis pekerjaan dipilih pada form.
+        if (normalizedStatusItem.ada_rangka) detailStatus.push(`<span style="display:inline-block;margin:2px 3px 2px 0;padding:3px 6px;border-radius:5px;background:#e0f2fe;color:#075985;">R: Rangka Di ACC</span>`);
+        if (normalizedStatusItem.ada_anyam) detailStatus.push(`<span style="display:inline-block;margin:2px 3px 2px 0;padding:3px 6px;border-radius:5px;background:#dcfce7;color:#166534;">A: Anyam Di ACC</span>`);
+        if (normalizedStatusItem.ada_dekorasi) detailStatus.push(`<span style="display:inline-block;margin:2px 3px 2px 0;padding:3px 6px;border-radius:5px;background:#fef3c7;color:#92400e;">D: Menunggu Subkon</span>`);
+        const finishingStatus = normalizedStatusItem.status_finishing || 'Belum Masuk Finishing';
+        detailStatus.push(`<span style="display:inline-block;margin:2px 3px 2px 0;padding:3px 6px;border-radius:5px;background:#f3e8ff;color:#6b21a8;">F: ${escapeHtmlSPKS(finishingStatus)}</span>`);
+        const statusCell = `<td><span class="status-badge ${badgeCls}" title="Status keseluruhan dihitung otomatis">${escapeHtmlSPKS(statusVal)}</span><div style="font-size:10px;margin-top:4px;line-height:1.5;">${detailStatus.join('')}</div></td>`;
 
         let tdAksi = (currentRole !== 'user2') ? `<td style="white-space:nowrap;">
           <button class="btn-action" style="background-color:#2563eb;" onclick="editData(${item.id})">Edit</button>
