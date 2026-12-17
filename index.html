@@ -1083,16 +1083,16 @@
           <span>🩵 Sample Siap</span>
           <span class="sidebar-count" id="sideCountRangkaIn">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Sample Di ACC" onclick="sidebarFilterStatus('Sample Di ACC')">
-          <span>🟢 Sample Di ACC</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Sample/Rangka ACC" onclick="sidebarFilterStatus('Sample/Rangka ACC')">
+          <span>🟢 Sample/Rangka ACC</span>
           <span class="sidebar-count" id="sideCountRangkaOk">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Anyam Siap" onclick="sidebarFilterStatus('Anyam Siap')">
           <span>🟠 Anyam Siap</span>
           <span class="sidebar-count" id="sideCountAnyamIn">0</span>
         </button>
-        <button type="button" class="sidebar-btn" data-status-nav="Anyam Di ACC" onclick="sidebarFilterStatus('Anyam Di ACC')">
-          <span>🟤 Anyam Di ACC</span>
+        <button type="button" class="sidebar-btn" data-status-nav="Sample/Anyam ACC" onclick="sidebarFilterStatus('Sample/Anyam ACC')">
+          <span>🟤 Sample/Anyam ACC</span>
           <span class="sidebar-count" id="sideCountAnyamOk">0</span>
         </button>
         <button type="button" class="sidebar-btn" data-status-nav="Masuk proses finishing" onclick="sidebarFilterStatus('Masuk proses finishing')">
@@ -1181,9 +1181,9 @@
             <option value="SPKS Dibuat" selected>SPKS Dibuat</option>
             <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
             <option value="Sample Siap">Sample Siap</option>
-            <option value="Sample Di ACC">Sample Di ACC</option>
+            <option value="Sample/Rangka ACC">Sample/Rangka ACC</option>
             <option value="Anyam Siap">Anyam Siap</option>
-            <option value="Anyam Di ACC">Anyam Di ACC</option>
+            <option value="Sample/Anyam ACC">Sample/Anyam ACC</option>
             <option value="Masuk proses finishing">Masuk proses finishing</option>
             <option value="Sample Selesai">Sample Selesai</option>
           </select>
@@ -1298,9 +1298,9 @@
         <option value="SPKS Dibuat">SPKS Dibuat</option>
         <option value="SPKS Diterima Subkon">SPKS Diterima Subkon</option>
         <option value="Sample Siap">Sample Siap</option>
-        <option value="Sample Di ACC">Sample Di ACC</option>
+        <option value="Sample/Rangka ACC">Sample/Rangka ACC</option>
         <option value="Anyam Siap">Anyam Siap</option>
-        <option value="Anyam Di ACC">Anyam Di ACC</option>
+        <option value="Sample/Anyam ACC">Sample/Anyam ACC</option>
         <option value="Masuk proses finishing">Masuk proses finishing</option>
         <option value="Sample Selesai">Sample Selesai</option>
       </select>
@@ -1533,9 +1533,9 @@
       { value: "SPKS Dibuat", label: "SPKS Dibuat", cond: null, badge: "st-spks" },
       { value: "SPKS Diterima Subkon", label: "SPKS Diterima Subkon", cond: null, badge: "st-kerja" },
       { value: "Sample Siap", label: "Sample Siap", cond: "rangka", badge: "st-rangka-in" },
-      { value: "Sample Di ACC", label: "Sample Di ACC", cond: "rangka", badge: "st-rangka-ok" },
+      { value: "Sample/Rangka ACC", label: "Sample/Rangka ACC", cond: "rangka", badge: "st-rangka-ok" },
       { value: "Anyam Siap", label: "Anyam Siap", cond: "anyam", badge: "st-anyam-in" },
-      { value: "Anyam Di ACC", label: "Anyam Di ACC", cond: "anyam", badge: "st-anyam-ok" },
+      { value: "Sample/Anyam ACC", label: "Sample/Anyam ACC", cond: "anyam", badge: "st-anyam-ok" },
       { value: "Masuk proses finishing", label: "Masuk proses finishing", cond: null, badge: "st-finishing" },
       { value: "Sample Selesai", label: "Sample Selesai", cond: null, badge: "st-review" }
     ];
@@ -1601,8 +1601,8 @@
       const data = await dbGetById(id);
       if (!data) return;
       data.status_sample = newStatus;
-      if (newStatus === "Sample Siap" || newStatus === "Sample Di ACC") data.ada_rangka = true;
-      if (newStatus === "Anyam Siap" || newStatus === "Anyam Di ACC") data.ada_anyam = true;
+      if (newStatus === "Sample Siap" || newStatus === "Sample/Rangka ACC") data.ada_rangka = true;
+      if (newStatus === "Anyam Siap" || newStatus === "Sample/Anyam ACC") data.ada_anyam = true;
       await dbUpsertSingle(data, id);
       if (editId === id) {
         document.getElementById('adaRangka').checked = data.ada_rangka !== false;
@@ -1725,8 +1725,8 @@
       setTxt('sideCountKerja', countBy('SPKS Diterima Subkon'));
       setTxt('sideCountRangkaIn', countBy('Sample Siap'));
       setTxt('sideCountAnyamIn', countBy('Anyam Siap'));
-      setTxt('sideCountRangkaOk', countBy('Sample Di ACC'));
-      setTxt('sideCountAnyamOk', countBy('Anyam Di ACC'));
+      setTxt('sideCountRangkaOk', countBy('Sample/Rangka ACC'));
+      setTxt('sideCountAnyamOk', countBy('Sample/Anyam ACC'));
       setTxt('sideCountFinishing', countBy('Masuk proses finishing'));
       setTxt('sideCountReview', countBy('Sample Selesai'));
     }
@@ -2436,9 +2436,9 @@
           const rawSt = String(getVal(row, "status_sample", "Status Sample", "Status") || "SPKS Dibuat").trim() || "SPKS Dibuat";
           const legacyStatusMap = {
             "rangka masuk": "Sample Siap",
-            "rangka selesai": "Sample Di ACC",
+            "rangka selesai": "Sample/Rangka ACC",
             "proses anyam": "Anyam Siap",
-            "anyam selesai": "Anyam Di ACC"
+            "anyam selesai": "Sample/Anyam ACC"
           };
           if (legacyStatusMap[rawSt.toLowerCase()]) return legacyStatusMap[rawSt.toLowerCase()];
           return rawSt.toLowerCase() === "spks diberikan" ? "SPKS Dibuat" : rawSt;
@@ -2575,8 +2575,8 @@
               const item = normalizeRowFromObject(row, getVal);
               // Pastikan tahap proses yang tercatat tetap mengaktifkan jenis pekerjaan terkait.
               // Ini juga kompatibel dengan file backup lama yang belum menyimpan flag pekerjaan.
-              if (["Sample Siap", "Sample Di ACC"].includes(item.status_sample)) item.ada_rangka = true;
-              if (["Anyam Siap", "Anyam Di ACC"].includes(item.status_sample)) item.ada_anyam = true;
+              if (["Sample Siap", "Sample/Rangka ACC"].includes(item.status_sample)) item.ada_rangka = true;
+              if (["Anyam Siap", "Sample/Anyam ACC"].includes(item.status_sample)) item.ada_anyam = true;
               return item;
             })
             .filter(item => item.no_spks || item.nama_item || item.po_buyer);
