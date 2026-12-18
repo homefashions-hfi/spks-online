@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="HFI%20favico.png">
+  <link rel="shortcut icon" type="image/png" href="HFI%20favico.png">
   <title>SPKS - Surat Perintah Kerja Sample</title>
   <!-- ExcelJS & FileSaver for Advanced Excel Styling -->
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
@@ -1542,10 +1544,26 @@
       if (d.ada_rangka === undefined) d.ada_rangka = true;
       if (d.ada_anyam === undefined) d.ada_anyam = true;
       if (d.ada_dekorasi === undefined) d.ada_dekorasi = false;
-      if (!d.status_rangka) d.status_rangka = ({'sample siap':'Rangka Siap','sample di acc':'Rangka Di ACC','rangka masuk':'Rangka Siap','rangka selesai':'Rangka Di ACC'}[legacy]) || (d.ada_rangka ? (legacy === 'spks diterima subkon' ? 'Diterima Subkon' : 'Menunggu Subkon') : null);
-      if (!d.status_anyam) d.status_anyam = ({'anyam siap':'Anyam Siap','anyam di acc':'Anyam Di ACC','proses anyam':'Anyam Siap','anyam selesai':'Anyam Di ACC'}[legacy]) || (d.ada_anyam ? (legacy === 'spks diterima subkon' ? 'Diterima Subkon' : 'Menunggu Subkon') : null);
-      if (!d.status_dekorasi) d.status_dekorasi = d.ada_dekorasi ? 'Menunggu Subkon' : null;
-      if (!d.status_finishing) d.status_finishing = (legacy === 'masuk proses finishing' ? 'Proses Finishing' : legacy === 'sample selesai' ? 'Sample Selesai' : 'Belum Masuk Finishing');
+      // Jika backup tidak memiliki status per-komponen, turunkan status dari status keseluruhan
+      // agar proses yang sudah berjalan tidak kembali ke default "Menunggu Subkon".
+      const legacyComponentStatus = {
+        'spks diterima subkon': 'Diterima Subkon',
+        'dalam pengerjaan': 'Diterima Subkon',
+        'menunggu subkon': 'Menunggu Subkon',
+        'sample siap': 'Rangka Siap',
+        'sample di acc': 'Rangka Di ACC',
+        'siap finishing': 'Rangka Di ACC',
+        'rangka masuk': 'Rangka Siap',
+        'rangka selesai': 'Rangka Di ACC',
+        'anyam siap': 'Anyam Siap',
+        'anyam di acc': 'Anyam Di ACC',
+        'proses anyam': 'Anyam Siap',
+        'anyam selesai': 'Anyam Di ACC'
+      };
+      if (!d.status_rangka) d.status_rangka = ({'sample siap':'Rangka Siap','sample di acc':'Rangka Di ACC','rangka masuk':'Rangka Siap','rangka selesai':'Rangka Di ACC'}[legacy]) || (d.ada_rangka ? (legacyComponentStatus[legacy] || 'Menunggu Subkon') : null);
+      if (!d.status_anyam) d.status_anyam = ({'anyam siap':'Anyam Siap','anyam di acc':'Anyam Di ACC','proses anyam':'Anyam Siap','anyam selesai':'Anyam Di ACC'}[legacy]) || (d.ada_anyam ? (legacyComponentStatus[legacy] || 'Menunggu Subkon') : null);
+      if (!d.status_dekorasi) d.status_dekorasi = d.ada_dekorasi ? (legacyComponentStatus[legacy] || 'Menunggu Subkon') : null;
+      if (!d.status_finishing) d.status_finishing = (legacy === 'masuk proses finishing' || legacy === 'proses finishing' ? 'Proses Finishing' : legacy === 'sample selesai' ? 'Sample Selesai' : 'Belum Masuk Finishing');
       d.subkon_dekorasi = d.subkon_dekorasi || '';
       d.status_sample = calculateOverallStatus(d);
       return d;
@@ -2624,11 +2642,19 @@
 
           const normalizedBatch = rawRows
             .map(row => {
-              const item = normalizeWorkflowRecord(normalizeRowFromObject(row, getVal));
-              // Pastikan tahap proses yang tercatat tetap mengaktifkan jenis pekerjaan terkait.
-              // Ini juga kompatibel dengan file backup lama yang belum menyimpan flag pekerjaan.
-              if (["Sample Siap", "Sample Di ACC"].includes(item.status_sample)) item.ada_rangka = true;
-              if (["Anyam Siap", "Anyam Di ACC"].includes(item.status_sample)) item.ada_anyam = true;
+              const mapped = normalizeRowFromObject(row, getVal);
+              const item = normalizeWorkflowRecord(mapped);
+              // Backup hasil export menyimpan status setiap jalur secara terpisah.
+              // Pertahankan nilai tersebut persis; hanya gunakan fallback bila field memang tidak ada.
+              const hasOwnField = (...keys) => keys.some(k => Object.keys(row || {}).some(actual => actual.trim().toLowerCase() === k.trim().toLowerCase()));
+              if (hasOwnField('status_rangka', 'Status Rangka') && getVal(row, 'status_rangka', 'Status Rangka')) item.status_rangka = String(getVal(row, 'status_rangka', 'Status Rangka')).trim();
+              if (hasOwnField('status_anyam', 'Status Anyam') && getVal(row, 'status_anyam', 'Status Anyam')) item.status_anyam = String(getVal(row, 'status_anyam', 'Status Anyam')).trim();
+              if (hasOwnField('status_dekorasi', 'Status Dekorasi') && getVal(row, 'status_dekorasi', 'Status Dekorasi')) item.status_dekorasi = String(getVal(row, 'status_dekorasi', 'Status Dekorasi')).trim();
+              if (hasOwnField('status_finishing', 'Status Finishing') && getVal(row, 'status_finishing', 'Status Finishing')) item.status_finishing = String(getVal(row, 'status_finishing', 'Status Finishing')).trim();
+              item.status_sample = calculateOverallStatus(item);
+              // Pastikan komponen yang tercatat aktif tidak dinonaktifkan saat proses import.
+              if (item.status_rangka) item.ada_rangka = mapped.ada_rangka !== false;
+              if (item.status_anyam) item.ada_anyam = mapped.ada_anyam !== false;
               return item;
             })
             .filter(item => item.no_spks || item.nama_item || item.po_buyer);
