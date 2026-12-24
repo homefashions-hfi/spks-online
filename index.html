@@ -1040,6 +1040,100 @@
     .image-preview-box:focus-visible { outline: 2px solid #8d9270; outline-offset: 2px; }
     @media (max-width:650px) { .image-upload-col { width:100%; min-width:0; } .image-preview-box { width:min(100%, 260px); height:auto; min-height:0; aspect-ratio:1 / 1; } }
 
+      .section2-container { display:flex; align-items:stretch; border:1px solid rgba(177,157,128,.32); border-radius:12px; margin:8px 0; overflow:hidden; background:rgba(255,255,255,.78); gap:0; }
+    .section2-container .form-table { border:0; margin:0; flex:1 1 auto; min-width:0; }
+    .item-spec-table td { padding:5px 8px; height:31px; border-color:rgba(177,157,128,.22); font-size:12px; }
+    .item-spec-table .label-col { background:#fbf8f0; color:#756650; width:auto; }
+    .item-spec-table .colon-col { background:#fbf8f0; color:#8a7a65; }
+    .item-spec-table .input-col { background:#fff; }
+    .item-spec-table .input-col input { background:transparent; color:#5d554b; font-weight:500; }
+    .image-upload-col { width:235px; flex:0 0 235px; border-left:1px solid rgba(177,157,128,.25); padding:10px; background:rgba(255,255,255,.65); }
+    .image-preview-box { height:100%; min-height:210px; border:1px dashed rgba(153,133,106,.55); border-radius:10px; background:#fffdf8; }
+    .note { color:#92765d; background:#fff8ef; border:1px solid rgba(177,157,128,.28); border-radius:9px; padding:7px 10px; margin:7px 0 10px; }
+    @media (max-width:850px) {
+      .section2-container { flex-wrap:wrap; }
+      .section2-container .form-table { flex-basis:100%; }
+      .image-upload-col { width:100%; flex:1 1 100%; border-left:0; border-top:1px solid rgba(177,157,128,.25); }
+      .image-preview-box { min-height:150px; }
+    }
+
+  
+    /* Layout spesifikasi: tabel di kiri, panel gambar selalu di ujung kanan */
+    .section2-container {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      width: 100%;
+      gap: 0 !important;
+    }
+    .section2-container > .item-spec-table {
+      display: table !important;
+      width: 0 !important;
+      min-width: 0 !important;
+      flex: 1 1 0 !important;
+      table-layout: fixed !important;
+    }
+    .section2-container > .image-upload-col {
+      display: flex !important;
+      flex: 0 0 220px !important;
+      width: 220px !important;
+      min-width: 220px !important;
+      max-width: 220px !important;
+      box-sizing: border-box;
+      margin: 0 !important;
+      align-items: stretch;
+      justify-content: stretch;
+      border-left: 1px solid rgba(177,157,128,.25);
+      padding: 10px;
+    }
+    .section2-container > .image-upload-col .image-preview-box {
+      width: 100%;
+      min-height: 100%;
+      height: auto;
+      min-height: 210px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .section2-container > .image-upload-col #imgPreview {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 760px) {
+      .section2-container { flex-wrap: wrap !important; }
+      .section2-container > .item-spec-table {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+      }
+      .section2-container > .image-upload-col {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        border-left: 0;
+        border-top: 1px solid rgba(177,157,128,.25);
+      }
+    }
+
+  
+    /* Lebarkan area isian spesifikasi; ringkas area input berat di sisi kanan */
+    .item-spec-table { width:100%; table-layout:fixed; }
+    .item-spec-table .input-col { min-width:0; overflow:hidden; }
+    .item-spec-table .input-col input {
+      display:block;
+      width:100%;
+      min-width:0;
+      max-width:100%;
+      box-sizing:border-box;
+    }
+    .item-spec-table td { overflow-wrap:anywhere; }
+    .item-spec-table td:nth-child(4) { white-space:normal; }
+
   </style>
 </head>
 <body>
@@ -1194,7 +1288,7 @@
     <table class="harga-table">
       <tr>
         <td style="width: 33.333%;"><div class="harga-box"><label>Harga Rangka Rp. :</label><input type="number" id="hargaRangka" placeholder="0" min="0"></div></td>
-        <td style="width: 33.333%;"><div class="harga-box"><label>Harga Anyam Rp. :</label><input type="number" id="hargaAnyam" placeholder="0" min="0"></div></td>
+        <td style="width: 33.333%;"><div class="harga-box"><label>Harga Anyam/Dekor Rp. :</label><input type="number" id="hargaAnyam" placeholder="0" min="0"></div></td>
         <td style="width: 33.333%;"><div class="harga-box"><label>Harga Finishing Rp. :</label><input type="number" id="hargaAksesoris" placeholder="0" min="0"></div></td>
       </tr>
     </table>
@@ -1208,6 +1302,77 @@
       <button type="button" class="btn btn-cancel-action" id="btnBatal" onclick="batalEdit()" style="display:none;">BATAL EDIT</button>
       <button type="button" class="btn btn-pdf-action" onclick="cetakFormSPKS()">CETAK / PDF</button>
     </div>
+
+    <div class="section2-container">
+      <table class="form-table item-spec-table" style="table-layout:fixed;">
+        <colgroup>
+          <col style="width:14%;">
+          <col style="width:3%;">
+          <col style="width:43%;">
+          <col style="width:17%;">
+          <col style="width:3%;">
+          <col style="width:20%;">
+        </colgroup>
+        <tr>
+          <td class="label-col">Nama Item</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="namaItem" placeholder="Nama item..."></td>
+          <td class="label-col">Berat Rangka</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="berat" placeholder="0 KG"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Jumlah Item</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" id="jumlahItem" placeholder="0"></td>
+          <td class="label-col">Berat Anyam</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="beratAnyam" placeholder="0 KG"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Ukuran</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="ukuran" placeholder="P x L x T"></td>
+          <td class="label-col">Berat Dekorasi</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="beratDekorasi" placeholder="0 KG"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Rangka</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="material1" placeholder="Rangka"></td>
+          <td class="label-col">Berat Aksesoris</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="beratAksesoris" placeholder="0 KG"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Anyam</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="material2" placeholder="Jenis / material"></td>
+          <td class="label-col">Berat Cushion</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="beratCushion" placeholder="0 KG"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Finishing</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="material3" placeholder="Finishing"></td>
+          <td class="label-col">NW ( KG )</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="nw" placeholder="0"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Dekorasi</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="text" id="material4" placeholder="Jenis / material dekorasi rotan"></td>
+          <td class="label-col">GW ( KG )</td><td class="colon-col">:</td>
+          <td class="input-col"><input type="number" step="0.01" id="gw" placeholder="0"></td>
+        </tr>
+        <tr>
+          <td class="label-col">Keterangan</td><td class="colon-col">:</td>
+          <td class="input-col" colspan="4"><input type="text" id="keterangan" placeholder="Keterangan tambahan..."></td>
+        </tr>
+      </table>
+
+      <div class="image-upload-col">
+        <div class="image-preview-box" id="previewContainer" tabindex="0" role="button" aria-label="-">
+          <span class="image-placeholder-text" id="placeholderText">    </span>
+          <img id="imgPreview" src="" style="display:none;" alt="Preview Item">
+          <label for="inputGambar" class="btn-upload-label" id="lblGambar">Pilih Gambar</label>
+        </div>
+        <input type="file" id="inputGambar" accept="image/*" style="display:none;">
+        <button type="button" id="btnHapusGambar" onclick="hapusGambar()" style="display:none; margin-top:4px; background:none; border:none; color:#dc2626; cursor:pointer; font-size:10.5px; text-decoration:underline;">Hapus Gambar</button>
+      </div>
+    </div>
+
+    <div class="note">*Ajuan harga revisi terjadi apabila sampel yang sudah dibuat ada permintaan perbaikan (Perbaikan dari pabrik)</div>
 
     <!-- Status pengerjaan sample: setiap alur kerja berdiri sendiri -->
     <section class="status-section" aria-label="Status Pengerjaan Sample">
@@ -1226,84 +1391,6 @@
       <div id="statusProgressText" style="font-size:12px;color:#64748b;margin:8px 0 10px;">0 dari 0 proses komponen telah di-ACC</div>
       <div class="status-stepper" id="statusStepper" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
     </section>
-
-    <div class="section2-container">
-      <table class="form-table" style="table-layout: fixed;">
-        <colgroup>
-          <col style="width: 130px;">
-          <col style="width: 24px;">
-          <col style="width: 1fr;">
-          <col style="width: 130px;">
-          <col style="width: 24px;">
-          <col style="width: 1fr;">
-          <col style="width: 135px;">
-          <col style="width: 24px;">
-          <col style="width: 1fr;">
-        </colgroup>
-        <tr>
-          <td class="label-col">Nama Item</td>
-          <td class="colon-col">:</td>
-          <td class="input-col" colspan="7"><input type="text" id="namaItem" placeholder="Nama item..."></td>
-        </tr>
-        <tr>
-          <td class="label-col">Jumlah Item</td>
-          <td class="colon-col">:</td>
-          <td class="input-col" colspan="7"><input type="number" id="jumlahItem" placeholder="0"></td>
-        </tr>
-        <tr>
-          <td class="label-col">Ukuran</td>
-          <td class="colon-col">:</td>
-          <td class="input-col" colspan="7"><input type="text" id="ukuran" placeholder="P x L x T"></td>
-        </tr>
-        <tr>
-          <td class="label-col">Rangka</td>
-          <td class="colon-col">:</td>
-          <td class="input-col"><input type="text" id="material1" placeholder="Rangka"></td>
-          <td class="label-col">Anyam</td>
-          <td class="colon-col">:</td>
-          <td class="input-col"><input type="text" id="material2" placeholder="Anyam"></td>
-          <td class="label-col">Finishing</td>
-          <td class="colon-col">:</td>
-          <td class="input-col"><input type="text" id="material3" placeholder="Finishing"></td>
-        </tr>
-        <tr>
-          <td class="label-col">Berat Rangka</td>
-          <td class="colon-col">:</td>
-          <td class="input-col"><input type="number" step="0.01" id="berat" placeholder="0 KG"></td>
-          <td class="label-col">Berat Anyam</td>
-          <td class="colon-col">:</td>
-          <td class="input-col"><input type="number" step="0.01" id="beratAnyam" placeholder="0 KG"></td>
-          <td class="label-col">Berat Aksesoris</td>
-          <td class="colon-col">:</td>
-          <td class="input-col"><input type="number" step="0.01" id="beratAksesoris" placeholder="0 KG"></td>
-        </tr>
-        <tr>
-          <td class="label-col">NW ( KG )</td>
-          <td class="colon-col">:</td>
-          <td class="input-col"><input type="number" step="0.01" id="nw" placeholder="0"></td>
-          <td class="label-col">GW ( KG )</td>
-          <td class="colon-col">:</td>
-          <td class="input-col" colspan="4"><input type="number" step="0.01" id="gw" placeholder="0"></td>
-        </tr>
-        <tr>
-          <td class="label-col">Keterangan</td>
-          <td class="colon-col">:</td>
-          <td class="input-col" colspan="7"><input type="text" id="keterangan" placeholder="Keterangan tambahan..."></td>
-        </tr>
-      </table>
-
-      <div class="image-upload-col">
-        <div class="image-preview-box" id="previewContainer" tabindex="0" role="button" aria-label="Pilih gambar item atau tempel gambar">
-          <span class="image-placeholder-text" id="placeholderText">Tempel, tarik, atau pilih gambar</span>
-          <img id="imgPreview" src="" style="display:none;" alt="Preview Item">
-          <label for="inputGambar" class="btn-upload-label" id="lblGambar">Pilih Gambar</label>
-        </div>
-        <input type="file" id="inputGambar" accept="image/*" style="display:none;">
-        <button type="button" id="btnHapusGambar" onclick="hapusGambar()" style="display:none; margin-top:4px; background:none; border:none; color:#dc2626; cursor:pointer; font-size:10.5px; text-decoration:underline;">Hapus Gambar</button>
-      </div>
-    </div>
-
-    <div class="note">*Ajuan harga revisi terjadi apabila sampel yang sudah dibuat ada permintaan perbaikan (Perbaikan dari pabrik)</div>
 
     <div class="footer">
       <div class="signature-box"><div class="signature-line"></div><div class="signature-text">Pembuat SPKS</div></div>
@@ -1337,7 +1424,7 @@
       <table class="history-table">
         <thead>
           <tr id="headerRow">
-            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Subkon Rangka</th><th>Subkon Anyam</th><th>Subkon Dekorasi</th><th>Subkon Finishing</th><th>Harga Rangka</th><th>Harga Anyam</th><th>Harga Finishing</th><th>Total Cost</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Rangka</th><th>Anyam</th><th>Finishing</th><th>Berat Rangka</th><th>Berat Anyam</th><th>Berat Aksesoris</th><th>NW (KG)</th><th>GW (KG)</th><th>Keterangan</th>
+            <th>No</th><th id="thAksi">Aksi</th><th>Status Sample</th><th>Foto</th><th>No. SPKS</th><th>PO / Buyer</th><th>Tgl SPKS</th><th>Tgl Selesai</th><th>Subkon Rangka</th><th>Subkon Anyam</th><th>Subkon Dekorasi</th><th>Subkon Finishing</th><th>Harga Rangka</th><th>Harga Anyam</th><th>Harga Finishing</th><th>Total Cost</th><th>Nama Item</th><th>Jumlah</th><th>Ukuran</th><th>Rangka</th><th>Anyam</th><th>Finishing</th><th>Berat Rangka</th><th>Berat Anyam</th><th>Berat Aksesoris</th><th>Berat Cushion</th><th>NW (KG)</th><th>GW (KG)</th><th>Keterangan</th>
           </tr>
         </thead>
         <tbody id="tabelSimpan"></tbody>
@@ -1474,9 +1561,11 @@
             material1: row.material1 || "",
             material2: row.material2 || "",
             material3: row.material3 || "",
+            material4: row.material4 || "",
             berat: row.berat !== undefined && row.berat !== "" && row.berat !== null ? Number(row.berat) : null,
             berat_anyam: row.berat_anyam !== undefined && row.berat_anyam !== "" && row.berat_anyam !== null ? Number(row.berat_anyam) : null,
             berat_aksesoris: row.berat_aksesoris !== undefined && row.berat_aksesoris !== "" && row.berat_aksesoris !== null ? Number(row.berat_aksesoris) : null,
+            berat_cushion: row.berat_cushion !== undefined && row.berat_cushion !== "" && row.berat_cushion !== null ? Number(row.berat_cushion) : null,
             nw: row.nw !== undefined && row.nw !== "" && row.nw !== null ? Number(row.nw) : null,
             gw: row.gw !== undefined && row.gw !== "" && row.gw !== null ? Number(row.gw) : null,
             keterangan: row.keterangan || "",
@@ -1516,6 +1605,7 @@
               berat: normalizedRecord.berat !== null ? normalizedRecord.berat : oldItem.berat,
               berat_anyam: normalizedRecord.berat_anyam !== null ? normalizedRecord.berat_anyam : oldItem.berat_anyam,
               berat_aksesoris: normalizedRecord.berat_aksesoris !== null ? normalizedRecord.berat_aksesoris : oldItem.berat_aksesoris,
+              berat_cushion: normalizedRecord.berat_cushion !== null ? normalizedRecord.berat_cushion : oldItem.berat_cushion,
               nw: normalizedRecord.nw !== null ? normalizedRecord.nw : oldItem.nw,
               gw: normalizedRecord.gw !== null ? normalizedRecord.gw : oldItem.gw,
               keterangan: normalizedRecord.keterangan !== "" ? normalizedRecord.keterangan : oldItem.keterangan,
@@ -1999,9 +2089,11 @@
         material1: document.getElementById('material1').value.trim(),
         material2: document.getElementById('material2').value.trim(),
         material3: document.getElementById('material3').value.trim(),
+        material4: document.getElementById('material4').value.trim(),
         berat: document.getElementById('berat').value ? parseFloat(document.getElementById('berat').value) : null,
         berat_anyam: document.getElementById('beratAnyam').value ? parseFloat(document.getElementById('beratAnyam').value) : null,
         berat_aksesoris: document.getElementById('beratAksesoris').value ? parseFloat(document.getElementById('beratAksesoris').value) : null,
+        berat_cushion: document.getElementById('beratCushion').value ? parseFloat(document.getElementById('beratCushion').value) : null,
         nw: document.getElementById('nw').value ? parseFloat(document.getElementById('nw').value) : null,
         gw: document.getElementById('gw').value ? parseFloat(document.getElementById('gw').value) : null,
         keterangan: document.getElementById('keterangan').value.trim(),
@@ -2181,9 +2273,11 @@
       document.getElementById('material1').value = data.material1 || '';
       document.getElementById('material2').value = data.material2 || '';
       document.getElementById('material3').value = data.material3 || '';
+      document.getElementById('material4').value = data.material4 || '';
       document.getElementById('berat').value = data.berat || '';
       document.getElementById('beratAnyam').value = data.berat_anyam || '';
       document.getElementById('beratAksesoris').value = data.berat_aksesoris || '';
+      document.getElementById('beratCushion').value = data.berat_cushion ?? '';
       document.getElementById('nw').value = data.nw || '';
       document.getElementById('gw').value = data.gw || '';
       document.getElementById('keterangan').value = data.keterangan || '';
@@ -2248,7 +2342,7 @@
               ${field('Nama Item',data.nama_item,'wide')}
               ${field('Jumlah Item',data.jumlah_item,'wide')}
               ${field('Ukuran',data.ukuran,'wide')}
-              <div class="triple">${field('Rangka',data.material1)}${field('Anyam',data.material2)}${field('Finishing',data.material3)}</div>
+              <div class="triple">${field('Rangka',data.material1)}${field('Anyam',data.material2)}${field('Finishing',data.material3)}${field('Dekorasi',data.material4)}</div>
               <div class="triple">${field('Berat Rangka',data.berat ? data.berat+' KG' : '')}${field('Berat Anyam',data.berat_anyam ? data.berat_anyam+' KG' : '')}${field('Berat Aksesoris',data.berat_aksesoris ? data.berat_aksesoris+' KG' : '')}</div>
               <div class="double">${field('NW ( KG )',data.nw)}${field('GW ( KG )',data.gw)}</div>
               ${field('Keterangan',data.keterangan,'wide')}
@@ -2320,19 +2414,22 @@
     function formatRupiahSPKS(value) { return 'Rp ' + (Number(value) || 0).toLocaleString('id-ID'); }
     function buatDokumenSubkon(data, jenis) {
       const cfgs = {
-        rangka: { title: 'SPKS SUBKON RANGKA', supplier: data.subkon_rangka, price: data.harga_rangka ?? data.harga_sample, work: data.material1 || 'Pembuatan rangka', code: 'R' },
-        anyam: { title: 'SPKS SUBKON ANYAM', supplier: data.subkon_anyam, price: data.harga_anyam ?? data.harga_produksi, work: data.material2 || 'Pekerjaan anyam', code: 'A' },
-        dekorasi: { title: 'SPKS SUBKON DEKORASI ROTAN', supplier: data.subkon_dekorasi, price: null, work: 'Pekerjaan dekorasi rotan', code: 'D' },
-        finishing: { title: 'SPKS SUBKON FINISHING', supplier: data.subkon_finishing, price: data.harga_finishing ?? data.harga_aksesoris, work: data.material3 || 'Pekerjaan finishing', code: 'F' }
+        rangka: { title: 'RANGKA', supplier: data.subkon_rangka, price: data.harga_rangka ?? data.harga_sample, work: data.material1 || 'Pembuatan rangka', code: 'R' },
+        anyam: { title: 'ANYAM', supplier: data.subkon_anyam, price: data.harga_anyam ?? data.harga_produksi, work: data.material2 || 'Pekerjaan anyam', code: 'A' },
+        dekorasi: { title: 'DEKORASI', supplier: data.subkon_dekorasi, price: null, work: data.material4 || 'Pekerjaan dekorasi rotan', code: 'D' },
+        finishing: { title: 'FINISHING', supplier: data.subkon_finishing, price: data.harga_finishing ?? data.harga_aksesoris, work: data.material3 || 'Pekerjaan finishing', code: 'F' }
       };
-      const c = cfgs[jenis];
-      if (!c) return '';
+      const selected = (Array.isArray(jenis) ? jenis : [jenis]).map(j => cfgs[j]).filter(Boolean);
+      if (!selected.length) return '';
+      const supplier = selected[0].supplier || selected.find(x => x.supplier)?.supplier || '';
+      const jobTitle = selected.map(x => x.title).join(' + ');
+      const jobCodes = selected.map(x => x.code);
       const safe = value => escapeHtmlSPKS(value || '-');
       const row = (label, value) => `<div class="data-cell"><span>${label}</span><strong>${safe(value)}</strong></div>`;
       const logoSrc = document.querySelector('.logo-left-img')?.src || '';
-      const img = data.gambar
-        ? `<img src="${data.gambar}" alt="Foto item">`
-        : `<div class="no-photo">FOTO PRODUK / SAMPLE</div>`;
+      const img = data.gambar ? `<img src="${data.gambar}" alt="Foto item">` : `<div class="no-photo">FOTO PRODUK / SAMPLE</div>`;
+      const priceDetails = selected.map(x => `${x.title}: ${formatRupiahSPKS(x.price)}`).join(' &nbsp; | &nbsp; ');
+      const workDetails = selected.map(x => x.work).join(' · ');
       const copy = `
         <section class="print-sheet">
           <div class="copy-label">SALINAN SUBKON</div>
@@ -2342,24 +2439,21 @@
             </div>
             <div class="doc-heading">
               <div class="doc-title">SPKS ( SURAT PERINTAH KERJA SAMPLE )</div>
-              <div class="doc-subtitle">${c.title}</div>
+              <div class="doc-subtitle">SPKS SUBKON ${safe(jobTitle)}</div>
             </div>
-            <div class="doc-number"><span>NO. SPKS</span><strong>${safe(data.no_spks)}</strong><em>${c.code}</em></div>
+            <div class="doc-number"><span>NO. SPKS</span><strong>${safe(data.no_spks)}</strong><em>${jobCodes.join('+')}</em></div>
           </header>
-
           <section class="meta-table">
             ${row('PO / BUYER', data.po_buyer)}
             ${row('TANGGAL SPKS', data.tgl_spks)}
             ${row('TARGET SELESAI SPKS', data.tgl_selesai_spks)}
-            ${row('DITUGASKAN KEPADA', c.supplier)}
+            ${row('DITUGASKAN KEPADA', supplier)}
           </section>
-
           <div class="price-strip">
-            <span>HARGA SAMPLE</span>
-            <strong>${formatRupiahSPKS(c.price)}</strong>
-            <small>JENIS PEKERJAAN: ${safe(c.work)}</small>
+            <span>HARGA PEKERJAAN</span>
+            <strong>${priceDetails}</strong>
+            <small>JENIS PEKERJAAN: ${safe(workDetails)}</small>
           </div>
-
           <section class="item-layout">
             <div class="item-table">
               ${row('NAMA ITEM', data.nama_item)}
@@ -2370,24 +2464,21 @@
             <aside class="product-photo">${img}<small>REFERENSI PRODUK / SAMPLE</small></aside>
             <div class="revision-note">*Ajuan harga revisi terjadi apabila sampel yang sudah dibuat ada permintaan perbaikan (Perbaikan dari pabrik)</div>
           </section>
-
           <footer class="signatures">
-            <div class="signature-block">
-              <strong>Diserahkan oleh,</strong><div class="signature-space"></div>
-              <span class="signature-line"></span><small>HFI</small>
-            </div>
-            <div class="signature-block">
-              <strong>Diterima oleh,</strong><div class="signature-space"></div>
-              <span class="signature-line"></span><small>${safe(c.supplier || 'Subkon')}</small>
-            </div>
+            <div class="signature-block"><strong>Diserahkan oleh,</strong><div class="signature-space"></div><span class="signature-line"></span><small>HFI</small></div>
+            <div class="signature-block"><strong>Diterima oleh,</strong><div class="signature-space"></div><span class="signature-line"></span><small>${safe(supplier || 'Subkon')}</small></div>
           </footer>
-          <div class="doc-foot">Dokumen kerja subkon · ${safe(data.no_spks)} / ${c.code}</div>
+          <div class="doc-foot">Dokumen kerja subkon · ${safe(data.no_spks)} / ${jobCodes.join('+')}</div>
         </section>`;
       return `<div class="print-page">${copy}${copy.replace('SALINAN SUBKON','ARSIP HFI')}</div>`;
     }
 
-        function bukaCetakDokumenSubkon(data, jobs) {
+    function bukaCetakDokumenSubkon(data, jobs) {
       const docs = jobs.map(j => buatDokumenSubkon(data, j)).join('');
+      bukaCetakHtmlSubkon(docs);
+    }
+
+    function bukaCetakHtmlSubkon(docs) {
       if (!docs) return;
       // Gunakan iframe tersembunyi agar cetak tidak bergantung pada popup.
       // Cara ini juga menghindari popup blocker ketika fungsi dipanggil setelah proses async.
@@ -2490,9 +2581,23 @@
       // Pengaman jika browser tidak mengirim event afterprint.
       setTimeout(cleanupFrame, 60000);
     }
-    function dataSubkonDariForm(){return {no_spks:document.getElementById('noSpks').value,po_buyer:document.getElementById('poBuyer').value,tgl_spks:document.getElementById('tglSpks').value,tgl_selesai_spks:document.getElementById('tglSelesaiSpks').value,nama_item:document.getElementById('namaItem').value,jumlah_item:document.getElementById('jumlahItem').value,ukuran:document.getElementById('ukuran').value,material1:document.getElementById('material1').value,material2:document.getElementById('material2').value,material3:document.getElementById('material3').value,berat:document.getElementById('berat').value,berat_anyam:document.getElementById('beratAnyam').value,berat_aksesoris:document.getElementById('beratAksesoris').value,nw:document.getElementById('nw').value,gw:document.getElementById('gw').value,keterangan:document.getElementById('keterangan').value,subkon_rangka:document.getElementById('subkonRangka').value,subkon_anyam:document.getElementById('subkonAnyam').value,subkon_dekorasi:document.getElementById('subkonDekorasi').value,subkon_finishing:document.getElementById('subkonFinishing').value,harga_rangka:document.getElementById('hargaRangka').value,harga_anyam:document.getElementById('hargaAnyam').value,harga_finishing:document.getElementById('hargaAksesoris').value,gambar:base64Gambar};}
+    function dataSubkonDariForm(){return {no_spks:document.getElementById('noSpks').value,po_buyer:document.getElementById('poBuyer').value,tgl_spks:document.getElementById('tglSpks').value,tgl_selesai_spks:document.getElementById('tglSelesaiSpks').value,nama_item:document.getElementById('namaItem').value,jumlah_item:document.getElementById('jumlahItem').value,ukuran:document.getElementById('ukuran').value,material1:document.getElementById('material1').value,material2:document.getElementById('material2').value,material3:document.getElementById('material3').value,material4:document.getElementById('material4').value,berat:document.getElementById('berat').value,berat_anyam:document.getElementById('beratAnyam').value,berat_aksesoris:document.getElementById('beratAksesoris').value,nw:document.getElementById('nw').value,gw:document.getElementById('gw').value,keterangan:document.getElementById('keterangan').value,subkon_rangka:document.getElementById('subkonRangka').value,subkon_anyam:document.getElementById('subkonAnyam').value,subkon_dekorasi:document.getElementById('subkonDekorasi').value,subkon_finishing:document.getElementById('subkonFinishing').value,harga_rangka:document.getElementById('hargaRangka').value,harga_anyam:document.getElementById('hargaAnyam').value,harga_finishing:document.getElementById('hargaAksesoris').value,gambar:base64Gambar};}
     async function cetakSPKSSubkon(jenis){const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();const key={rangka:'subkon_rangka',anyam:'subkon_anyam',dekorasi:'subkon_dekorasi',finishing:'subkon_finishing'}[jenis];if(!data[key]){alert('Nama subkon untuk pekerjaan ini belum diisi.');return;}bukaCetakDokumenSubkon(data,[jenis]);}
-    async function cetakSemuaSubkon(){const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();const keys={rangka:'subkon_rangka',anyam:'subkon_anyam',dekorasi:'subkon_dekorasi',finishing:'subkon_finishing'};const jobs=Object.keys(keys).filter(j=>data[keys[j]]);if(!jobs.length){alert('Isi minimal satu nama subkon terlebih dahulu.');return;}bukaCetakDokumenSubkon(data,jobs);}
+    async function cetakSemuaSubkon(){
+      const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();
+      const keys={rangka:'subkon_rangka',anyam:'subkon_anyam',dekorasi:'subkon_dekorasi',finishing:'subkon_finishing'};
+      const groups=new Map();
+      Object.entries(keys).forEach(([job,field])=>{
+        const name=String(data[field]||'').trim();
+        if(!name)return;
+        const normalized=name.toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
+        if(!groups.has(normalized))groups.set(normalized,[]);
+        groups.get(normalized).push(job);
+      });
+      if(!groups.size){alert('Isi minimal satu nama subkon terlebih dahulu.');return;}
+      const docs=[...groups.values()].map(jobs=>buatDokumenSubkon(data,jobs)).join('');
+      bukaCetakHtmlSubkon(docs);
+    }
 
     async function editData(id) {
       if (sessionStorage.getItem('spks_logged_role') === 'user2') return;
@@ -2650,6 +2755,7 @@
           item.material1 || '',
           item.material2 || '',
           item.material3 || '',
+          item.material4 || '',
           item.berat ?? '',
           item.berat_anyam ?? '',
           item.berat_aksesoris ?? '',
@@ -2714,6 +2820,7 @@
         material1: String(getVal(row, "material1", "Material 1", "Rangka", "rangka") || "").trim(),
         material2: String(getVal(row, "material2", "Material 2", "Anyam", "anyam") || "").trim(),
         material3: String(getVal(row, "material3", "Material 3", "Finishing", "Finishing", "Aksesori") || "").trim(),
+        material4: String(getVal(row, "material4", "Material 4", "Dekorasi", "Dekorasi Rotan") || "").trim(),
         berat: getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== "" && getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== null ? parseFloat(getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat")) : null,
         berat_anyam: getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== "" && getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== null ? parseFloat(getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam")) : null,
         berat_aksesoris: getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing") !== "" && getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing") !== null ? parseFloat(getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing")) : null,
@@ -2918,9 +3025,12 @@
       document.getElementById('material1').value = '';
       document.getElementById('material2').value = '';
       document.getElementById('material3').value = '';
+      document.getElementById('material4').value = '';
       document.getElementById('berat').value = '';
       document.getElementById('beratAnyam').value = '';
+      document.getElementById('beratDekorasi').value = '';
       document.getElementById('beratAksesoris').value = '';
+      document.getElementById('beratCushion').value = '';
       document.getElementById('nw').value = '';
       document.getElementById('gw').value = '';
       document.getElementById('keterangan').value = '';
