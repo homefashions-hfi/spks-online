@@ -1134,6 +1134,17 @@
     .item-spec-table td { overflow-wrap:anywhere; }
     .item-spec-table td:nth-child(4) { white-space:normal; }
 
+  
+    .image-action-icons { display:flex; justify-content:center; align-items:center; gap:9px; margin-top:7px; }
+    .image-icon-btn {
+      width:30px; height:30px; border:1px solid #d8cbb7; border-radius:50%;
+      background:#fff; color:#6b5b46; font-size:19px; line-height:1;
+      display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
+      box-shadow:0 1px 3px rgba(0,0,0,.08);
+    }
+    .image-icon-btn.delete { color:#c2413b; border-color:#e7c2bd; font-size:21px; }
+    .image-icon-btn:hover { background:#f7f1e8; }
+
   </style>
 </head>
 <body>
@@ -1288,7 +1299,7 @@
     <table class="harga-table">
       <tr>
         <td style="width: 33.333%;"><div class="harga-box"><label>Harga Rangka Rp. :</label><input type="number" id="hargaRangka" placeholder="0" min="0"></div></td>
-        <td style="width: 33.333%;"><div class="harga-box"><label>Harga Anyam/Dekor Rp. :</label><input type="number" id="hargaAnyam" placeholder="0" min="0"></div></td>
+        <td style="width: 33.333%;"><div class="harga-box"><label>Harga Anyam Rp. :</label><input type="number" id="hargaAnyam" placeholder="0" min="0"></div></td>
         <td style="width: 33.333%;"><div class="harga-box"><label>Harga Finishing Rp. :</label><input type="number" id="hargaAksesoris" placeholder="0" min="0"></div></td>
       </tr>
     </table>
@@ -1362,13 +1373,16 @@
       </table>
 
       <div class="image-upload-col">
-        <div class="image-preview-box" id="previewContainer" tabindex="0" role="button" aria-label="-">
-          <span class="image-placeholder-text" id="placeholderText">    </span>
+        <div class="image-preview-box" id="previewContainer" tabindex="0" role="button" aria-label="Pilih gambar item atau tempel gambar">
+          <span class="image-placeholder-text" id="placeholderText">Tempel, tarik, atau pilih gambar</span>
           <img id="imgPreview" src="" style="display:none;" alt="Preview Item">
           <label for="inputGambar" class="btn-upload-label" id="lblGambar">Pilih Gambar</label>
         </div>
         <input type="file" id="inputGambar" accept="image/*" style="display:none;">
-        <button type="button" id="btnHapusGambar" onclick="hapusGambar()" style="display:none; margin-top:4px; background:none; border:none; color:#dc2626; cursor:pointer; font-size:10.5px; text-decoration:underline;">Hapus Gambar</button>
+        <div class="image-action-icons" id="imageActionIcons" style="display:none;">
+          <button type="button" class="image-icon-btn" onclick="document.getElementById('inputGambar').click()" title="Ganti gambar" aria-label="Ganti gambar">↻</button>
+          <button type="button" class="image-icon-btn delete" onclick="hapusGambar()" title="Hapus gambar" aria-label="Hapus gambar">×</button>
+        </div>
       </div>
     </div>
 
@@ -2003,7 +2017,7 @@
         document.getElementById('imgPreview').style.display = 'block';
         document.getElementById('placeholderText').style.display = 'none';
         document.getElementById('previewContainer').classList.add('has-image');
-        document.getElementById('btnHapusGambar').style.display = 'inline-block';
+        document.getElementById('imageActionIcons').style.display = 'flex';
       };
       reader.readAsDataURL(file);
     }
@@ -2056,7 +2070,7 @@
       document.getElementById('imgPreview').style.display = 'none';
       document.getElementById('placeholderText').style.display = 'block';
       document.getElementById('previewContainer').classList.remove('has-image');
-      document.getElementById('btnHapusGambar').style.display = 'none';
+      document.getElementById('imageActionIcons').style.display = 'none';
     }
 
     // ===== CRUD INDEXEDDB =====
@@ -2385,9 +2399,11 @@
         .field{min-width:0;display:grid;grid-template-columns:23mm 4mm minmax(0,1fr);align-items:center;border-bottom:.2mm solid #e3e0d9}
         .field-label{height:100%;display:flex;align-items:center;padding:0 1.5mm;background:#f7f6ef;color:#716a5d;font-size:6.5pt;font-weight:700;border-right:.2mm solid #e4e1da}
         .colon{text-align:center;font-size:7pt;color:#756f63}.field strong{display:block;padding:0 2mm;font-size:7pt;font-weight:500;color:#373737;overflow-wrap:anywhere}
-        .price-strip{height:8mm;min-height:8mm;flex:0 0 8mm;margin-top:1.5mm;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:2mm}
-        .price-cell{display:flex;align-items:center;justify-content:space-between;gap:1mm;padding:1mm 2mm;border: .2mm solid #e1dfd5;border-radius:4mm;background:#faf9f3}.price-cell b{font-size:6.5pt;color:#77745f}.price-cell strong{font-size:7.5pt;font-weight:600}
-        .item-layout{height:48mm;min-height:48mm;flex:0 0 48mm;margin-top:2mm;display:grid;grid-template-columns:minmax(0,1fr) 42mm;gap:2mm}
+        .price-strip{height:9mm;min-height:9mm;flex:0 0 9mm;margin-top:1.5mm;display:grid;grid-template-columns:27mm minmax(0,1fr) 62mm;align-items:center;column-gap:2mm;padding:0 2mm;border:.2mm solid #dce6e5;border-radius:5mm;background:#edf6f6;box-sizing:border-box;overflow:hidden}
+        .price-strip>span{font-size:6.2pt;font-weight:700;color:#77745f;white-space:nowrap}
+        .price-strip>strong{display:block;min-width:0;font-size:8pt;line-height:1.1;font-weight:700;color:#343434;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .price-strip>small{display:block;min-width:0;text-align:right;font-size:5.5pt;line-height:1.15;color:#77745f;overflow-wrap:anywhere}
+        .item-layout{height:48mm;min-height:48mm;flex:0 0 48mm;margin-top:2.5mm;display:grid;grid-template-columns:minmax(0,1fr) 42mm;gap:2mm}
         .item-table{min-width:0;display:grid;grid-template-rows:repeat(3,1fr) 1.15fr 1.15fr 1fr 1fr;border:.2mm solid #ddd;border-radius:1.5mm;overflow:hidden}
         .item-table>.field{grid-template-columns:24mm 4mm minmax(0,1fr)}
         .item-table .field-label{font-size:6.4pt}.item-table .field strong{font-size:6.8pt}
@@ -2428,7 +2444,10 @@
       const row = (label, value) => `<div class="data-cell"><span>${label}</span><strong>${safe(value)}</strong></div>`;
       const logoSrc = document.querySelector('.logo-left-img')?.src || '';
       const img = data.gambar ? `<img src="${data.gambar}" alt="Foto item">` : `<div class="no-photo">FOTO PRODUK / SAMPLE</div>`;
-      const priceDetails = selected.map(x => `${x.title}: ${formatRupiahSPKS(x.price)}`).join(' &nbsp; | &nbsp; ');
+      const hasRangkaDekorasi = selected.some(x => x.code === 'R') && selected.some(x => x.code === 'D');
+      const priceDetails = hasRangkaDekorasi
+        ? `${formatRupiahSPKS(selected.find(x => x.code === 'R')?.price).replace('Rp ', 'Rp.')}`
+        : selected.map(x => `${x.title}: ${formatRupiahSPKS(x.price)}`).join(' &nbsp; | &nbsp; ');
       const workDetails = selected.map(x => x.work).join(' · ');
       const copy = `
         <section class="print-sheet">
@@ -2461,7 +2480,7 @@
               ${row('UKURAN', data.ukuran)}
               ${row('KETERANGAN', data.keterangan)}
             </div>
-            <aside class="product-photo">${img}<small>REFERENSI PRODUK / SAMPLE</small></aside>
+            <aside class="product-photo">${img}</aside>
             <div class="revision-note">*Ajuan harga revisi terjadi apabila sampel yang sudah dibuat ada permintaan perbaikan (Perbaikan dari pabrik)</div>
           </section>
           <footer class="signatures">
