@@ -1017,7 +1017,7 @@
     /* ===== IMAGE UPLOAD: FULL FRAME + PICK / PASTE / DROP ===== */
     .image-upload-col { width: 230px; min-width: 210px; padding: 8px; }
     .image-preview-box {
-      width: 100%; height: 165px; min-height: 165px; margin: 0;
+      width: 100%; height: auto; aspect-ratio: 1 / 1; min-height: 0; margin: 0;
       position: relative; display: flex; align-items: center; justify-content: center;
       overflow: hidden; border: 1.5px dashed rgba(112,84,61,.5); border-radius: 10px;
       background: rgba(255,253,248,.7); cursor: pointer; isolation: isolate;
@@ -1032,9 +1032,13 @@
       cursor: pointer;
     }
     .image-preview-box .btn-upload-label:hover { transform: translate(-50%,-50%); filter: brightness(1.1); }
+    .image-preview-box.has-image .btn-upload-label { display: none !important; }
+    .subkon-print-toolbar .btn-save-action { background: linear-gradient(135deg,#15803d,#16a34a); }
+    .subkon-print-toolbar .btn-pdf-action { background: linear-gradient(135deg,#0369a1,#0ea5e9); }
+    .subkon-print-toolbar .btn-cancel-action { background: linear-gradient(135deg,#64748b,#475569); }
     .image-preview-box.drag-over { border: 2px solid #8d9270; background: rgba(220,224,199,.65); box-shadow: inset 0 0 0 3px rgba(141,146,112,.14); }
     .image-preview-box:focus-visible { outline: 2px solid #8d9270; outline-offset: 2px; }
-    @media (max-width:650px) { .image-upload-col { width:100%; min-width:0; } .image-preview-box { height:190px; min-height:190px; } }
+    @media (max-width:650px) { .image-upload-col { width:100%; min-width:0; } .image-preview-box { width:min(100%, 260px); height:auto; min-height:0; aspect-ratio:1 / 1; } }
 
   </style>
 </head>
@@ -1200,6 +1204,9 @@
       <button type="button" class="btn" onclick="cetakSPKSSubkon('anyam')">Cetak Anyam</button>
       <button type="button" class="btn" onclick="cetakSPKSSubkon('dekorasi')">Cetak Dekorasi</button>
       <button type="button" class="btn" onclick="cetakSPKSSubkon('finishing')">Cetak Finishing</button>
+      <button type="button" class="btn btn-save-action" id="btnSimpan" onclick="simpanData()">SIMPAN DATA</button>
+      <button type="button" class="btn btn-cancel-action" id="btnBatal" onclick="batalEdit()" style="display:none;">BATAL EDIT</button>
+      <button type="button" class="btn btn-pdf-action" onclick="window.print()">CETAK / PDF</button>
     </div>
 
     <!-- Status pengerjaan sample: setiap alur kerja berdiri sendiri -->
@@ -1300,12 +1307,7 @@
 
     <div class="footer">
       <div class="signature-box"><div class="signature-line"></div><div class="signature-text">Pembuat SPKS</div></div>
-      <div class="button-group">
-        <button class="btn" id="btnSimpan" onclick="simpanData()">SIMPAN DATA</button>
-        <button class="btn btn-cancel" id="btnBatal" onclick="batalEdit()" style="display:none;">BATAL EDIT</button>
-        <button class="btn btn-excel" onclick="unduhExcelLangsung()">UNDUH EXCEL</button>
-        <button class="btn" style="background-color: #0284c7;" onclick="window.print()">CETAK / PDF</button>
-      </div>
+      <div class="button-group"></div>
       <div class="signature-box"><div class="signature-line"></div><div class="signature-text">Penerima SPKS</div></div>
     </div>
   </div>
@@ -1910,6 +1912,7 @@
         document.getElementById('imgPreview').src = base64Gambar;
         document.getElementById('imgPreview').style.display = 'block';
         document.getElementById('placeholderText').style.display = 'none';
+        document.getElementById('previewContainer').classList.add('has-image');
         document.getElementById('btnHapusGambar').style.display = 'inline-block';
       };
       reader.readAsDataURL(file);
@@ -1962,6 +1965,7 @@
       document.getElementById('imgPreview').src = "";
       document.getElementById('imgPreview').style.display = 'none';
       document.getElementById('placeholderText').style.display = 'block';
+      document.getElementById('previewContainer').classList.remove('has-image');
       document.getElementById('btnHapusGambar').style.display = 'none';
     }
 
@@ -2195,6 +2199,7 @@
         document.getElementById('imgPreview').src = base64Gambar;
         document.getElementById('imgPreview').style.display = 'block';
         document.getElementById('placeholderText').style.display = 'none';
+        document.getElementById('previewContainer').classList.add('has-image');
         document.getElementById('btnHapusGambar').style.display = 'inline-block';
       } else {
         hapusGambar();
@@ -2411,8 +2416,8 @@
           .item-table .data-cell { grid-template-columns:31mm 1fr; }
           .item-table .data-cell span { font-size:7pt; }
           .item-table .data-cell strong { font-size:8pt; }
-          .product-photo { border:.25mm solid #d8d8d8; border-radius:2mm; background:#fbfbfa; padding:2mm; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; overflow:hidden; }
-          .product-photo img { display:block; width:100%; height:29mm; object-fit:contain; }
+          .product-photo { border:.25mm solid #d8d8d8; border-radius:2mm; background:#fbfbfa; padding:1mm; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; overflow:hidden; }
+          .product-photo img { display:block; width:29mm; height:29mm; max-width:100%; object-fit:contain; object-position:center; }
           .product-photo small { margin-top:1mm; font-size:5.8pt; color:#81796e; letter-spacing:.3px; }
           .no-photo { height:29mm; display:flex; align-items:center; justify-content:center; font-size:7pt; color:#8b8378; }
           .signatures { height:30mm; min-height:30mm; flex:0 0 30mm; margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:20mm; padding:2mm 10mm 0; align-items:stretch; }
