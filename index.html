@@ -2369,7 +2369,7 @@
             <div class="signature-block"><span class="signature-line"></span><strong>Penerima SPKS</strong></div>
           </footer>
         </section>`;
-      const docs = `<div class="print-page">${makeSheet('SALINAN SUBKON')}${makeSheet('ARSIP HFI')}</div>`;
+      const docs = `<div class="print-page">${makeSheet('SALINAN SUBKON')}${makeSheet('ARSIP Admin SPKS')}</div>`;
       bukaCetakHtmlSPKS(docs, 'Cetak Form SPKS');
     }
 
@@ -2484,12 +2484,12 @@
             <div class="revision-note">*Ajuan harga revisi terjadi apabila sampel yang sudah dibuat ada permintaan perbaikan (Perbaikan dari pabrik)</div>
           </section>
           <footer class="signatures">
-            <div class="signature-block"><strong>Diserahkan oleh,</strong><div class="signature-space"></div><span class="signature-line"></span><small>HFI</small></div>
+            <div class="signature-block"><strong>Diserahkan oleh,</strong><div class="signature-space"></div><span class="signature-line"></span><small>Admin SPKS</small></div>
             <div class="signature-block"><strong>Diterima oleh,</strong><div class="signature-space"></div><span class="signature-line"></span><small>${safe(supplier || 'Subkon')}</small></div>
           </footer>
           <div class="doc-foot">Dokumen kerja subkon · ${safe(data.no_spks)} / ${jobCodes.join('+')}</div>
         </section>`;
-      return `<div class="print-page">${copy}${copy.replace('SALINAN SUBKON','ARSIP HFI')}</div>`;
+      return `<div class="print-page">${copy}${copy.replace('SALINAN SUBKON','ARSIP Admin SPKS')}</div>`;
     }
 
     function bukaCetakDokumenSubkon(data, jobs) {
