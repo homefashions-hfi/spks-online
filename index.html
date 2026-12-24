@@ -120,6 +120,7 @@
       }
       .history-section,
       .button-group,
+      .subkon-print-toolbar,
       .btn-upload-label,
       #btnHapusGambar,
       .user-info-badge,
@@ -140,6 +141,20 @@
       .harga-box input {
         border: 1px solid #0284c7 !important;
         background-color: #ffffff !important;
+      }
+      .form-table input::placeholder,
+      .harga-box input::placeholder {
+        color: transparent !important;
+        opacity: 0 !important;
+      }
+      .form-table input[type="date"]::-webkit-calendar-picker-indicator {
+        display: none !important;
+      }
+      .form-table input[type="text"]#tglSpks,
+      .form-table input[type="text"]#tglSelesaiSpks {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        background-image: none !important;
       }
       .label-col, .colon-col {
         background-color: #f1f5f9 !important;
@@ -1168,7 +1183,7 @@
       <tr><td class="label-col">Tanggal Selesai SPKS</td><td class="colon-col">:</td><td class="input-col"><input type="date" id="tglSelesaiSpks"></td></tr>
       <tr><td class="label-col">Subkon Rangka</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonRangka" placeholder="Nama subkon rangka"></td></tr>
       <tr><td class="label-col">Subkon Anyam</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonAnyam" placeholder="Nama subkon anyam"></td></tr>
-      <tr><td class="label-col">Subkon Dekorasi Rotan</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonDekorasi" placeholder="Nama subkon dekorasi rotan"></td></tr>
+      <tr><td class="label-col">Subkon Dekorasi</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonDekorasi" placeholder="Nama subkon dekorasi"></td></tr>
       <tr><td class="label-col">Subkon Finishing</td><td class="colon-col">:</td><td class="input-col"><input type="text" id="subkonFinishing" placeholder="Nama subkon finishing"></td></tr>
     </table>
 
@@ -2187,6 +2202,75 @@
     }
 
 
+
+    // Cetak Form SPKS utama: harga sengaja dikosongkan di hasil cetak
+    // agar dapat diisi manual dengan pulpen. Nilai pada form tidak diubah permanen.
+    function cetakFormSPKS() {
+      const priceIds = ['hargaRangka', 'hargaAnyam', 'hargaAksesoris'];
+      const originals = priceIds.map(id => {
+        const el = document.getElementById(id);
+        return el ? { el, value: el.value } : null;
+      }).filter(Boolean);
+
+      // Hilangkan placeholder pada cetakan agar kolom kosong benar-benar bersih,
+      // seperti kolom PO / Buyer, dan bisa ditulis manual dengan pulpen.
+      const placeholderFields = [
+        'subkonRangka', 'subkonAnyam', 'subkonDekorasi', 'subkonFinishing',
+        'rangka', 'anyam', 'finishing'
+      ];
+      const placeholderOriginals = placeholderFields.map(id => {
+        const el = document.getElementById(id);
+        return el ? { el, value: el.getAttribute('placeholder') } : null;
+      }).filter(Boolean);
+
+      // Input tanggal native menampilkan petunjuk format meskipun kosong.
+      // Ubah sementara menjadi text saat cetak agar tanggal kosong benar-benar
+      // tampak kosong seperti kolom PO / Buyer. Tanggal terisi tetap ditampilkan.
+      const dateIds = ['tglSpks', 'tglSelesaiSpks'];
+      const dateOriginals = dateIds.map(id => {
+        const el = document.getElementById(id);
+        return el ? { el, type: el.type, value: el.value } : null;
+      }).filter(Boolean);
+
+      let restored = false;
+      const restorePrices = () => {
+        if (restored) return;
+        restored = true;
+        originals.forEach(item => { item.el.value = item.value; });
+        placeholderOriginals.forEach(item => {
+          if (item.value === null) item.el.removeAttribute('placeholder');
+          else item.el.setAttribute('placeholder', item.value);
+        });
+        dateOriginals.forEach(item => {
+          item.el.type = item.type;
+          item.el.value = item.value;
+        });
+        window.removeEventListener('afterprint', restorePrices);
+      };
+
+      originals.forEach(item => { item.el.value = ''; });
+      placeholderOriginals.forEach(item => item.el.removeAttribute('placeholder'));
+      dateOriginals.forEach(item => {
+        const dateValue = item.value;
+        item.el.type = 'text';
+        item.el.value = dateValue
+          ? dateValue.split('-').reverse().join('/')
+          : '';
+      });
+      window.addEventListener('afterprint', restorePrices);
+
+      // Beri waktu browser memperbarui tampilan input tanggal menjadi text
+      // sebelum dialog cetak mengambil snapshot halaman.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setTimeout(() => window.print(), 80);
+        });
+      });
+
+      // Fallback untuk browser yang tidak mengirim event afterprint.
+      setTimeout(restorePrices, 120000);
+    }
+
     function escapeHtmlSPKS(value) {
       return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     }
@@ -2206,8 +2290,9 @@
       const img = data.gambar
         ? `<img src="${data.gambar}" alt="Foto item">`
         : `<div class="no-photo">FOTO PRODUK / SAMPLE</div>`;
-      return `
+      const copy = `
         <section class="print-sheet">
+          <div class="copy-label">SALINAN SUBKON</div>
           <header class="doc-header">
             <div class="brand">
               ${logoSrc ? `<img class="print-logo" src="${safe(logoSrc)}" alt="Logo Home Fashions">` : '<div class="logo-fallback">HF</div>'}
@@ -2254,26 +2339,49 @@
           </footer>
           <div class="doc-foot">Dokumen kerja subkon · ${safe(data.no_spks)} / ${c.code}</div>
         </section>`;
+      return `<div class="print-page">${copy}${copy.replace('SALINAN SUBKON','ARSIP HFI')}</div>`;
     }
 
         function bukaCetakDokumenSubkon(data, jobs) {
       const docs = jobs.map(j => buatDokumenSubkon(data, j)).join('');
       if (!docs) return;
-      const w = window.open('', '_blank');
-      if (!w) { alert('Popup diblokir browser. Izinkan popup untuk mencetak SPKS.'); return; }
+      // Gunakan iframe tersembunyi agar cetak tidak bergantung pada popup.
+      // Cara ini juga menghindari popup blocker ketika fungsi dipanggil setelah proses async.
+      const frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.title = 'Cetak SPKS';
+      frame.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none;z-index:-1;';
+      document.body.appendChild(frame);
+      const w = frame.contentWindow;
+      if (!w) {
+        frame.remove();
+        alert('Jendela cetak tidak dapat dibuat. Silakan coba kembali.');
+        return;
+      }
+      let frameCleaned = false;
+      const cleanupFrame = () => {
+        if (frameCleaned) return;
+        frameCleaned = true;
+        setTimeout(() => frame.remove(), 300);
+      };
+      w.addEventListener('afterprint', cleanupFrame, { once: true });
+      w.document.open();
       w.document.write(`<!doctype html>
         <html><head><meta charset="utf-8"><title>SPKS Subkon</title>
         <style>
-          @page { size:A5 landscape; margin:0; }
+          @page { size:A4 portrait; margin:0; }
           * { box-sizing:border-box; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-          html,body { margin:0; padding:0; width:210mm; height:148mm; background:#fff; color:#39352f; font-family:Arial,'Segoe UI',sans-serif; }
+          html,body { margin:0; padding:0; width:210mm; min-height:297mm; background:#fff; color:#39352f; font-family:Arial,'Segoe UI',sans-serif; }
           body { font-size:8.5pt; }
+          .print-page { width:210mm; height:297mm; margin:0; display:flex; flex-direction:column; page-break-after:always; break-after:page; }
+          .print-page:last-child { page-break-after:auto; break-after:auto; }
           .print-sheet {
-            width:210mm; height:148mm; padding:5mm 8mm 4mm; margin:0;
+            width:210mm; height:148.5mm; flex:0 0 148.5mm; padding:4mm 8mm 3mm; margin:0;
             display:flex; flex-direction:column; overflow:hidden; position:relative;
-            background:#fff; page-break-after:always; break-after:page;
+            background:#fff; border-bottom:.35mm dashed #999;
           }
-          .print-sheet:last-child { page-break-after:auto; break-after:auto; }
+          .copy-label { height:5mm; flex:0 0 5mm; text-align:right; font-size:7pt; font-weight:800; letter-spacing:1px; color:#777; }
+          .doc-header { height:17mm; min-height:17mm; flex:0 0 17mm; }
           .doc-header {
             height:19mm; min-height:19mm; flex:0 0 19mm; display:grid;
             grid-template-columns:42mm 1fr 30mm; align-items:center; gap:3mm;
@@ -2289,7 +2397,7 @@
           .doc-number span { display:block; font-size:6.5pt; font-weight:700; color:#80796f; letter-spacing:.6px; }
           .doc-number strong { display:block; margin-top:1mm; border:.3mm solid #9da3a3; border-radius:5mm; padding:1.5mm 1mm; font-size:10pt; color:#262b30; white-space:nowrap; }
           .doc-number em { display:none; }
-          .meta-table { margin-top:3mm; height:34mm; flex:0 0 34mm; display:grid; grid-template-rows:repeat(4,1fr); border: .25mm solid #dedede; border-radius:2mm; overflow:hidden; }
+          .meta-table { margin-top:2mm; height:32mm; flex:0 0 32mm; display:grid; grid-template-rows:repeat(4,1fr); border: .25mm solid #dedede; border-radius:2mm; overflow:hidden; }
           .data-cell { min-width:0; display:grid; grid-template-columns:31mm 1fr; align-items:center; border-bottom:.2mm solid #e2e2e2; }
           .data-cell:last-child { border-bottom:0; }
           .data-cell span { align-self:stretch; display:flex; align-items:center; padding:0 2mm; background:#f0f3f4; color:#716a5d; font-size:7.3pt; font-weight:700; border-right:.2mm solid #dedede; }
@@ -2298,7 +2406,7 @@
           .price-strip span { font-size:7.5pt; font-weight:800; color:#777e69; }
           .price-strip strong { font-size:12pt; color:#343d35; }
           .price-strip small { font-size:7pt; color:#6f6b61; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-          .item-layout { height:37mm; min-height:37mm; flex:0 0 37mm; margin-top:2mm; display:grid; grid-template-columns:1fr 39mm; gap:2mm; }
+          .item-layout { height:35mm; min-height:35mm; flex:0 0 35mm; margin-top:2mm; display:grid; grid-template-columns:1fr 39mm; gap:2mm; }
           .item-table { min-width:0; display:grid; grid-template-rows:repeat(4,1fr); border:.25mm solid #dedede; border-radius:2mm; overflow:hidden; }
           .item-table .data-cell { grid-template-columns:31mm 1fr; }
           .item-table .data-cell span { font-size:7pt; }
@@ -2307,27 +2415,36 @@
           .product-photo img { display:block; width:100%; height:29mm; object-fit:contain; }
           .product-photo small { margin-top:1mm; font-size:5.8pt; color:#81796e; letter-spacing:.3px; }
           .no-photo { height:29mm; display:flex; align-items:center; justify-content:center; font-size:7pt; color:#8b8378; }
-          .signatures { height:36mm; min-height:36mm; flex:0 0 36mm; margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:20mm; padding:2mm 10mm 0; align-items:stretch; }
+          .signatures { height:30mm; min-height:30mm; flex:0 0 30mm; margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:20mm; padding:2mm 10mm 0; align-items:stretch; }
           .signature-block { display:flex; flex-direction:column; align-items:center; min-width:0; text-align:center; color:#5e584e; }
           .signature-block strong { font-size:7.5pt; font-weight:500; }
-          .signature-space { height:19mm; width:100%; flex:0 0 19mm; }
+          .signature-space { height:14mm; width:100%; flex:0 0 14mm; }
           .signature-line { display:block; width:70%; border-top:.3mm solid #74695b; }
           .signature-block small { margin-top:1mm; font-size:7pt; color:#776f63; }
           .doc-foot { height:4mm; min-height:4mm; flex:0 0 4mm; text-align:right; border-top:.2mm solid #ddd; padding-top:1mm; color:#91897e; font-size:6pt; }
           @media screen {
             html,body { width:100%; height:auto; }
             body { background:#e8e6e1; padding:14px; display:flex; flex-direction:column; align-items:center; gap:14px; }
-            .print-sheet { flex:0 0 auto; border:1px solid #d5d1ca; box-shadow:0 5px 18px rgba(40,35,25,.12); }
+            .print-page { box-shadow:0 5px 18px rgba(40,35,25,.12); }
           }
           @media print {
-            html,body { width:210mm; height:148mm; margin:0 !important; padding:0 !important; }
+            html,body { width:210mm; min-height:297mm; margin:0 !important; padding:0 !important; }
             body { display:block; background:#fff; }
-            .print-sheet { margin:0 !important; border:0 !important; box-shadow:none !important; }
+            .print-page { margin:0 !important; box-shadow:none !important; }
           }
         </style></head><body>${docs}
-        <script>window.onload=()=>{setTimeout(()=>window.print(),250)};<\/script>
+        <script>
+          window.onload = () => {
+            setTimeout(() => {
+              try { window.focus(); window.print(); }
+              catch (err) { alert('Gagal membuka dialog cetak. Silakan coba kembali.'); }
+            }, 500);
+          };
+        <\/script>
         </body></html>`);
       w.document.close();
+      // Pengaman jika browser tidak mengirim event afterprint.
+      setTimeout(cleanupFrame, 60000);
     }
     function dataSubkonDariForm(){return {no_spks:document.getElementById('noSpks').value,po_buyer:document.getElementById('poBuyer').value,tgl_spks:document.getElementById('tglSpks').value,tgl_selesai_spks:document.getElementById('tglSelesaiSpks').value,nama_item:document.getElementById('namaItem').value,jumlah_item:document.getElementById('jumlahItem').value,ukuran:document.getElementById('ukuran').value,material1:document.getElementById('material1').value,material2:document.getElementById('material2').value,material3:document.getElementById('material3').value,keterangan:document.getElementById('keterangan').value,subkon_rangka:document.getElementById('subkonRangka').value,subkon_anyam:document.getElementById('subkonAnyam').value,subkon_dekorasi:document.getElementById('subkonDekorasi').value,subkon_finishing:document.getElementById('subkonFinishing').value,harga_rangka:document.getElementById('hargaRangka').value,harga_anyam:document.getElementById('hargaAnyam').value,harga_finishing:document.getElementById('hargaAksesoris').value,gambar:base64Gambar};}
     async function cetakSPKSSubkon(jenis){const data=editId?(await dbGetById(editId))||dataSubkonDariForm():dataSubkonDariForm();const key={rangka:'subkon_rangka',anyam:'subkon_anyam',dekorasi:'subkon_dekorasi',finishing:'subkon_finishing'}[jenis];if(!data[key]){alert('Nama subkon untuk pekerjaan ini belum diisi.');return;}bukaCetakDokumenSubkon(data,[jenis]);}
@@ -2352,7 +2469,7 @@
 
       isiFormDariData(data);
       window.scrollTo({ top: 0, behavior: 'instant' });
-      window.print();
+      cetakFormSPKS();
     }
 
     async function hapusItemData(id) {
@@ -2391,7 +2508,7 @@
         { header: 'Tanggal SPKS', key: 'tglSpks', width: 15 },
         { header: 'Subkon Rangka', key: 'subkonRangka', width: 20 },
         { header: 'Subkon Anyam', key: 'subkonAnyam', width: 20 },
-        { header: 'Subkon Dekorasi Rotan', key: 'subkonDekorasi', width: 22 },
+        { header: 'Subkon Dekorasi', key: 'subkonDekorasi', width: 22 },
         { header: 'Status Rangka', key: 'statusRangka', width: 18 }, { header: 'Status Anyam', key: 'statusAnyam', width: 18 }, { header: 'Status Dekorasi', key: 'statusDekorasi', width: 18 }, { header: 'Status Finishing', key: 'statusFinishing', width: 20 },
         { header: 'Subkon Finishing', key: 'subkonFinishing', width: 20 },
         { header: 'Nama Item', key: 'namaItem', width: 25 },
@@ -2584,7 +2701,7 @@
           return Boolean(value);
         })(),
         ada_dekorasi: (() => { const v = getVal(row, "ada_dekorasi", "adaDekorasi", "Ada Dekorasi Rotan"); if (v === null || v === undefined || v === "") return false; return typeof v === "string" ? !["false","0","tidak","no"].includes(v.trim().toLowerCase()) : Boolean(v); })(),
-        subkon_dekorasi: String(getVal(row, "subkon_dekorasi", "Subkon Dekorasi Rotan") || "").trim(),
+        subkon_dekorasi: String(getVal(row, "subkon_dekorasi", "Subkon Dekorasi") || "").trim(),
         status_rangka: getVal(row, "status_rangka", "Status Rangka") || null,
         status_anyam: getVal(row, "status_anyam", "Status Anyam") || null,
         status_dekorasi: getVal(row, "status_dekorasi", "Status Dekorasi") || null,
