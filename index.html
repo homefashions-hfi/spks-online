@@ -1396,7 +1396,7 @@
           <div class="status-checks">
             <label><input type="checkbox" id="adaRangka" checked> Ada Rangka</label>
             <label><input type="checkbox" id="adaAnyam" checked> Ada Anyam</label>
-            <label><input type="checkbox" id="adaDekorasi"> Ada Dekorasi Rotan</label>
+            <label><input type="checkbox" id="adaDekorasi"> Ada Dekorasi</label>
           </div>
           <span id="statusOverallBadge" class="status-badge st-spks">SPKS Dibuat</span>
           <select id="statusSample" aria-label="Status keseluruhan sample" style="display:none;"><option value="SPKS Dibuat">SPKS Dibuat</option></select>
@@ -1604,7 +1604,7 @@
               subkon_rangka: normalizedRecord.subkon_rangka || oldItem.subkon_rangka || "",
               subkon_anyam: normalizedRecord.subkon_anyam || oldItem.subkon_anyam || "",
               subkon_dekorasi: normalizedRecord.subkon_dekorasi || oldItem.subkon_dekorasi || '',
-              status_rangka: normalizedRecord.status_rangka || oldItem.status_rangka || null, status_anyam: normalizedRecord.status_anyam || oldItem.status_anyam || null, status_dekorasi: normalizedRecord.status_dekorasi || oldItem.status_dekorasi || null, status_finishing: normalizedRecord.status_finishing || oldItem.status_finishing || null, ada_dekorasi: (row.ada_dekorasi !== undefined || row.adaDekorasi !== undefined || row['Ada Dekorasi Rotan'] !== undefined) ? normalizedRecord.ada_dekorasi : (oldItem.ada_dekorasi || false),
+              status_rangka: normalizedRecord.status_rangka || oldItem.status_rangka || null, status_anyam: normalizedRecord.status_anyam || oldItem.status_anyam || null, status_dekorasi: normalizedRecord.status_dekorasi || oldItem.status_dekorasi || null, status_finishing: normalizedRecord.status_finishing || oldItem.status_finishing || null, ada_dekorasi: (row.ada_dekorasi !== undefined || row.adaDekorasi !== undefined || row['Ada Dekorasi'] !== undefined) ? normalizedRecord.ada_dekorasi : (oldItem.ada_dekorasi || false),
               subkon_finishing: normalizedRecord.subkon_finishing || oldItem.subkon_finishing || "",
               harga_rangka: row.harga_rangka !== undefined && row.harga_rangka !== null ? Number(row.harga_rangka) : (oldItem.harga_rangka ?? oldItem.harga_sample),
               harga_anyam: row.harga_anyam !== undefined && row.harga_anyam !== null ? Number(row.harga_anyam) : (oldItem.harga_anyam ?? oldItem.harga_produksi),
@@ -1669,7 +1669,7 @@
     const WORKFLOW = {
       rangka: { label: 'Rangka', field: 'status_rangka', activeField: 'ada_rangka', subkonField: 'subkon_rangka', ready: 'Rangka Siap', acc: 'Rangka Di ACC', options: ['Menunggu Subkon', 'Diterima Subkon', 'Rangka Siap', 'Rangka Di ACC'] },
       anyam: { label: 'Anyam', field: 'status_anyam', activeField: 'ada_anyam', subkonField: 'subkon_anyam', ready: 'Anyam Siap', acc: 'Anyam Di ACC', options: ['Menunggu Subkon', 'Diterima Subkon', 'Anyam Siap', 'Anyam Di ACC'] },
-      dekorasi: { label: 'Dekorasi Rotan', field: 'status_dekorasi', activeField: 'ada_dekorasi', subkonField: 'subkon_dekorasi', ready: 'Dekorasi Siap', acc: 'Dekorasi Di ACC', options: ['Menunggu Subkon', 'Diterima Subkon', 'Dekorasi Siap', 'Dekorasi Di ACC'] },
+      dekorasi: { label: 'Dekorasi', field: 'status_dekorasi', activeField: 'ada_dekorasi', subkonField: 'subkon_dekorasi', ready: 'Dekorasi Siap', acc: 'Dekorasi Di ACC', options: ['Menunggu Subkon', 'Diterima Subkon', 'Dekorasi Siap', 'Dekorasi Di ACC'] },
       finishing: { label: 'Finishing', field: 'status_finishing', activeField: null, subkonField: 'subkon_finishing', ready: 'Proses Finishing', acc: 'Sample Selesai', options: ['Belum Masuk Finishing', 'Proses Finishing', 'Sample Selesai'] }
     };
     let workflowDraftStatuses = { status_rangka: 'Menunggu Subkon', status_anyam: 'Menunggu Subkon', status_dekorasi: 'Menunggu Subkon', status_finishing: 'Belum Masuk Finishing' };
@@ -1779,7 +1779,7 @@
         const d = formWorkflowData();
         const active = ['rangka','anyam','dekorasi'].filter(k => d[WORKFLOW[k].activeField]);
         if (newStatus !== 'Belum Masuk Finishing' && active.some(k => d[WORKFLOW[k].field] !== WORKFLOW[k].acc)) {
-          alert('Finishing belum dapat dimulai. Pastikan seluruh komponen aktif (Rangka, Anyam, Dekorasi Rotan) sudah Di ACC.');
+          alert('Finishing belum dapat dimulai. Pastikan seluruh komponen aktif (Rangka, Anyam, Dekorasi ) sudah Di ACC.');
           document.getElementById('status_finishing').value = 'Belum Masuk Finishing'; return;
         }
       }
@@ -2432,7 +2432,7 @@
       const cfgs = {
         rangka: { title: 'RANGKA', supplier: data.subkon_rangka, price: data.harga_rangka ?? data.harga_sample, work: data.material1 || 'Pembuatan rangka', code: 'R' },
         anyam: { title: 'ANYAM', supplier: data.subkon_anyam, price: data.harga_anyam ?? data.harga_produksi, work: data.material2 || 'Pekerjaan anyam', code: 'A' },
-        dekorasi: { title: 'DEKORASI', supplier: data.subkon_dekorasi, price: null, work: data.material4 || 'Pekerjaan dekorasi rotan', code: 'D' },
+        dekorasi: { title: 'DEKORASI', supplier: data.subkon_dekorasi, price: null, work: data.material4 || 'Pekerjaan dekorasi', code: 'D' },
         finishing: { title: 'FINISHING', supplier: data.subkon_finishing, price: data.harga_finishing ?? data.harga_aksesoris, work: data.material3 || 'Pekerjaan finishing', code: 'F' }
       };
       const selected = (Array.isArray(jenis) ? jenis : [jenis]).map(j => cfgs[j]).filter(Boolean);
@@ -2839,7 +2839,7 @@
         material1: String(getVal(row, "material1", "Material 1", "Rangka", "rangka") || "").trim(),
         material2: String(getVal(row, "material2", "Material 2", "Anyam", "anyam") || "").trim(),
         material3: String(getVal(row, "material3", "Material 3", "Finishing", "Finishing", "Aksesori") || "").trim(),
-        material4: String(getVal(row, "material4", "Material 4", "Dekorasi", "Dekorasi Rotan") || "").trim(),
+        material4: String(getVal(row, "material4", "Material 4", "Dekorasi", "Dekorasi") || "").trim(),
         berat: getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== "" && getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat") !== null ? parseFloat(getVal(row, "berat", "Berat Rangka (KG)", "Berat Rangka", "Berat (KG)", "Berat")) : null,
         berat_anyam: getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== "" && getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam") !== null ? parseFloat(getVal(row, "berat_anyam", "Berat Anyam (KG)", "Berat Anyam")) : null,
         berat_aksesoris: getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing") !== "" && getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing") !== null ? parseFloat(getVal(row, "berat_aksesoris", "Berat Aksesoris (KG)", "Berat Aksesoris", "Berat Finishing")) : null,
@@ -2870,7 +2870,7 @@
           if (typeof value === "string") return !["false", "0", "tidak", "no"].includes(value.trim().toLowerCase());
           return Boolean(value);
         })(),
-        ada_dekorasi: (() => { const v = getVal(row, "ada_dekorasi", "adaDekorasi", "Ada Dekorasi Rotan"); if (v === null || v === undefined || v === "") return false; return typeof v === "string" ? !["false","0","tidak","no"].includes(v.trim().toLowerCase()) : Boolean(v); })(),
+        ada_dekorasi: (() => { const v = getVal(row, "ada_dekorasi", "adaDekorasi", "Ada Dekorasi"); if (v === null || v === undefined || v === "") return false; return typeof v === "string" ? !["false","0","tidak","no"].includes(v.trim().toLowerCase()) : Boolean(v); })(),
         subkon_dekorasi: String(getVal(row, "subkon_dekorasi", "Subkon Dekorasi") || "").trim(),
         status_rangka: getVal(row, "status_rangka", "Status Rangka") || null,
         status_anyam: getVal(row, "status_anyam", "Status Anyam") || null,
